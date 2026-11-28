@@ -1,0 +1,231 @@
+{
+  "nome": "daughter",
+  "duracao": 40.8,
+  "xfade": 0.2,
+  "video": [
+    {
+      "src": "1994bridge",
+      "ss": 60.0,
+      "dur": 1.09,
+      "cx": 0.38,
+      "cy": 0.45,
+      "h": 0.8,
+      "deint": false
+    },
+    {
+      "src": "2005",
+      "ss": 123.0,
+      "dur": 1.09,
+      "cx": 0.5,
+      "cy": 0.5,
+      "h": 1.0,
+      "deint": false
+    },
+    {
+      "src": "2018",
+      "ss": 240.0,
+      "dur": 1.09,
+      "cx": 0.55,
+      "cy": 0.42,
+      "h": 0.8,
+      "deint": false
+    },
+    {
+      "src": "2024",
+      "ss": 158.0,
+      "dur": 1.08,
+      "cx": 0.58,
+      "cy": 0.42,
+      "h": 0.7,
+      "deint": false
+    },
+    {
+      "src": "1994bridge",
+      "ss": 16.2,
+      "dur": 7.0,
+      "cx": 0.48,
+      "cy": 0.45,
+      "h": 0.8,
+      "deint": false
+    },
+    {
+      "src": "2005",
+      "ss": 108.5,
+      "dur": 6.8,
+      "cx": 0.58,
+      "cy": 0.5,
+      "h": 1.0,
+      "deint": false
+    },
+    {
+      "src": "2018",
+      "ss": 236.3,
+      "dur": 6.8,
+      "cx": 0.6,
+      "cy": 0.42,
+      "h": 0.8,
+      "deint": false
+    },
+    {
+      "src": "2024",
+      "ss": 326.0,
+      "dur": 6.9,
+      "cx": 0.56,
+      "cy": 0.42,
+      "h": 0.7,
+      "deint": false
+    },
+    {
+      "src": "1994bridge",
+      "ss": 124.0,
+      "dur": 0.95,
+      "cx": 0.45,
+      "cy": 0.45,
+      "h": 0.8,
+      "deint": false
+    },
+    {
+      "src": "2005",
+      "ss": 139.5,
+      "dur": 0.95,
+      "cx": 0.52,
+      "cy": 0.5,
+      "h": 1.0,
+      "deint": false
+    },
+    {
+      "src": "2018",
+      "ss": 233.0,
+      "dur": 0.95,
+      "cx": 0.6,
+      "cy": 0.42,
+      "h": 0.8,
+      "deint": false
+    },
+    {
+      "src": "2024",
+      "ss": 170.0,
+      "dur": 6.1,
+      "cx": 0.6,
+      "cy": 0.42,
+      "h": 0.7,
+      "deint": false
+    }
+  ],
+  "audio": [
+    {
+      "src": "1994bridge",
+      "ss": 11.85,
+      "dur": 11.35,
+      "at": 0.0,
+      "baixo": {
+        "ate": 4.15,
+        "vol": 0.18
+      }
+    },
+    {
+      "src": "2005",
+      "ss": 108.5,
+      "dur": 6.8,
+      "at": 11.35
+    },
+    {
+      "src": "2018",
+      "ss": 236.3,
+      "dur": 6.8,
+      "at": 18.15
+    },
+    {
+      "src": "2024",
+      "ss": 326.0,
+      "dur": 16.4,
+      "at": 24.95,
+      "fade": 2.5
+    }
+  ],
+  "voz": {
+    "arq": "/Users/andrehz/Documents/Githubhz/setlists-pj-ev/reels-especiais/better-man-decadas/saida/voz-gancho.mp3",
+    "at": 0.12,
+    "tempo": 1.05,
+    "vol": 1.3
+  },
+  "overlay": {
+    "duracao": 40.8,
+    "bpm": 126,
+    "gancho": {
+      "t": 0,
+      "dur": 4.35,
+      "l1": "ATRAVESSOU 4 DÉCADAS.",
+      "l2": "QUAL A SUA PREFERIDA?",
+      "t2": 3.0
+    },
+    "epocas": [
+      {
+        "ano": 1994,
+        "data": "OUT 1994",
+        "local": "BRIDGE SCHOOL / CALIFÓRNIA"
+      },
+      {
+        "ano": 2005,
+        "data": "03 DEZ 2005",
+        "local": "PACAEMBU / SÃO PAULO"
+      },
+      {
+        "ano": 2018,
+        "data": "10 AGO 2018",
+        "local": "SAFECO FIELD / SEATTLE"
+      },
+      {
+        "ano": 2024,
+        "data": "27 SET 2024",
+        "local": "OHANA FESTIVAL / CALIFÓRNIA"
+      }
+    ],
+    "trocas": [
+      {
+        "t": 4.35,
+        "ep": 0
+      },
+      {
+        "t": 11.35,
+        "ep": 1
+      },
+      {
+        "t": 18.15,
+        "ep": 2
+      },
+      {
+        "t": 24.95,
+        "ep": 3
+      },
+      {
+        "t": 31.85,
+        "ep": 0,
+        "rapido": true,
+        "tudo": true
+      },
+      {
+        "t": 32.8,
+        "ep": 1,
+        "rapido": true
+      },
+      {
+        "t": 33.75,
+        "ep": 2,
+        "rapido": true
+      },
+      {
+        "t": 34.7,
+        "ep": 3,
+        "rapido": true
+      }
+    ],
+    "pergunta": {
+      "t": 35.66,
+      "texto": "QUAL DÉCADA VOCÊ PREFERE?"
+    },
+    "final": {
+      "t": 38.3
+    }
+  }
+}

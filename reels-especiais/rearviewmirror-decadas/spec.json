@@ -1,0 +1,81 @@
+{
+ "nome": "rearviewmirror",
+ "cauda": 9.5,
+ "eras": [
+  {
+   "src": "1994",
+   "ss": 74.0,
+   "dur": 6.7,
+   "cx": 0.47,
+   "cy": 0.45,
+   "h": 0.9,
+   "ano": 1994,
+   "data": "16 ABR 1994",
+   "local": "SATURDAY NIGHT LIVE / NOVA YORK",
+   "gancho": {
+    "ss": 47.0,
+    "cx": 0.39
+   },
+   "rapido": {
+    "ss": 127.0,
+    "cx": 0.39
+   }
+  },
+  {
+   "src": "2000",
+   "ss": 3656.4,
+   "dur": 6.9,
+   "cx": 0.56,
+   "cy": 0.45,
+   "h": 0.9,
+   "ano": 2000,
+   "data": "12 JUN 2000",
+   "local": "PINKPOP / HOLANDA",
+   "gancho": {
+    "ss": 3678.0,
+    "cx": 0.52
+   },
+   "rapido": {
+    "ss": 3887.0,
+    "cx": 0.6
+   }
+  },
+  {
+   "src": "2018",
+   "ss": 269.2,
+   "dur": 6.8,
+   "cx": 0.56,
+   "cy": 0.42,
+   "h": 0.85,
+   "ano": 2018,
+   "data": "07 JUL 2018",
+   "local": "ROCK WERCHTER / BÉLGICA",
+   "gancho": {
+    "ss": 276.0,
+    "cx": 0.56
+   },
+   "rapido": {
+    "ss": 270.5,
+    "cx": 0.55
+   }
+  },
+  {
+   "src": "2024",
+   "ss": 91.1,
+   "cx": 0.45,
+   "cy": 0.4,
+   "h": 0.65,
+   "ano": 2024,
+   "data": "29 SET 2024",
+   "local": "OHANA FESTIVAL / CALIFÓRNIA",
+   "gancho": {
+    "ss": 89.0,
+    "cx": 0.42
+   },
+   "rapido": {
+    "ss": 87.0,
+    "cx": 0.45
+   }
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "nome": "even-flow",
+ "cauda": 9.5,
+ "eras": [
+  {
+   "src": "1992",
+   "ss": 36.1,
+   "cx": 0.56,
+   "cy": 0.45,
+   "h": 0.85,
+   "ano": 1992,
+   "data": "08 JUN 1992",
+   "local": "PINKPOP / HOLANDA",
+   "gancho": {
+    "ss": 52.5,
+    "cx": 0.55
+   },
+   "rapido": {
+    "ss": 55.0,
+    "cx": 0.59
+   }
+  },
+  {
+   "src": "2000",
+   "ss": 2749.15,
+   "dur": 6.8,
+   "cx": 0.5,
+   "cy": 0.45,
+   "h": 0.9,
+   "ano": 2000,
+   "data": "12 JUN 2000",
+   "local": "PINKPOP / HOLANDA",
+   "gancho": {
+    "ss": 2743.0
+   },
+   "rapido": {
+    "ss": 2741.5
+   }
+  },
+  {
+   "src": "2016",
+   "ss": 409.7,
+   "cx": 0.86,
+   "cy": 0.45,
+   "h": 0.9,
+   "ano": 2016,
+   "data": "29 ABR 2016",
+   "local": "WELLS FARGO CENTER / FILADÉLFIA",
+   "gancho": {
+    "ss": 381.0,
+    "cx": 0.55
+   },
+   "rapido": {
+    "ss": 410.0,
+    "cx": 0.87
+   }
+  },
+  {
+   "src": "2024",
+   "ss": 118.4,
+   "cx": 0.48,
+   "cy": 0.4,
+   "h": 0.6,
+   "ano": 2024,
+   "data": "27 SET 2024",
+   "local": "OHANA FESTIVAL / CALIFÓRNIA",
+   "gancho": {
+    "ss": 112.0,
+    "cx": 0.47
+   },
+   "rapido": {
+    "ss": 49.8,
+    "cx": 0.33
+   },
+   "dur": 6.8
+  }
+ ]
+}

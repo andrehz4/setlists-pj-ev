@@ -1,0 +1,64 @@
+{
+ "nome": "porch",
+ "eras": [
+  {
+   "src": "1992",
+   "ss": 33.6,
+   "cx": 0.5,
+   "ano": 1992,
+   "data": "16 MAR 1992",
+   "local": "MTV UNPLUGGED / NOVA YORK",
+   "gancho": {
+    "ss": 27.5
+   },
+   "rapido": {
+    "ss": 66.0
+   }
+  },
+  {
+   "src": "2006",
+   "ss": 241.6,
+   "cx": 0.5,
+   "cy": 0.5,
+   "h": 1.0,
+   "ano": 2006,
+   "data": "MAI 2006",
+   "local": "LATE SHOW (LETTERMAN) / NOVA YORK",
+   "gancho": {
+    "ss": 252.5
+   },
+   "rapido": {
+    "ss": 254.5
+   },
+   "dur": 6.8
+  },
+  {
+   "src": "2018",
+   "ss": 5131.0,
+   "cx": 0.5,
+   "ano": 2018,
+   "data": "26 JUN 2018",
+   "local": "STADIO OLIMPICO / ROMA",
+   "gancho": {
+    "ss": 5153.0
+   },
+   "rapido": {
+    "ss": 5155.0
+   }
+  },
+  {
+   "src": "2024",
+   "ss": 647.5,
+   "cx": 0.5,
+   "ano": 2024,
+   "data": "27 SET 2024",
+   "local": "OHANA FESTIVAL / CALIFÓRNIA",
+   "gancho": {
+    "ss": 644.5
+   },
+   "rapido": {
+    "ss": 696.0
+   }
+  }
+ ]
+}

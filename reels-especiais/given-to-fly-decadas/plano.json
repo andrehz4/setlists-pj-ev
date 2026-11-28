@@ -1,0 +1,231 @@
+{
+  "nome": "given-to-fly",
+  "duracao": 41.3,
+  "xfade": 0.2,
+  "video": [
+    {
+      "src": "1997",
+      "cx": 0.5,
+      "cy": 0.5,
+      "h": 1.0,
+      "deint": false,
+      "ss": 24.0,
+      "dur": 1.09
+    },
+    {
+      "src": "2005",
+      "cx": 0.5,
+      "cy": 0.5,
+      "h": 1.0,
+      "deint": false,
+      "ss": 55.0,
+      "dur": 1.09
+    },
+    {
+      "src": "2013",
+      "cx": 0.5,
+      "cy": 0.45,
+      "h": 0.8,
+      "deint": false,
+      "ss": 14.0,
+      "dur": 1.09
+    },
+    {
+      "src": "2026",
+      "cx": 0.5,
+      "cy": 0.5,
+      "h": 1.0,
+      "deint": false,
+      "ss": 15.0,
+      "dur": 1.08
+    },
+    {
+      "src": "1997",
+      "cx": 0.5,
+      "cy": 0.5,
+      "h": 1.0,
+      "deint": false,
+      "ss": 14.0,
+      "dur": 7.0
+    },
+    {
+      "src": "2005",
+      "cx": 0.5,
+      "cy": 0.5,
+      "h": 1.0,
+      "deint": false,
+      "ss": 43.0,
+      "dur": 7.0
+    },
+    {
+      "src": "2013",
+      "cx": 0.5,
+      "cy": 0.45,
+      "h": 0.8,
+      "deint": false,
+      "ss": 99.8,
+      "dur": 7.0
+    },
+    {
+      "src": "2026",
+      "cx": 0.5,
+      "cy": 0.5,
+      "h": 1.0,
+      "deint": false,
+      "ss": 21.0,
+      "dur": 7.0
+    },
+    {
+      "src": "1997",
+      "cx": 0.5,
+      "cy": 0.5,
+      "h": 1.0,
+      "deint": false,
+      "ss": 36.0,
+      "dur": 0.95
+    },
+    {
+      "src": "2005",
+      "cx": 0.5,
+      "cy": 0.5,
+      "h": 1.0,
+      "deint": false,
+      "ss": 53.5,
+      "dur": 0.95
+    },
+    {
+      "src": "2013",
+      "cx": 0.5,
+      "cy": 0.45,
+      "h": 0.8,
+      "deint": false,
+      "ss": 13.0,
+      "dur": 0.95
+    },
+    {
+      "src": "2026",
+      "cx": 0.5,
+      "cy": 0.5,
+      "h": 1.0,
+      "deint": false,
+      "ss": 30.85,
+      "dur": 6.1
+    }
+  ],
+  "audio": [
+    {
+      "src": "1997",
+      "ss": 9.65,
+      "dur": 11.35,
+      "at": 0.0,
+      "baixo": {
+        "ate": 4.15,
+        "vol": 0.18
+      }
+    },
+    {
+      "src": "2005",
+      "ss": 43.0,
+      "dur": 7.0,
+      "at": 11.35
+    },
+    {
+      "src": "2013",
+      "ss": 99.8,
+      "dur": 7.0,
+      "at": 18.35
+    },
+    {
+      "src": "2026",
+      "ss": 21.0,
+      "dur": 15.95,
+      "at": 25.35,
+      "fade": 2.5
+    }
+  ],
+  "voz": {
+    "arq": "/Users/andrehz/Documents/Githubhz/setlists-pj-ev/reels-especiais/better-man-decadas/saida/voz-gancho.mp3",
+    "at": 0.12,
+    "tempo": 1.05,
+    "vol": 1.3
+  },
+  "overlay": {
+    "duracao": 41.3,
+    "bpm": 126,
+    "gancho": {
+      "t": 0,
+      "dur": 4.35,
+      "l1": "ATRAVESSOU 4 DÉCADAS.",
+      "l2": "QUAL A SUA PREFERIDA?",
+      "t2": 3.0
+    },
+    "epocas": [
+      {
+        "ano": 1997,
+        "data": "14 NOV 1997",
+        "local": "OAKLAND COLISEUM / CALIFÓRNIA"
+      },
+      {
+        "ano": 2005,
+        "data": "03 DEZ 2005",
+        "local": "PACAEMBU / SÃO PAULO"
+      },
+      {
+        "ano": 2013,
+        "data": "31 MAR 2013",
+        "local": "LOLLAPALOOZA / SÃO PAULO"
+      },
+      {
+        "ano": 2026,
+        "data": "27 SET 2026",
+        "local": "OHANA FESTIVAL / CALIFÓRNIA"
+      }
+    ],
+    "trocas": [
+      {
+        "t": 4.35,
+        "ep": 0
+      },
+      {
+        "t": 11.35,
+        "ep": 1
+      },
+      {
+        "t": 18.35,
+        "ep": 2
+      },
+      {
+        "t": 25.35,
+        "ep": 3
+      },
+      {
+        "t": 32.35,
+        "ep": 0,
+        "rapido": true,
+        "tudo": true
+      },
+      {
+        "t": 33.3,
+        "ep": 1,
+        "rapido": true
+      },
+      {
+        "t": 34.25,
+        "ep": 2,
+        "rapido": true
+      },
+      {
+        "t": 35.2,
+        "ep": 3,
+        "rapido": true
+      }
+    ],
+    "pergunta": {
+      "t": 36.16,
+      "texto": "QUAL DÉCADA VOCÊ PREFERE?"
+    },
+    "final": {
+      "t": 38.8
+    }
+  }
+}

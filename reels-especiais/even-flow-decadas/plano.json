@@ -1,0 +1,231 @@
+{
+  "nome": "even-flow",
+  "duracao": 40.9,
+  "xfade": 0.2,
+  "video": [
+    {
+      "src": "1992",
+      "ss": 52.5,
+      "dur": 1.09,
+      "cx": 0.55,
+      "cy": 0.45,
+      "h": 0.85,
+      "deint": false
+    },
+    {
+      "src": "2000",
+      "ss": 2743.0,
+      "dur": 1.09,
+      "cx": 0.5,
+      "cy": 0.45,
+      "h": 0.9,
+      "deint": false
+    },
+    {
+      "src": "2016",
+      "ss": 381.0,
+      "dur": 1.09,
+      "cx": 0.55,
+      "cy": 0.45,
+      "h": 0.9,
+      "deint": false
+    },
+    {
+      "src": "2024",
+      "ss": 112.0,
+      "dur": 1.08,
+      "cx": 0.47,
+      "cy": 0.4,
+      "h": 0.6,
+      "deint": false
+    },
+    {
+      "src": "1992",
+      "ss": 36.1,
+      "dur": 7.0,
+      "cx": 0.56,
+      "cy": 0.45,
+      "h": 0.85,
+      "deint": false
+    },
+    {
+      "src": "2000",
+      "ss": 2749.15,
+      "dur": 6.8,
+      "cx": 0.5,
+      "cy": 0.45,
+      "h": 0.9,
+      "deint": false
+    },
+    {
+      "src": "2016",
+      "ss": 409.7,
+      "dur": 7.0,
+      "cx": 0.86,
+      "cy": 0.45,
+      "h": 0.9,
+      "deint": false
+    },
+    {
+      "src": "2024",
+      "ss": 118.4,
+      "dur": 6.8,
+      "cx": 0.48,
+      "cy": 0.4,
+      "h": 0.6,
+      "deint": false
+    },
+    {
+      "src": "1992",
+      "ss": 55.0,
+      "dur": 0.95,
+      "cx": 0.59,
+      "cy": 0.45,
+      "h": 0.85,
+      "deint": false
+    },
+    {
+      "src": "2000",
+      "ss": 2741.5,
+      "dur": 0.95,
+      "cx": 0.5,
+      "cy": 0.45,
+      "h": 0.9,
+      "deint": false
+    },
+    {
+      "src": "2016",
+      "ss": 410.0,
+      "dur": 0.95,
+      "cx": 0.87,
+      "cy": 0.45,
+      "h": 0.9,
+      "deint": false
+    },
+    {
+      "src": "2024",
+      "ss": 49.8,
+      "dur": 6.1,
+      "cx": 0.33,
+      "cy": 0.4,
+      "h": 0.6,
+      "deint": false
+    }
+  ],
+  "audio": [
+    {
+      "src": "1992",
+      "ss": 31.75,
+      "dur": 11.35,
+      "at": 0.0,
+      "baixo": {
+        "ate": 4.15,
+        "vol": 0.18
+      }
+    },
+    {
+      "src": "2000",
+      "ss": 2749.15,
+      "dur": 6.8,
+      "at": 11.35
+    },
+    {
+      "src": "2016",
+      "ss": 409.7,
+      "dur": 7.0,
+      "at": 18.15
+    },
+    {
+      "src": "2024",
+      "ss": 118.4,
+      "dur": 16.3,
+      "at": 25.15,
+      "fade": 2.5
+    }
+  ],
+  "voz": {
+    "arq": "/Users/andrehz/Documents/Githubhz/setlists-pj-ev/reels-especiais/better-man-decadas/saida/voz-gancho.mp3",
+    "at": 0.12,
+    "tempo": 1.05,
+    "vol": 1.3
+  },
+  "overlay": {
+    "duracao": 40.9,
+    "bpm": 126,
+    "gancho": {
+      "t": 0,
+      "dur": 4.35,
+      "l1": "ATRAVESSOU 4 DÉCADAS.",
+      "l2": "QUAL A SUA PREFERIDA?",
+      "t2": 3.0
+    },
+    "epocas": [
+      {
+        "ano": 1992,
+        "data": "08 JUN 1992",
+        "local": "PINKPOP / HOLANDA"
+      },
+      {
+        "ano": 2000,
+        "data": "12 JUN 2000",
+        "local": "PINKPOP / HOLANDA"
+      },
+      {
+        "ano": 2016,
+        "data": "29 ABR 2016",
+        "local": "WELLS FARGO CENTER / FILADÉLFIA"
+      },
+      {
+        "ano": 2024,
+        "data": "27 SET 2024",
+        "local": "OHANA FESTIVAL / CALIFÓRNIA"
+      }
+    ],
+    "trocas": [
+      {
+        "t": 4.35,
+        "ep": 0
+      },
+      {
+        "t": 11.35,
+        "ep": 1
+      },
+      {
+        "t": 18.15,
+        "ep": 2
+      },
+      {
+        "t": 25.15,
+        "ep": 3
+      },
+      {
+        "t": 31.95,
+        "ep": 0,
+        "rapido": true,
+        "tudo": true
+      },
+      {
+        "t": 32.9,
+        "ep": 1,
+        "rapido": true
+      },
+      {
+        "t": 33.85,
+        "ep": 2,
+        "rapido": true
+      },
+      {
+        "t": 34.8,
+        "ep": 3,
+        "rapido": true
+      }
+    ],
+    "pergunta": {
+      "t": 35.76,
+      "texto": "QUAL DÉCADA VOCÊ PREFERE?"
+    },
+    "final": {
+      "t": 38.4
+    }
+  }
+}

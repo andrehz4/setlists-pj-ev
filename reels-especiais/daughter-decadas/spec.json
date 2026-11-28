@@ -1,0 +1,83 @@
+{
+ "nome": "daughter",
+ "cauda": 9.5,
+ "eras": [
+  {
+   "src": "1994bridge",
+   "ss": 16.2,
+   "dur": 7.0,
+   "cx": 0.48,
+   "cy": 0.45,
+   "h": 0.8,
+   "ano": 1994,
+   "data": "OUT 1994",
+   "local": "BRIDGE SCHOOL / CALIFÓRNIA",
+   "gancho": {
+    "ss": 60.0,
+    "cx": 0.38
+   },
+   "rapido": {
+    "ss": 124.0,
+    "cx": 0.45
+   }
+  },
+  {
+   "src": "2005",
+   "ss": 108.5,
+   "dur": 6.8,
+   "cx": 0.58,
+   "cy": 0.5,
+   "h": 1.0,
+   "ano": 2005,
+   "data": "03 DEZ 2005",
+   "local": "PACAEMBU / SÃO PAULO",
+   "gancho": {
+    "ss": 123.0,
+    "cx": 0.5
+   },
+   "rapido": {
+    "ss": 139.5,
+    "cx": 0.52
+   }
+  },
+  {
+   "src": "2018",
+   "ss": 236.3,
+   "cx": 0.6,
+   "cy": 0.42,
+   "h": 0.8,
+   "ano": 2018,
+   "data": "10 AGO 2018",
+   "local": "SAFECO FIELD / SEATTLE",
+   "gancho": {
+    "ss": 240.0,
+    "cx": 0.55,
+    "cy": 0.42
+   },
+   "rapido": {
+    "ss": 233.0,
+    "cx": 0.6
+   },
+   "dur": 6.8
+  },
+  {
+   "src": "2024",
+   "ss": 326.0,
+   "cx": 0.56,
+   "cy": 0.42,
+   "h": 0.7,
+   "ano": 2024,
+   "data": "27 SET 2024",
+   "local": "OHANA FESTIVAL / CALIFÓRNIA",
+   "gancho": {
+    "ss": 158.0,
+    "cx": 0.58
+   },
+   "rapido": {
+    "ss": 170.0,
+    "cx": 0.6
+   },
+   "dur": 6.9
+  }
+ ]
+}

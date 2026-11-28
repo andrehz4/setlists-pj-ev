@@ -1,0 +1,92 @@
+{
+ "nome": "alive",
+ "cauda": 9.5,
+ "eras": [
+  {
+   "src": "1992",
+   "ss": 725.5,
+   "cx": 0.45,
+   "cy": 0.45,
+   "h": 0.8,
+   "ano": 1992,
+   "data": "08 JUN 1992",
+   "local": "PINKPOP / HOLANDA",
+   "gancho": {
+    "ss": 757.0
+   },
+   "rapido": {
+    "ss": 762.0,
+    "cx": 0.42
+   },
+   "dur": 6.9
+  },
+  {
+   "src": "2005",
+   "ss": 64.3,
+   "cx": 0.42,
+   "cy": 0.5,
+   "h": 1.0,
+   "ano": 2005,
+   "data": "03 DEZ 2005",
+   "local": "PACAEMBU / SÃO PAULO",
+   "gancho": {
+    "ss": 74.0
+   },
+   "rapido": {
+    "ss": 76.0
+   }
+  },
+  {
+   "src": "2018",
+   "ss": 173.6,
+   "cx": 0.53,
+   "cy": 0.38,
+   "h": 0.5,
+   "ano": 2018,
+   "data": "24 MAR 2018",
+   "local": "LOLLAPALOOZA / SÃO PAULO",
+   "gancho": {
+    "ss": 186.0,
+    "cx": 0.5
+   },
+   "rapido": {
+    "ss": 185.0
+   }
+  },
+  {
+   "src": "2024",
+   "ss": 88.6,
+   "cx": 0.53,
+   "cy": 0.4,
+   "h": 0.55,
+   "ano": 2024,
+   "data": "29 SET 2024",
+   "local": "OHANA FESTIVAL / CALIFÓRNIA",
+   "gancho": {
+    "ss": 82.0,
+    "cx": 0.55
+   },
+   "rapido": {
+    "ss": 84.0,
+    "cx": 0.5
+   },
+   "pecas": [
+    {
+     "ss": 88.6,
+     "dur": 1.4,
+     "cx": 0.53
+    },
+    {
+     "ss": 90.0,
+     "dur": 2.0,
+     "cx": 0.45
+    },
+    {
+     "ss": 92.0,
+     "dur": 3.6,
+     "cx": 0.56
+    }
+   ]
+  }
+ ]
+}

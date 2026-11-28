@@ -1,0 +1,100 @@
+{
+ "nome": "yellow-ledbetter",
+ "eras": [
+  {
+   "src": "1996",
+   "ss": 2720.8,
+   "cx": 0.55,
+   "cy": 0.5,
+   "h": 1.0,
+   "ano": 1996,
+   "data": "19 OUT 1996",
+   "local": "BRIDGE SCHOOL / CALIFÓRNIA",
+   "gancho": {
+    "ss": 2746.5,
+    "cx": 0.55
+   },
+   "rapido": {
+    "ss": 2833.5,
+    "cx": 0.55
+   }
+  },
+  {
+   "src": "2003",
+   "ss": 75.6,
+   "cx": 0.47,
+   "cy": 0.5,
+   "h": 1.0,
+   "ano": 2003,
+   "data": "08 JUL 2003",
+   "local": "MADISON SQUARE GARDEN / NOVA YORK",
+   "gancho": {
+    "ss": 80.0,
+    "cx": 0.45
+   },
+   "rapido": {
+    "ss": 168.0,
+    "cx": 0.5
+   }
+  },
+  {
+   "src": "2018",
+   "ss": 370.6,
+   "cx": 0.53,
+   "cy": 0.5,
+   "h": 1.0,
+   "ano": 2018,
+   "data": "24 MAR 2018",
+   "local": "LOLLAPALOOZA / SÃO PAULO",
+   "pecas": [
+    {
+     "ss": 370.6,
+     "dur": 2.7,
+     "cx": 0.53
+    },
+    {
+     "ss": 373.3,
+     "dur": 1.0,
+     "cx": 0.56
+    },
+    {
+     "ss": 374.3,
+     "dur": 1.0,
+     "cx": 0.57
+    },
+    {
+     "ss": 375.3,
+     "dur": 1.0,
+     "cx": 0.66
+    },
+    {
+     "ss": 376.3,
+     "dur": 1.3,
+     "cx": 0.53
+    }
+   ],
+   "gancho": {
+    "ss": 462.0,
+    "cx": 0.55
+   },
+   "rapido": {
+    "ss": 462.5,
+    "cx": 0.55
+   }
+  },
+  {
+   "src": "2024",
+   "ss": 556.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "h": 1.0,
+   "ano": 2024,
+   "data": "27 SET 2024",
+   "local": "OHANA FESTIVAL / CALIFÓRNIA",
+   "gancho": {
+    "ss": 568.0,
+    "cx": 0.5
+   }
+  }
+ ]
+}
