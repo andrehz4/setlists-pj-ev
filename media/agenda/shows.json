@@ -1,59 +1,73 @@
 {
-  "atualizado": "2026-11-29T12:17:53.152Z",
+  "atualizado": "2026-11-29T20:39:01.437Z",
   "bandas": {
     "blaymorphed": {
-      "lidoEm": "2026-11-29T12:17:42.769Z",
-      "seguidores": 33452,
-      "ultimoPost": "2026-11-13T21:27:23+0000"
+      "lidoEm": "2026-11-29T20:38:52.593Z",
+      "seguidores": 33461,
+      "ultimoPost": "2026-11-29T20:33:41+0000"
     },
     "blackcirclepj": {
-      "lidoEm": "2026-11-29T12:17:43.908Z",
-      "seguidores": 103350,
+      "lidoEm": "2026-11-29T20:38:53.437Z",
+      "seguidores": 103341,
       "ultimoPost": "2026-11-26T21:27:09+0000"
     },
     "singlesplayspearljam": {
-      "lidoEm": "2026-11-29T12:17:44.942Z",
-      "seguidores": 9330,
+      "lidoEm": "2026-11-29T20:38:54.273Z",
+      "seguidores": 9328,
       "ultimoPost": "2025-07-07T16:21:11+0000"
     },
     "pjnoventa": {
-      "lidoEm": "2026-11-29T12:17:46.244Z",
-      "seguidores": 74867,
+      "lidoEm": "2026-11-29T20:38:55.405Z",
+      "seguidores": 74871,
       "ultimoPost": "2026-11-28T18:13:28+0000"
     },
     "pearljamsp": {
-      "lidoEm": "2026-11-29T12:17:47.414Z",
-      "seguidores": 21663,
+      "lidoEm": "2026-11-29T20:38:56.736Z",
+      "seguidores": 21669,
       "ultimoPost": "2026-11-23T20:37:20+0000"
     },
     "pearljamcoverribeirao": {
-      "lidoEm": "2026-11-29T12:17:48.531Z",
-      "seguidores": 33745,
-      "ultimoPost": "2026-11-27T19:56:46+0000"
+      "lidoEm": "2026-11-29T20:38:57.595Z",
+      "seguidores": 33748,
+      "ultimoPost": "2026-11-29T17:00:05+0000"
     },
     "thehomerpj": {
-      "lidoEm": "2026-11-29T12:17:50.064Z",
-      "seguidores": 6356,
+      "lidoEm": "2026-11-29T20:38:58.903Z",
+      "seguidores": 6361,
       "ultimoPost": "2026-11-28T14:08:16+0000"
     },
     "pearljam.bandajeremy": {
-      "lidoEm": "2026-11-29T12:17:51.412Z",
-      "seguidores": 6172,
+      "lidoEm": "2026-11-29T20:38:59.835Z",
+      "seguidores": 6171,
       "ultimoPost": "2026-10-28T23:39:01+0000"
     },
     "loveboat_tribute": {
-      "lidoEm": "2026-11-29T12:17:52.506Z",
-      "seguidores": 3826,
+      "lidoEm": "2026-11-29T20:39:00.852Z",
+      "seguidores": 3827,
       "ultimoPost": "2026-09-13T18:23:12+0000"
     },
     "banda_alivepj": {
-      "lidoEm": "2026-11-29T12:17:53.054Z",
-      "seguidores": 224,
+      "lidoEm": "2026-11-29T20:39:01.375Z",
+      "seguidores": 225,
       "ultimoPost": "2026-11-24T00:55:42+0000"
     }
   },
   "oficial": [],
   "shows": [
+    {
+      "id": "blaymorphed-2026-12-04-sao-bernardo",
+      "banda": "blaymorphed",
+      "nome": "Blaymorphed",
+      "data": "2026-12-04",
+      "casa": "goldensquareshopping",
+      "casaNome": null,
+      "cidade": "São Bernardo",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
+    },
     {
       "id": "banda_alivepj-2026-12-05-local",
       "banda": "banda_alivepj",
@@ -67,6 +81,20 @@
       "observacao": null,
       "hora": "21:00",
       "fonte": "https://www.instagram.com/p/DgGtrmxh8Bm/"
+    },
+    {
+      "id": "blaymorphed-2026-12-05-uberlandia",
+      "banda": "blaymorphed",
+      "nome": "Blaymorphed",
+      "data": "2026-12-05",
+      "casa": "londonpubudi",
+      "casaNome": null,
+      "cidade": "Uberlândia",
+      "uf": "MG",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
     },
     {
       "id": "pearljamcoverribeirao-2026-12-05-ribeirao-preto",
@@ -97,6 +125,34 @@
       "fonte": "https://www.instagram.com/p/DgQexPEzWvC/"
     },
     {
+      "id": "blaymorphed-2026-12-07-maua",
+      "banda": "blaymorphed",
+      "nome": "Blaymorphed",
+      "data": "2026-12-07",
+      "casa": "comics_smashburger",
+      "casaNome": null,
+      "cidade": "Mauá",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
+    },
+    {
+      "id": "blaymorphed-2026-12-11-sao-bernardo",
+      "banda": "blaymorphed",
+      "nome": "Blaymorphed",
+      "data": "2026-12-11",
+      "casa": "barrockclub",
+      "casaNome": null,
+      "cidade": "São Bernardo",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
+    },
+    {
       "id": "pearljamcoverribeirao-2026-12-11-ribeirao-preto",
       "banda": "pearljamcoverribeirao",
       "nome": "Pearl Jam Cover Ribeirão",
@@ -112,6 +168,20 @@
       "detalhe": "https://www.instagram.com/reel/Dff3wf9OxQf/"
     },
     {
+      "id": "blaymorphed-2026-12-12-sao-miguel-pta",
+      "banda": "blaymorphed",
+      "nome": "Blaymorphed",
+      "data": "2026-12-12",
+      "casa": "ccdestaque",
+      "casaNome": null,
+      "cidade": "São Miguel Pta",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
+    },
+    {
       "id": "blaymorphed-2026-12-17-stones-bar",
       "banda": "blaymorphed",
       "nome": "Blaymorphed",
@@ -124,6 +194,20 @@
       "observacao": null,
       "hora": null,
       "fonte": "https://www.instagram.com/p/DfsmF1Shmf2/"
+    },
+    {
+      "id": "blaymorphed-2026-12-18-campinas",
+      "banda": "blaymorphed",
+      "nome": "Blaymorphed",
+      "data": "2026-12-18",
+      "casa": "santorockbarcampinas",
+      "casaNome": null,
+      "cidade": "Campinas",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
     },
     {
       "id": "pearljamcoverribeirao-2026-12-18-uberaba",
@@ -154,6 +238,20 @@
       "fonte": "https://www.instagram.com/p/DgS31ABm8G-/"
     },
     {
+      "id": "blaymorphed-2026-12-19-santo-andre",
+      "banda": "blaymorphed",
+      "nome": "Blaymorphed",
+      "data": "2026-12-19",
+      "casa": "santorockbar",
+      "casaNome": null,
+      "cidade": "Santo André",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
+    },
+    {
       "id": "pearljamcoverribeirao-2026-12-19-uberlandia",
       "banda": "pearljamcoverribeirao",
       "nome": "Pearl Jam Cover Ribeirão",
@@ -181,6 +279,34 @@
       "observacao": "unplugged",
       "hora": null,
       "fonte": "https://www.instagram.com/p/DYXLREvAhOy/"
+    },
+    {
+      "id": "blaymorphed-2026-12-20-sao-bernardo",
+      "banda": "blaymorphed",
+      "nome": "Blaymorphed",
+      "data": "2026-12-20",
+      "casa": "choppdovelosooficial",
+      "casaNome": null,
+      "cidade": "São Bernardo",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
+    },
+    {
+      "id": "blaymorphed-2026-12-23-guarulhos",
+      "banda": "blaymorphed",
+      "nome": "Blaymorphed",
+      "data": "2026-12-23",
+      "casa": "thelordblackpub",
+      "casaNome": null,
+      "cidade": "Guarulhos",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
     },
     {
       "id": "pearljamcoverribeirao-2026-12-23-bauru",
