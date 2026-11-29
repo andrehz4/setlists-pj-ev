@@ -1,115 +1,59 @@
 {
-  "atualizado": "2026-11-28T20:13:50.016Z",
+  "atualizado": "2026-11-29T12:17:53.152Z",
   "bandas": {
     "blaymorphed": {
-      "lidoEm": "2026-11-28T20:13:40.217Z",
-      "seguidores": 33428,
+      "lidoEm": "2026-11-29T12:17:42.769Z",
+      "seguidores": 33452,
       "ultimoPost": "2026-11-13T21:27:23+0000"
     },
     "blackcirclepj": {
-      "lidoEm": "2026-11-28T20:13:41.205Z",
-      "seguidores": 103324,
+      "lidoEm": "2026-11-29T12:17:43.908Z",
+      "seguidores": 103350,
       "ultimoPost": "2026-11-26T21:27:09+0000"
     },
     "singlesplayspearljam": {
-      "lidoEm": "2026-11-28T20:13:42.484Z",
+      "lidoEm": "2026-11-29T12:17:44.942Z",
       "seguidores": 9330,
       "ultimoPost": "2025-07-07T16:21:11+0000"
     },
     "pjnoventa": {
-      "lidoEm": "2026-11-28T20:13:43.910Z",
-      "seguidores": 74860,
+      "lidoEm": "2026-11-29T12:17:46.244Z",
+      "seguidores": 74867,
       "ultimoPost": "2026-11-28T18:13:28+0000"
     },
     "pearljamsp": {
-      "lidoEm": "2026-11-28T20:13:45.182Z",
-      "seguidores": 21658,
+      "lidoEm": "2026-11-29T12:17:47.414Z",
+      "seguidores": 21663,
       "ultimoPost": "2026-11-23T20:37:20+0000"
     },
     "pearljamcoverribeirao": {
-      "lidoEm": "2026-11-28T20:13:46.158Z",
-      "seguidores": 33734,
+      "lidoEm": "2026-11-29T12:17:48.531Z",
+      "seguidores": 33745,
       "ultimoPost": "2026-11-27T19:56:46+0000"
     },
     "thehomerpj": {
-      "lidoEm": "2026-11-28T20:13:47.472Z",
-      "seguidores": 6349,
+      "lidoEm": "2026-11-29T12:17:50.064Z",
+      "seguidores": 6356,
       "ultimoPost": "2026-11-28T14:08:16+0000"
     },
     "pearljam.bandajeremy": {
-      "lidoEm": "2026-11-28T20:13:48.315Z",
-      "seguidores": 6173,
+      "lidoEm": "2026-11-29T12:17:51.412Z",
+      "seguidores": 6172,
       "ultimoPost": "2026-10-28T23:39:01+0000"
     },
     "loveboat_tribute": {
-      "lidoEm": "2026-11-28T20:13:49.331Z",
-      "seguidores": 3827,
+      "lidoEm": "2026-11-29T12:17:52.506Z",
+      "seguidores": 3826,
       "ultimoPost": "2026-09-13T18:23:12+0000"
     },
     "banda_alivepj": {
-      "lidoEm": "2026-11-28T20:13:49.917Z",
+      "lidoEm": "2026-11-29T12:17:53.054Z",
       "seguidores": 224,
       "ultimoPost": "2026-11-24T00:55:42+0000"
     }
   },
   "oficial": [],
   "shows": [
-    {
-      "id": "blaymorphed-2026-11-28-campinas",
-      "banda": "blaymorphed",
-      "nome": "Blaymorphed",
-      "data": "2026-11-28",
-      "casa": "santorockbarcampinas",
-      "casaNome": null,
-      "cidade": "Campinas",
-      "uf": "SP",
-      "fechado": false,
-      "observacao": null,
-      "hora": "22:00",
-      "fonte": "https://www.instagram.com/p/DfSTceTN0x3/"
-    },
-    {
-      "id": "pearljamsp-2026-11-28-barueri",
-      "banda": "pearljamsp",
-      "nome": "Lost Dogs",
-      "data": "2026-11-28",
-      "casa": null,
-      "casaNome": "Rocknspeto",
-      "cidade": "Barueri",
-      "uf": "SP",
-      "fechado": false,
-      "observacao": null,
-      "hora": "21:00",
-      "fonte": "https://www.instagram.com/p/DfSVhjYxuxQ/"
-    },
-    {
-      "id": "pjnoventa-2026-11-28-strongwash",
-      "banda": "pjnoventa",
-      "nome": "PJ 90",
-      "data": "2026-11-28",
-      "casa": "strongwash",
-      "casaNome": null,
-      "cidade": "Guarulhos",
-      "uf": "SP",
-      "fechado": false,
-      "observacao": null,
-      "hora": "22:30",
-      "fonte": "https://www.instagram.com/p/DgD-VtiuPIK/"
-    },
-    {
-      "id": "thehomerpj-2026-11-28-iron-rock",
-      "banda": "thehomerpj",
-      "nome": "The Homer",
-      "data": "2026-11-28",
-      "casa": null,
-      "casaNome": "Iron Rock",
-      "cidade": "Belo Horizonte",
-      "uf": "MG",
-      "fechado": false,
-      "observacao": null,
-      "hora": null,
-      "fonte": "https://www.instagram.com/p/DYXLREvAhOy/"
-    },
     {
       "id": "banda_alivepj-2026-12-05-local",
       "banda": "banda_alivepj",
