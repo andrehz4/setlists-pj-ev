@@ -1,0 +1,18 @@
+{
+  "runAt": "2026-12-01T21:10Z",
+  "marco": "18:00 BRT",
+  "pendingTotal": 8,
+  "distribution": { "midia": 2, "community-digest": 0, "community-spotlight": 0, "shop": 3, "pjcom-news": 2, "instagram-oficial": 1 },
+  "approved": [
+    { "id": "47101823b0", "titulo": "Primeiro dos Ten Days: Ten Live chega ao streaming, com o vídeo de Why Go", "kind": "instagram-oficial" },
+    { "id": "ef24c41ccc", "titulo": "Mike McCready abre o jogo: guitarras quebradas, sobriedade e Farewell to Seasons", "kind": "midia" },
+    { "id": "823bfc80c4", "titulo": "Pôsteres de São Paulo e do Ohana do Eddie chegam à loja do Ten Club", "kind": "shop" },
+    { "id": "1f723b5a2f", "titulo": "Black, de E Ballad a hino: a história da música mais doída de Ten", "kind": "midia" }
+  ],
+  "skipped": [
+    { "id": "775df16fc1", "title": "Day 1: Ten Live", "reason": "texto vazio (coberto pelo post do Instagram 47101823b0)" },
+    { "id": "e17eaf79ad", "title": "Ten Days of Pearl Jam 2026", "reason": "texto vazio (já publicado: f9043698c1)" },
+    { "id": "b20db9d614", "title": "Eddie Vedder 11/22 Sao Paulo Event Poster", "reason": "agrupado em 823bfc80c4" },
+    { "id": "4a0ea4dd61", "title": "Eddie Vedder 9/25 Ohana Poster", "reason": "agrupado em 823bfc80c4" }
+  ]
+}
