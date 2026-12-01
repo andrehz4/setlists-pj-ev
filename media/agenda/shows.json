@@ -1,54 +1,54 @@
 {
-  "atualizado": "2026-12-01T02:25:05.999Z",
+  "atualizado": "2026-12-01T12:18:19.794Z",
   "bandas": {
     "blaymorphed": {
-      "lidoEm": "2026-12-01T02:24:52.131Z",
-      "seguidores": 33482,
+      "lidoEm": "2026-12-01T12:18:03.751Z",
+      "seguidores": 33487,
       "ultimoPost": "2026-11-29T20:33:41+0000"
     },
     "blackcirclepj": {
-      "lidoEm": "2026-12-01T02:24:53.627Z",
+      "lidoEm": "2026-12-01T12:18:05.245Z",
       "seguidores": 103363,
       "ultimoPost": "2026-11-26T21:27:09+0000"
     },
     "singlesplayspearljam": {
-      "lidoEm": "2026-12-01T02:24:54.755Z",
-      "seguidores": 9328,
+      "lidoEm": "2026-12-01T12:18:07.173Z",
+      "seguidores": 9327,
       "ultimoPost": "2025-07-07T16:21:11+0000"
     },
     "pjnoventa": {
-      "lidoEm": "2026-12-01T02:24:56.759Z",
-      "seguidores": 74858,
+      "lidoEm": "2026-12-01T12:18:09.969Z",
+      "seguidores": 74854,
       "ultimoPost": "2026-11-30T01:57:55+0000"
     },
     "pearljamsp": {
-      "lidoEm": "2026-12-01T02:24:58.620Z",
-      "seguidores": 21676,
+      "lidoEm": "2026-12-01T12:18:11.626Z",
+      "seguidores": 21677,
       "ultimoPost": "2026-11-30T23:35:42+0000"
     },
     "pearljamcoverribeirao": {
-      "lidoEm": "2026-12-01T02:24:59.915Z",
-      "seguidores": 33772,
+      "lidoEm": "2026-12-01T12:18:13.699Z",
+      "seguidores": 33773,
       "ultimoPost": "2026-11-29T17:00:05+0000"
     },
     "thehomerpj": {
-      "lidoEm": "2026-12-01T02:25:02.502Z",
-      "seguidores": 6364,
+      "lidoEm": "2026-12-01T12:18:15.876Z",
+      "seguidores": 6363,
       "ultimoPost": "2026-11-28T14:08:16+0000"
     },
     "pearljam.bandajeremy": {
-      "lidoEm": "2026-12-01T02:25:03.905Z",
+      "lidoEm": "2026-12-01T12:18:17.226Z",
       "seguidores": 6171,
       "ultimoPost": "2026-10-28T23:39:01+0000"
     },
     "loveboat_tribute": {
-      "lidoEm": "2026-12-01T02:25:05.323Z",
-      "seguidores": 3826,
+      "lidoEm": "2026-12-01T12:18:18.656Z",
+      "seguidores": 3825,
       "ultimoPost": "2026-09-13T18:23:12+0000"
     },
     "banda_alivepj": {
-      "lidoEm": "2026-12-01T02:25:05.953Z",
-      "seguidores": 238,
+      "lidoEm": "2026-12-01T12:18:19.456Z",
+      "seguidores": 239,
       "ultimoPost": "2026-11-24T00:55:42+0000"
     }
   },
@@ -60,12 +60,12 @@
       "nome": "Lost Dogs",
       "data": "2026-12-03",
       "casa": "latavelharock",
-      "casaNome": null,
+      "casaNome": "Lata Velha",
       "cidade": "Osasco",
       "uf": "SP",
       "fechado": false,
-      "observacao": null,
-      "hora": null,
+      "observacao": "Into The Wild solo",
+      "hora": "21:00",
       "fonte": "https://www.instagram.com/p/DgYkb0Lx5tH/"
     },
     {
@@ -97,16 +97,30 @@
       "fonte": "https://www.instagram.com/p/DgYi1EeRv_Y/"
     },
     {
+      "id": "pearljamsp-2026-12-04-sao-paulo",
+      "banda": "pearljamsp",
+      "nome": "Lost Dogs",
+      "data": "2026-12-04",
+      "casa": null,
+      "casaNome": "Fofinho Rock Clube",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/"
+    },
+    {
       "id": "pearljamsp-2026-12-04-alphaville",
       "banda": "pearljamsp",
       "nome": "Lost Dogs",
       "data": "2026-12-04",
       "casa": "caoveioalphaville",
-      "casaNome": null,
+      "casaNome": "Cão Véio",
       "cidade": "Alphaville",
       "uf": "SP",
       "fechado": false,
-      "observacao": null,
+      "observacao": "Into The Wild solo",
       "hora": "21:00",
       "fonte": "https://www.instagram.com/p/DgYmSi1x3vF/"
     },
@@ -137,6 +151,20 @@
       "observacao": null,
       "hora": null,
       "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
+    },
+    {
+      "id": "pearljamsp-2026-12-05-cotia",
+      "banda": "pearljamsp",
+      "nome": "Lost Dogs",
+      "data": "2026-12-05",
+      "casa": null,
+      "casaNome": "Rota 270",
+      "cidade": "Cotia",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": "23:00",
+      "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/"
     },
     {
       "id": "pearljamcoverribeirao-2026-12-05-ribeirao-preto",
@@ -195,6 +223,20 @@
       "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
     },
     {
+      "id": "pearljamsp-2026-12-10-sao-paulo",
+      "banda": "pearljamsp",
+      "nome": "Lost Dogs",
+      "data": "2026-12-10",
+      "casa": null,
+      "casaNome": "Blues Beer",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": "Into The Wild solo",
+      "hora": "20:00",
+      "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/"
+    },
+    {
       "id": "blaymorphed-2026-12-11-sao-bernardo",
       "banda": "blaymorphed",
       "nome": "Blaymorphed",
@@ -207,6 +249,20 @@
       "observacao": null,
       "hora": null,
       "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
+    },
+    {
+      "id": "pearljamsp-2026-12-11-praia-grande",
+      "banda": "pearljamsp",
+      "nome": "Lost Dogs",
+      "data": "2026-12-11",
+      "casa": null,
+      "casaNome": "Kremlin Gastro Pub",
+      "cidade": "Praia Grande",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": "22:00",
+      "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/"
     },
     {
       "id": "pearljamcoverribeirao-2026-12-11-ribeirao-preto",
@@ -238,6 +294,20 @@
       "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
     },
     {
+      "id": "pearljamsp-2026-12-12-sao-jose-dos-campos",
+      "banda": "pearljamsp",
+      "nome": "Lost Dogs",
+      "data": "2026-12-12",
+      "casa": null,
+      "casaNome": "No Black Tie",
+      "cidade": "São José dos Campos",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": "22:00",
+      "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/"
+    },
+    {
       "id": "pjnoventa-2026-12-12-sao-paulo",
       "banda": "pjnoventa",
       "nome": "PJ 90",
@@ -266,6 +336,20 @@
       "fonte": "https://www.instagram.com/p/DfsmF1Shmf2/"
     },
     {
+      "id": "pearljamsp-2026-12-17-sao-paulo",
+      "banda": "pearljamsp",
+      "nome": "Lost Dogs",
+      "data": "2026-12-17",
+      "casa": null,
+      "casaNome": "Metrô Pub",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": "21:00",
+      "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/"
+    },
+    {
       "id": "pjnoventa-2026-12-17-sao-paulo",
       "banda": "pjnoventa",
       "nome": "PJ 90",
@@ -292,6 +376,20 @@
       "observacao": null,
       "hora": null,
       "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
+    },
+    {
+      "id": "pearljamsp-2026-12-18-sao-jose-do-rio-preto",
+      "banda": "pearljamsp",
+      "nome": "Lost Dogs",
+      "data": "2026-12-18",
+      "casa": null,
+      "casaNome": "Vila Dionísio",
+      "cidade": "São José do Rio Preto",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": "23:00",
+      "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/"
     },
     {
       "id": "pearljamcoverribeirao-2026-12-18-uberaba",
@@ -348,6 +446,20 @@
       "observacao": null,
       "hora": null,
       "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
+    },
+    {
+      "id": "pearljamsp-2026-12-19-ribeirao-preto",
+      "banda": "pearljamsp",
+      "nome": "Lost Dogs",
+      "data": "2026-12-19",
+      "casa": null,
+      "casaNome": "Vila Dionísio",
+      "cidade": "Ribeirão Preto",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": "23:00",
+      "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/"
     },
     {
       "id": "pearljamcoverribeirao-2026-12-19-uberlandia",
@@ -407,6 +519,20 @@
       "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
     },
     {
+      "id": "pearljamsp-2026-12-23-sao-paulo",
+      "banda": "pearljamsp",
+      "nome": "Lost Dogs",
+      "data": "2026-12-23",
+      "casa": null,
+      "casaNome": "Rock & Ribs",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": "aniversário do Eddie",
+      "hora": "19:00",
+      "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/"
+    },
+    {
       "id": "pearljamcoverribeirao-2026-12-23-bauru",
       "banda": "pearljamcoverribeirao",
       "nome": "Pearl Jam Cover Ribeirão",
@@ -419,6 +545,20 @@
       "observacao": null,
       "hora": null,
       "fonte": "https://www.instagram.com/p/Dfad1Rcv_ke/"
+    },
+    {
+      "id": "pearljamsp-2026-12-26-sao-paulo",
+      "banda": "pearljamsp",
+      "nome": "Lost Dogs",
+      "data": "2026-12-26",
+      "casa": null,
+      "casaNome": "Morrison Rock Bar",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": "Festa do Preto",
+      "hora": "21:00",
+      "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/"
     },
     {
       "id": "pearljamcoverribeirao-2026-12-26-ribeirao-preto",
