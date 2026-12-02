@@ -13,6 +13,12 @@
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #c9b483; }
       #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "IS", sans-serif; color: #17130f; }
       #fundo { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, #e3d2a4, #bfa872 85%); }
+      /* Fundo vivo: raios girando, setlist do Pacaembu nas laterais e vinil embaixo */
+      #raios { position: absolute; left: -660px; top: -240px; width: 2400px; height: 2400px; border-radius: 50%; background: repeating-conic-gradient(rgba(165,42,42,.13) 0deg 9deg, transparent 9deg 18deg); }
+      .faixa { position: absolute; top: 0; width: 150px; writing-mode: vertical-rl; white-space: nowrap; font: 900 130px/150px "BS"; text-transform: uppercase; color: rgba(23,19,15,.2); }
+      #fxa { left: 14px; } #fxb { right: 14px; }
+      #vinil { position: absolute; left: 190px; top: 1560px; width: 700px; height: 700px; border-radius: 50%; border: 6px solid #17130f;
+        background: radial-gradient(circle, #c9b483 0 2%, #a52a2a 2.5% 17%, transparent 17.5%), conic-gradient(rgba(255,255,255,.2), transparent 12% 38%, rgba(255,255,255,.2) 50%, transparent 62% 88%, rgba(255,255,255,.2)), repeating-radial-gradient(circle, #17130f 0 7px, #2d2620 8px 9px); }
       .apoio { position: absolute; left: 60px; right: 60px; top: 150px; height: 210px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
       .apoio .k { font: 700 38px "IS"; color: #fff; background: #a52a2a; padding: 6px 22px; margin-bottom: 14px; text-transform: uppercase; letter-spacing: .08em; }
       .apoio .t { font: 900 128px/0.95 "BS"; text-transform: uppercase; white-space: nowrap; }
@@ -35,6 +41,7 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="{{TOTAL}}">
       <div id="fundo"></div>
+      <div id="raios"></div><div class="faixa" id="fxa" data-layout-allow-overflow></div><div class="faixa" id="fxb" data-layout-allow-overflow></div><div id="vinil"></div>
       <div id="janela"><div id="cam">
         {{CLIPS}}
         {{MOLD}}{{ONDAS}}<img id="dedo" src="assets/dedo.svg" alt="" />
@@ -52,6 +59,13 @@
     <script>
       const D = {{DADOS}};
       const tl = gsap.timeline({ paused: true });
+      const TOT = {{TOTAL}};
+      document.querySelector("#fxa").textContent = "Go · Hail, Hail · Animal · Green Disease · Corduroy · Given to Fly · Even Flow · Faithfull · Untitled · MFC · Porch · I Got Id";
+      document.querySelector("#fxb").textContent = "Once · Glorified G · Do the Evolution · Better Man · Alive · Man of the Hour · Last Kiss · Rearviewmirror · Save You · Black · Jeremy";
+      tl.fromTo("#raios", { rotation: 0 }, { rotation: 220, duration: TOT, ease: "none" }, 0);
+      tl.fromTo("#vinil", { rotation: 0 }, { rotation: 360 * TOT / 4, duration: TOT, ease: "none" }, 0);
+      tl.fromTo("#fxa", { y: 0 }, { y: -45 * TOT, duration: TOT, ease: "none" }, 0);
+      tl.fromTo("#fxb", { y: -45 * TOT }, { y: 0, duration: TOT, ease: "none" }, 0);
       // Câmera: ponto (x, y) do site no centro da janela (702x1062 por dentro), sem mostrar borda vazia
       const W = 702, H = 1062, K = 1.8, lim = (v, min) => Math.min(0, Math.max(min, v));
       D.camera.forEach((c) => { const s = K * c.z, p = { scale: s, x: lim(W / 2 - c.x * s, W - 390 * s), y: lim(H / 2 - c.y * s, H - 844 * s), transformOrigin: "0 0" };
