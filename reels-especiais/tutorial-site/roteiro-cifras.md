@@ -1,6 +1,6 @@
 # Tutorial do site, episódio 2: Cifras
 
-Só o modo CIFRA, uma função por cena. A TAB é o episódio 3 (esperando o conserto). Aguarda o ok do Andre antes da voz.
+Só o modo CIFRA, uma função por cena. A TAB é o episódio 3 (esperando o conserto). Roteiro aprovado pelo Andre em 02/12/2026.
 Números contados na lista do site em 02/12/2026: 210 itens = 112 TAB+CIFRA, 79 só CIFRA, 11 só TAB, 8 "em breve".
 Com cifra: 191. Conferir de novo no dia da gravação. Música das telas: Black. Formato e padrão: iguais ao episódio 1.
 
@@ -56,8 +56,8 @@ Tela: METRÔNOMO ligado, setas da batida, controle de tamanho. Apoio: "TEMPO E B
 
 Tela: seletor VERSÃO, botões LETRA, TRADUÇÃO e ANÁLISE. Apoio: "TUDO NO MESMO LUGAR".
 
-### Cena 11, fecho (fixo da série, áudio do episódio 1)
-> Só mais um Fã de Pearl Jam. Link na bio. E me conta: qual foi o seu show?
+### Cena 11, fecho
+> Só mais um Fã de Pearl Jam. Link na bio. E me conta: qual você vai tocar primeiro?
 
 ## Cuidados
 
@@ -65,4 +65,3 @@ Tela: seletor VERSÃO, botões LETRA, TRADUÇÃO e ANÁLISE. Apoio: "TUDO NO MES
 - A mesa dos integrantes (volume, S, M) fala com o tocador da TAB, pelo código: fica pro episódio 3, depois do teste do Fable.
 - A engrenagem de ajustes está "em breve" no site: não mostrar.
 - Letra e cifra sempre rolando, sem parar numa estrofe inteira.
-- O fecho pergunta do show; opção pra este episódio: "E me conta: qual você vai tocar primeiro?" (só essa fala regravada).

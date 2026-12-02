@@ -4,11 +4,11 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { checarFala } from '../../../scripts/lib/pronuncia.mjs';
 import { duracao, nomeDoArquivo } from '../../../scripts/publish/agenda-reel/voz.mjs';
 import { MODELO } from '../../../scripts/publish/narracao/elevenlabs.mjs';
-import { RAIZ, comReacao, falado, falas } from './falas.mjs';
+import { RAIZ, VOZ_DIR, comReacao, falado, falas } from './falas.mjs';
 
 const VOZ = 'ORgG8rwdAiMYRug8RJwR';
 const CHAVE = process.env.ELEVEN_CHAVE || '/Users/andrehz/.elevenlabs-key-reserva3';
-const SAIDA = RAIZ + 'voz-eleven/', CACHE = SAIDA + 'cache/';
+const SAIDA = VOZ_DIR, CACHE = RAIZ + 'voz-eleven/cache/';
 
 const cenas = Object.entries(falas()).map(([n, t]) => ({ n: n.padStart(2, '0'), limpo: falado(t), texto: comReacao(n, falado(t)) }));
 let bloqueada = false;
@@ -31,7 +31,7 @@ async function gravar(texto, destino) {
   return Number(r.headers.get('character-cost')) || 0;
 }
 
-mkdirSync(CACHE, { recursive: true });
+mkdirSync(CACHE, { recursive: true }); mkdirSync(SAIDA, { recursive: true });
 let gasto = 0, total = 0;
 for (const c of cenas) {
   const arq = CACHE + nomeDoArquivo(VOZ, c.texto);
