@@ -1,5 +1,7 @@
 # scripts/agenda/vedder
 
+> **Ligar em produção:** seguir `ROTEIRO-MAC.md` (sessão no Mac). Prévia sem publicar: `previa.mjs`.
+
 Agenda **Eddie Vedder cover** (desde 02/12/2026): shows tributo à carreira solo do Eddie (Sergio Vedder solo da
 Blaymorphed, Into the Wild do Eddu da Lost Dogs, Eddu Vedder Symphonic...). Módulo apartado.
 
@@ -10,6 +12,7 @@ Blaymorphed, Into the Wild do Eddu da Lost Dogs, Eddu Vedder Symphonic...). Mód
 | `voz-vedder.mjs` | 8 aberturas do story com o nome do artista ("Hoje tem tributo ao Eddie Vedder com Sérgio Vedder!"). Gravar com `agenda-voz.yml`. |
 | `foto.mjs` | Foto REAL do artista (carrossel e story, no lugar do logo da banda): `media/agenda/fotos/<slug>.jpg`, gerada na coleta de `<slug>-manual.jpg` (prioridade) ou da foto de perfil do @ dele. Slugs: `eddu-vedder`, `sergio-vedder`, `lenny-prado`. Sem foto: logo da banda. |
 | `post.mjs` | Seleção (próximos 14 dias, sem show fechado), legenda e textos do carrossel. Usa o carrossel de ingressos da agenda (`redes/carrossel/`): capa "AGENDA / EDDIE VEDDER COVER" + 1 slide por artista, sem o slide "Toca Pearl Jam?". |
+| `previa.mjs` | Prévia sem publicar (carrossel + story com clipes reais do acervo) em `media/agenda/_previa/`. Uso no topo do arquivo. |
 | `post-vedder.mjs` | Post de feed de quarta (workflow `agenda-vedder.yml`, TriggerAll quarta 10:07 BRT, cron de reserva). |
 | `agenda-vedder.yml.pendente` | O workflow pronto. A sessão na nuvem não pode gravar em `.github/workflows/`: mover à mão com `git mv scripts/agenda/vedder/agenda-vedder.yml.pendente .github/workflows/agenda-vedder.yml`. |
 
