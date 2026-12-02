@@ -9,6 +9,9 @@ import { lerConta } from "../ler-instagram.mjs";
 export const CASAS = naRaiz("media/agenda/casas.json");
 const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 export const citaConta = (legenda, conta) => new RegExp(`(?<![\\w.])@?${esc(conta)}(?![\\w]|\\.\\w)`, "i").test(legenda || "");
+// Apelidos da banda em bandas.json (`apelidos`): casa que cita o vocalista ("Sérgio Vedder", Red Show 12/2026) e não o @.
+const plano = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+export const nomeCitado = (legenda, b) => [b.conta, ...(b.apelidos || [])].find((n) => citaConta(plano(legenda), plano(n))) || null;
 
 // Agenda da CASA com vários dias (um bloco por dia, separados por linha em branco): a banda fica só com o bloco que
 // cita ela. Santo Rock 23/11/2026: "QUINTA | 26/11 – QROCK ... SEXTA | 27/11 – ... Blaymorphed" virou show na quinta.
@@ -21,7 +24,7 @@ export function trechoDaBanda(legenda, conta) {
   const texto = String(legenda || "");
   if (nDatas(texto) === 0) return texto; // sem data escrita: a prova da data segura o show
   const dela = texto.split(/\n\s*\n/).filter((b) => nDatas(b) === 1
-    && frases(b).some((f) => nDatas(f) === 1 && citaConta(f, conta)));
+    && frases(b).some((f) => nDatas(f) === 1 && citaConta(plano(f), plano(conta))));
   return dela.length === 1 ? dela[0] : null;
 }
 
@@ -29,8 +32,9 @@ export function trechoDaBanda(legenda, conta) {
 export function distribuirPosts(lidas, bandas) {
   const porBanda = new Map();
   for (const { casa, posts } of lidas) for (const p of posts) for (const b of bandas) {
-    if (b.conta === casa.conta || !citaConta(p.legenda, b.conta)) continue;
-    const legenda = trechoDaBanda(p.legenda, b.conta);
+    const nome = b.conta === casa.conta ? null : nomeCitado(p.legenda, b);
+    if (!nome) continue;
+    const legenda = trechoDaBanda(p.legenda, nome);
     if (legenda === null) { console.warn(`[agenda] post de @${casa.conta} com várias datas ignorado pra @${b.conta}: ${p.link}`); continue; }
     (porBanda.get(b.conta) || porBanda.set(b.conta, []).get(b.conta)).push({ ...p, legenda, imagens: [], casaDona: casa });
   }

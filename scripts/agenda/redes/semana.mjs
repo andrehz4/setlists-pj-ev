@@ -9,9 +9,9 @@ export const dm = (d) => d.split("-").reverse().slice(0, 2).join("/");
 // Segunda-feira da semana do dia (a própria, se já for segunda).
 export const segundaDa = (dia) => somaDias(dia, -((new Date(`${dia}T12:00:00Z`).getUTCDay() + 6) % 7));
 
-// Shows públicos de `inicio` (inclusive) até 6 dias depois.
-export function showsDaSemana(shows, inicio) {
-  const fim = somaDias(inicio, 6);
+// Shows públicos de `inicio` (inclusive) até `dias - 1` dias depois (semana = 7).
+export function showsDaSemana(shows, inicio, dias = 7) {
+  const fim = somaDias(inicio, dias - 1);
   return shows.filter((s) => !s.fechado && s.data >= inicio && s.data <= fim);
 }
 
@@ -20,7 +20,10 @@ export const MAX_MENCOES = 20;
 
 // Agrupada por banda: o @ da banda aparece uma vez só, com os shows dela embaixo (menos repetição = menos cara
 // de spam). @ de casa repetida também sai uma vez só; da 2a em diante vai sem @.
-export function legendaSemana(lista, inicio) {
+// `opts` (agenda Eddie Vedder, scripts/agenda/vedder/): titulo(inicio, fim), dias e hashtags próprios.
+const TITULO = (i, f) => `🎸 AGENDA DA SEMANA: Pearl Jam ao vivo no Brasil (${dm(i)} a ${dm(f)})`;
+const TAGS = "#pearljam #pearljamcover #pearljamtributo #agendadeshows #smufdpj";
+export function legendaSemana(lista, inicio, { titulo = TITULO, dias = 7, hashtags = TAGS } = {}) {
   let mencoes = 0;
   const citadas = new Set();
   const arroba = (h) => {
@@ -41,14 +44,14 @@ export function legendaSemana(lista, inicio) {
     }),
   ]);
   return [
-    `🎸 AGENDA DA SEMANA: Pearl Jam ao vivo no Brasil (${dm(inicio)} a ${dm(somaDias(inicio, 6))})`,
+    titulo(inicio, somaDias(inicio, dias - 1)),
     "",
     ...linhas,
     "",
     "Confirme sempre no perfil da banda antes de sair de casa.",
     "Agenda completa e atualizada: somaisumfadepearljam.com.br/agenda",
     "",
-    "#pearljam #pearljamcover #pearljamtributo #agendadeshows #smufdpj",
+    hashtags,
   ].join("\n");
 }
 

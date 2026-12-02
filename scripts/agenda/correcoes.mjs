@@ -5,7 +5,7 @@ import { naRaiz } from "../config.mjs";
 import { lerEstado } from "../lib/estado.mjs";
 
 export const CORRECOES = naRaiz("media/agenda/correcoes.json");
-const CAMPOS = new Set(["casa", "casaNome", "cidade", "uf", "hora", "observacao", "fechado"]);
+const CAMPOS = new Set(["casa", "casaNome", "cidade", "uf", "hora", "observacao", "fechado", "formato"]);
 
 // Função pura: devolve os shows com as correções aplicadas (id não muda, pra a chave seguir valendo).
 export function aplicarCorrecoes(shows, correcoes = {}) {

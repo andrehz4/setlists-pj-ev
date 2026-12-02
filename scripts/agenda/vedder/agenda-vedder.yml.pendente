@@ -1,0 +1,49 @@
+# Post de feed "Agenda Eddie Vedder cover" (shows tributo à carreira solo, próximos 14 dias), fora do reel.
+# Script scripts/agenda/vedder/post-vedder.mjs. Módulo apartado: só roda com a variável do repo AGENDA_VEDDER=1 e só
+# publica de verdade com AGENDA_PUBLICAR=1; sem ela, gera a arte e mostra no log o que sairia.
+name: agenda-vedder
+on:
+  schedule:
+    - cron: "7 13 * * 3" # reserva (o GitHub atrasa horas); gatilho principal: TriggerAll quarta 10:07 BRT (idempotente)
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: "Só gerar a arte (não publica)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: agenda
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22'
+      - name: Dependências
+        run: npm ci --no-audit --no-fund
+      - name: Publicar
+        env:
+          AGENDA_VEDDER: ${{ vars.AGENDA_VEDDER }}
+          AGENDA_PUBLICAR: ${{ vars.AGENDA_PUBLICAR }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_MIDIA_BUCKET: ${{ secrets.R2_MIDIA_BUCKET }}
+          R2_MIDIA_PUBLIC_BASE: ${{ secrets.R2_MIDIA_PUBLIC_BASE }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GIT_AUTHOR_NAME: pj-news-bot
+          GIT_AUTHOR_EMAIL: bot@setlists-pj.local
+          DRY_RUN: ${{ inputs.dry-run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then node scripts/agenda/vedder/post-vedder.mjs --dry-run; else node scripts/agenda/vedder/post-vedder.mjs; fi

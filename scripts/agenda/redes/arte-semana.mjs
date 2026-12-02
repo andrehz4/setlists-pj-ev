@@ -7,7 +7,8 @@ import { diaSemana, dm } from "./semana.mjs";
 const W = 1080, H = 1350;
 const { default: sharp } = await import("sharp");
 
-export function svgSemana(lista, inicio, fim, cor = "#2a5b9e") {
+// titulo/sub: agenda Eddie Vedder (scripts/agenda/vedder/) troca o cabeçalho; sem eles, "AGENDA / DA SEMANA".
+export function svgSemana(lista, inicio, fim, cor = "#2a5b9e", { titulo = "AGENDA", sub = "DA SEMANA" } = {}) {
   const max = 9;
   const mostrar = lista.slice(0, max);
   const passo = mostrar.length > 6 ? 92 : 112;
@@ -22,8 +23,8 @@ export function svgSemana(lista, inicio, fim, cor = "#2a5b9e") {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <rect width="${W}" height="${H}" fill="${cor}"/><rect width="${W}" height="${H}" fill="#000" opacity="0.3"/>
   <text x="${W / 2}" y="80" text-anchor="middle" font-family="${F_PLAYFAIR}" font-style="italic" font-weight="900" font-size="32" fill="#fff">Só Mais um Fã de PEARL JAM</text>
-  <text x="80" y="250" font-family="${F_ANTON}" font-size="140" fill="#fff">AGENDA</text>
-  <text x="80" y="340" font-family="${F_ANTON}" font-size="70" fill="#fff" opacity="0.9">DA SEMANA · ${escapeXml(dm(inicio))} A ${escapeXml(dm(fim))}</text>
+  <text x="80" y="250" font-family="${F_ANTON}" font-size="${titulo.length > 8 ? 120 : 140}" fill="#fff">${escapeXml(titulo)}</text>
+  <text x="80" y="340" font-family="${F_ANTON}" font-size="70" fill="#fff" opacity="0.9">${escapeXml(sub)} · ${escapeXml(dm(inicio))} A ${escapeXml(dm(fim))}</text>
   <rect x="80" y="372" width="${W - 160}" height="4" fill="#E10600"/>
   ${linhas}
   ${resto}
@@ -31,7 +32,7 @@ export function svgSemana(lista, inicio, fim, cor = "#2a5b9e") {
 </svg>`;
 }
 
-export async function gerarArteSemana(lista, inicio, fim, destino, cor) {
-  await sharp(Buffer.from(svgSemana(lista, inicio, fim, cor))).jpeg({ quality: 90, mozjpeg: true }).toFile(destino);
+export async function gerarArteSemana(lista, inicio, fim, destino, cor, cabecalho) {
+  await sharp(Buffer.from(svgSemana(lista, inicio, fim, cor, cabecalho))).jpeg({ quality: 90, mozjpeg: true }).toFile(destino);
   return destino;
 }

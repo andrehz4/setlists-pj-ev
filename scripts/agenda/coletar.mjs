@@ -18,6 +18,7 @@ import { aplicarSitemap } from "./sitemap.mjs";
 import { aplicarCorrecoes, lerCorrecoes } from "./correcoes.mjs";
 import { separarSuspeitos, linhaSuspeito } from "./suspeitos/index.mjs";
 import { separarSemProva } from "./prova/index.mjs";
+import { marcarVedder } from "./vedder/classificar.mjs";
 
 const args = process.argv.slice(2);
 const DRY = args.includes("--dry-run");
@@ -46,8 +47,10 @@ async function main() {
       const novas = DRY ? 0 : await enfileirarArtes(b, conta.posts, { pendentes, lidas, hoje, raiz: naRaiz(".") });
       if (comArte || novas) console.log(`[agenda] @${b.conta}: ${comArte} arte(s) lida(s) usada(s), ${novas} nova(s) pro curador`);
       const deCasa = dasCasas.get(b.conta) || [];
-      const montada = aplicarCorrecoes(montarAgenda(b, [...conta.posts, ...deCasa], hoje), correcoes);
-      const { ok: comProva, semProva } = separarSemProva(montada, new Map([...conta.posts, ...deCasa].map((p) => [p.link, p])), aprovados);
+      const porLink = new Map([...conta.posts, ...deCasa].map((p) => [p.link, p]));
+      // tributo ao Eddie Vedder ganha formato "vedder" (vedder/); a correção manual vem depois e manda
+      const montada = aplicarCorrecoes(marcarVedder(montarAgenda(b, [...conta.posts, ...deCasa], hoje), porLink), correcoes);
+      const { ok: comProva, semProva } = separarSemProva(montada, porLink, aprovados);
       const { ok: agenda, suspeitos: susp } = separarSuspeitos(comProva, new Set(deCasa.map((p) => p.link)));
       suspeitos.push(...susp, ...semProva.map((x) => ({ ...x, motivo: "data não escrita na fonte" })));
       if (!DRY) await atualizarFoto(b.conta, conta.foto);
