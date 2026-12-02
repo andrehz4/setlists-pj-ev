@@ -3,11 +3,12 @@ import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 export const dorme = (ms) => new Promise((r) => setTimeout(r, ms));
 let porta = 9340 + Math.floor(Math.random() * 600); // porta sorteada: o Chrome da gravação anterior pode ainda estar fechando
-export async function abrir(DIR, { antes = '' } = {}) {
+// flags: opções extras do Chrome (ex.: --disable-audio-output grava o som sem depender do alto-falante do Mac).
+export async function abrir(DIR, { antes = '', flags = [] } = {}) {
   mkdirSync(DIR + '/frames', { recursive: true });
   const p = porta++;
   const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${p}`,
-    '--autoplay-policy=no-user-gesture-required', '--user-data-dir=/private/tmp/claude-501/cdp-bl-' + Date.now() + p, 'about:blank'], { stdio: 'ignore' });
+    '--autoplay-policy=no-user-gesture-required', '--user-data-dir=/private/tmp/claude-501/cdp-bl-' + Date.now() + p, ...flags, 'about:blank'], { stdio: 'ignore' });
   let ws; for (let i = 0; i < 40; i++) { try { const j = await (await fetch(`http://127.0.0.1:${p}/json`)).json(); const pg = j.find((t) => t.type === 'page'); if (pg) { ws = pg.webSocketDebuggerUrl; break; } } catch {} await dorme(250); }
   const s = new WebSocket(ws); await new Promise((r) => (s.onopen = r));
   let id = 0; const pend = {}; const frames = []; let t0 = 0;
