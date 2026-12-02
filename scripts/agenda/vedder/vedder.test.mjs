@@ -88,3 +88,55 @@ test("post: janela de 14 dias, só shows vedder públicos, legenda e arte com ca
   assert.match(svg, />COVER · 03\/12 A 16\/12</);
   assert.ok(!svg.includes("DA SEMANA"));
 });
+
+// ---- crédito do artista (Sérgio Vedder, não Blaymorphed) e story com voz ----
+import { creditarArtista, contaDoShow } from "./artista.mjs";
+import { legendaSemana, contasDaSemana } from "../redes/semana.mjs";
+import { storiesDoDia, contasDoStory, falasDaBanda } from "../redes/story-banda/dados.mjs";
+import { vozVedderPronta, falasVedder } from "./voz-vedder.mjs";
+
+const CAD = [{ conta: "blaymorphed", nome: "Blaymorphed", cidade: "Santo André", uf: "SP", desde: 2000, vedder: { nome: "Sérgio Vedder", conta: "sergiovedder" } },
+  { conta: "pearljamsp", nome: "Lost Dogs", cidade: "São Paulo", uf: "SP", desde: 2000, vedder: { nome: "Eddu Vedder", conta: null } }];
+const base = (banda, nome, extra = {}) => ({ id: `${banda}-x`, banda, nome, data: "2026-12-07", cidade: "Mauá", uf: "SP", casa: "comics_smashburger", ...extra });
+
+test("show Vedder sai no nome do artista, com o @ dele; show normal da banda não muda", () => {
+  const [v, pj] = creditarArtista([base("blaymorphed", "Blaymorphed", { formato: "vedder" }), base("blaymorphed", "Blaymorphed")], CAD[0]);
+  assert.deepEqual([v.nome, v.artista, v.contaArtista, v.nomeBanda, v.banda], ["Sérgio Vedder", "Sérgio Vedder", "sergiovedder", "Blaymorphed", "blaymorphed"]);
+  assert.equal(pj.nome, "Blaymorphed");
+  assert.equal(contaDoShow(v), "sergiovedder");
+});
+
+test("legenda: Sérgio com o @ dele, Eddu (sem @ cadastrado) com o @ da banda entre parênteses", () => {
+  const lista = [
+    ...creditarArtista([base("blaymorphed", "Blaymorphed", { formato: "vedder" })], CAD[0]),
+    ...creditarArtista([base("pearljamsp", "Lost Dogs", { formato: "vedder", data: "2026-12-08", casa: "latavelharock" })], CAD[1]),
+  ];
+  const leg = legendaSemana(lista, "2026-12-07");
+  assert.match(leg, /\n@sergiovedder\nseg 07\/12/);
+  assert.match(leg, /\nEddu Vedder \(@pearljamsp\)\nter 08\/12/);
+  assert.ok(!leg.includes("@blaymorphed"));
+  assert.deepEqual(contasDaSemana(lista), ["sergiovedder", "comics_smashburger", "pearljamsp", "latavelharock"]);
+});
+
+test("story: com a voz gravada vira story do artista (falas Vedder); sem a voz, fica no story da banda", () => {
+  const shows = [...creditarArtista([base("blaymorphed", "Blaymorphed", { formato: "vedder", hora: "18:00" })], CAD[0]),
+    base("blaymorphed", "Blaymorphed", { cidade: "Santo André" })];
+  const sem = storiesDoDia(shows, CAD, "2026-12-07");
+  assert.equal(sem.length, 1);
+  assert.equal(sem[0].banda, "Blaymorphed");
+  const [b, v] = storiesDoDia(shows, CAD, "2026-12-07", { vedderPronto: () => true })
+    .sort((x, y) => Number(!!x.vedder) - Number(!!y.vedder));
+  assert.equal(b.banda, "Blaymorphed");
+  assert.deepEqual([v.banda, v.conta, v.etiqueta, v.chaveLog, v.fotoReserva], ["Sérgio Vedder", "@sergiovedder", "EDDIE VEDDER", "blaymorphed-sergio-vedder", "blaymorphed"]);
+  assert.deepEqual(contasDoStory(v), ["sergiovedder", "comics_smashburger"]);
+  assert.ok(falasDaBanda(v).voz, "falas montam");
+});
+
+test("voz: 8 aberturas por artista cadastrado; pronta só com todas gravadas nas duas vozes", () => {
+  const f = falasVedder(CAD);
+  assert.equal(f.length, 16);
+  assert.ok(f.includes("Hoje tem tributo ao Eddie Vedder com Sérgio Vedder!"));
+  assert.equal(vozVedderPronta("Sérgio Vedder", () => true), true);
+  let n = 0;
+  assert.equal(vozVedderPronta("Sérgio Vedder", () => ++n < 5), false);
+});

@@ -11,7 +11,11 @@
       "apelidos": [
         "Sérgio Vedder",
         "sergiovedder"
-      ]
+      ],
+      "vedder": {
+        "nome": "Sérgio Vedder",
+        "conta": "sergiovedder"
+      }
     },
     {
       "conta": "blackcirclepj",
@@ -47,7 +51,11 @@
       "resumo": "Tributo de São Paulo desde 2000, com o nome do disco de raridades do Pearl Jam. Em 2015, no show do Pearl Jam no Maracanã, o vocalista Eddu subiu ao palco para cantar com Eddie Vedder. A banda também faz o projeto Eddu Vedder Symphonic, com quarteto de cordas.",
       "apelidos": [
         "Eddu Vedder"
-      ]
+      ],
+      "vedder": {
+        "nome": "Eddu Vedder",
+        "conta": null
+      }
     },
     {
       "conta": "pearljamcoverribeirao",

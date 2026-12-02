@@ -1,6 +1,7 @@
 // "Agenda da semana" (segunda a domingo): seleção dos shows e legenda com o @ da banda e o @ da casa.
 // Funções puras, testadas.
 import { horaCurta } from "./regiao.mjs";
+import { contaDoShow, chaveDoShow } from "../vedder/artista.mjs";
 
 const SEMANA = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
 export const somaDias = (dia, n) => new Date(Date.parse(`${dia}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
@@ -32,10 +33,12 @@ export function legendaSemana(lista, inicio, { titulo = TITULO, dias = 7, hashta
     return `@${h}`;
   };
   const porBanda = new Map();
-  for (const s of lista) (porBanda.get(s.banda) || porBanda.set(s.banda, []).get(s.banda)).push(s);
-  const linhas = [...porBanda].flatMap(([banda, shows], i) => [
+  for (const s of lista) (porBanda.get(chaveDoShow(s)) || porBanda.set(chaveDoShow(s), []).get(chaveDoShow(s))).push(s);
+  // artista sem @ próprio (Eddu Vedder): nome e o @ da banda entre parênteses
+  const quem = (s) => (s.artista && !s.contaArtista ? `${s.artista} (${arroba(s.banda)})` : arroba(contaDoShow(s)));
+  const linhas = [...porBanda].flatMap(([, shows], i) => [
     ...(i ? [""] : []),
-    arroba(banda),
+    quem(shows[0]),
     ...shows.map((s) => {
       const onde = s.casa ? arroba(s.casa) : s.casaNome || "";
       const lugar = [onde, [s.cidade, s.uf].filter(Boolean).join("/")].filter(Boolean).join(", ");
@@ -55,4 +58,4 @@ export function legendaSemana(lista, inicio, { titulo = TITULO, dias = 7, hashta
   ].join("\n");
 }
 
-export const contasDaSemana = (lista) => [...new Set(lista.flatMap((s) => [s.banda, s.casa].filter(Boolean)))];
+export const contasDaSemana = (lista) => [...new Set(lista.flatMap((s) => [contaDoShow(s), s.casa].filter(Boolean)))];

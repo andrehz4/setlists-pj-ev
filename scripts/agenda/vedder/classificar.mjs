@@ -18,11 +18,13 @@ export function falaDeVedder(texto) {
 
 // Legenda inteira só vale quando o post deu UM show: agenda do mês com "(SV Solo)" numa linha marcaria o mês todo.
 // Ali vale só a observação da linha. Post do dia (`detalhe`) é sempre de um show só.
-export function marcarVedder(shows, postsPorLink) {
+// `todos`: artista solo (soVedder no cadastro), todo show dele é Vedder.
+export function marcarVedder(shows, postsPorLink, { todos = false } = {}) {
   const porFonte = new Map();
   for (const s of shows) porFonte.set(s.fonte, (porFonte.get(s.fonte) || 0) + 1);
   return shows.map((s) => {
     if (s.formato) return s;
+    if (todos) return { ...s, formato: "vedder" };
     const textos = [s.observacao];
     if (porFonte.get(s.fonte) === 1) textos.push(postsPorLink.get(s.fonte)?.legenda);
     if (s.detalhe) textos.push(postsPorLink.get(s.detalhe)?.legenda);

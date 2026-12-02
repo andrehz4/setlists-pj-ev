@@ -6,6 +6,7 @@ import sharp from "sharp";
 import { naRaiz } from "../../../config.mjs";
 import { svgCapa, MAX_CAPA } from "./svg-capa.mjs";
 import { svgBanda, svgChamada } from "./svg-banda.mjs";
+import { contaDoShow, chaveDoShow } from "../../vedder/artista.mjs";
 
 export const MAX_SLIDES = 10;
 export const MAX_PAGINAS_CAPA = 2; // até 18 shows listados; passou disso, "+ N show(s)" na última página
@@ -18,8 +19,8 @@ export const resumoCurto = (t) => (String(t || "").match(/^.*?[.!?](\s|$)/)?.[0]
 export function bandasDaSemana(lista) {
   const grupos = new Map();
   for (const s of lista.slice().sort((a, b) => a.data.localeCompare(b.data))) {
-    const k = s.banda || s.nome;
-    if (!grupos.has(k)) grupos.set(k, { conta: s.banda || null, nome: s.nome, shows: [] });
+    const k = chaveDoShow(s); // show Vedder: grupo do artista (Sérgio Vedder), não da banda
+    if (!grupos.has(k)) grupos.set(k, { conta: contaDoShow(s) || null, nome: s.nome, shows: [] });
     grupos.get(k).shows.push(s);
   }
   return [...grupos.values()];
@@ -43,7 +44,7 @@ export function paginasDaCapa(lista) {
 export function planoDoCarrossel(lista) {
   const grupos = bandasDaSemana(lista), paginas = paginasDaCapa(lista);
   const slides = paginas.map((pagina) => ({ tipo: "capa", pagina,
-    contas: [...new Set(pagina.shows.map((s) => s.banda).filter(Boolean))].slice(0, 20) }));
+    contas: [...new Set(pagina.shows.map(contaDoShow).filter(Boolean))].slice(0, 20) }));
   const cabem = Math.min(grupos.length, MAX_SLIDES - slides.length);
   for (const g of grupos.slice(0, cabem)) {
     slides.push({ tipo: "banda", grupo: g, contas: [...new Set([g.conta, ...g.shows.map((s) => s.casa)].filter(Boolean))] });
@@ -73,7 +74,8 @@ export async function svgsDoCarrossel(lista, bandas, inicio, fim, corId, { dirFo
     if (sl.tipo === "capa") svg = svgCapa(sl.pagina.shows, inicio, fim, corId, `cp${i}`, sl.pagina);
     else if (sl.tipo === "chamada") svg = svgChamada(inicio, fim, corId);
     else {
-      const b = porConta.get(sl.grupo.conta) || {};
+      // artista Vedder: slide dele, sem o "desde" e o resumo da banda de onde o show veio
+      const b = sl.grupo.shows[0].artista ? { resumo: "Tributo à carreira solo do Eddie Vedder." } : porConta.get(sl.grupo.conta) || {};
       const banda = { nome: b.nome || sl.grupo.nome, cidade: b.cidade, uf: b.uf, desde: b.desde, resumo: resumoCurto(b.resumo) };
       svg = svgBanda(banda, sl.grupo.shows, inicio, fim, corId, await fotoDaBanda(sl.grupo.conta, dirFotos), `b${i}`);
     }

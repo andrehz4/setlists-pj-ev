@@ -6,20 +6,34 @@ import crypto from "node:crypto";
 import { naRaiz } from "../../../config.mjs";
 import { localizar } from "../mapa.mjs";
 import { falasDoStory, fraseEstado, fraseHora, arquivoDaFala, vozDoDia, DIR_VOZ } from "../voz.mjs";
+import { contaDoShow, chaveDoShow } from "../../vedder/artista.mjs";
+import { ABERTURAS_VEDDER } from "../../vedder/voz-vedder.mjs";
 
 const DIR_DATAS = naRaiz("media/news/instagram-stories/narracao/datas");
 
+// Show Vedder vira story do ARTISTA (Sérgio Vedder, não Blaymorphed) só quando a voz dele já está gravada
+// (`vedderPronto(nome)`, ver scripts/agenda/vedder/voz-vedder.mjs); antes disso segue no story da banda.
+const artistaDoStory = (s, pronto) => (s.artista && pronto(s.artista) ? s : null);
+
 // shows (agenda) + bandas (cadastro) -> stories do dia
-export function storiesDoDia(shows, bandas, dia) {
+export function storiesDoDia(shows, bandas, dia, { vedderPronto = () => false } = {}) {
   const porBanda = new Map();
-  for (const s of shows) if (s.data === dia && !s.fechado) (porBanda.get(s.banda) || porBanda.set(s.banda, []).get(s.banda)).push(s);
-  return [...porBanda].map(([conta, lista]) => {
-    const b = bandas.find((x) => x.conta === conta) || { nome: lista[0].nome, cidade: "", uf: "", desde: "" };
+  for (const s of shows) if (s.data === dia && !s.fechado) {
+    const k = artistaDoStory(s, vedderPronto) ? chaveDoShow(s) : s.banda;
+    (porBanda.get(k) || porBanda.set(k, []).get(k)).push(s);
+  }
+  return [...porBanda].map(([chave, lista]) => {
+    const art = artistaDoStory(lista[0], vedderPronto);
+    const conta = art ? contaDoShow(art) : chave;
+    const cad = bandas.find((x) => x.conta === lista[0].banda) || { nome: lista[0].nome, cidade: "", uf: "", desde: "" };
+    const b = art ? { ...cad, nome: art.artista } : cad;
+    const extra = art ? { vedder: true, etiqueta: "EDDIE VEDDER", chaveLog: chave.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-"), fotoReserva: art.banda } : {};
     const base = b.cidade && b.uf ? localizar(b.cidade, b.uf) : null;
     const ordenados = [...lista].sort((a, c) => String(a.hora || "99").localeCompare(String(c.hora || "99")));
     return {
       conta: `@${conta}`, contaPura: conta, banda: b.nome, cidadeBase: [b.cidade, b.uf].filter(Boolean).join("/"), desde: b.desde, dia,
       baseLonlat: base && !base.aproximado ? base.pos : null, // origem da rota de turnê (mapa C)
+      ...extra,
       shows: ordenados.map((s) => {
         const l = localizar(s.cidade, s.uf || b.uf);
         return { cidade: l ? l.nome : s.cidade || "", uf: s.uf || b.uf, lonlat: l ? l.pos : null, aproximado: !l || !!l.aproximado, hora: s.hora || null,
@@ -42,7 +56,7 @@ function arquivoData(dia, voz) {
 
 export function falasDaBanda(st, k = 0) {
   const voz = vozDoDia(st.dia); // fica a do dia: a fala da data só existe gravada nela
-  const f = falasDoStory(st.banda, st.dia, k);
+  const f = falasDoStory(st.banda, st.dia, k, st.vedder ? ABERTURAS_VEDDER : undefined);
   const estado = fraseEstado(st.shows[0].uf), hora = fraseHora(st.shows[0].hora);
   return {
     voz,

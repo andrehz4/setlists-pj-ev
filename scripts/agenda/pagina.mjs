@@ -17,17 +17,17 @@ export function eventoLd(s) {
   return {
     "@context": "https://schema.org",
     "@type": "MusicEvent",
-    name: `${s.nome}: tributo ao Pearl Jam${s.cidade ? ` em ${s.cidade}` : ""}`,
+    name: `${s.nome}: tributo ao ${s.formato === "vedder" ? "Eddie Vedder" : "Pearl Jam"}${s.cidade ? ` em ${s.cidade}` : ""}`,
     startDate: s.hora ? `${s.data}T${s.hora}:00-03:00` : s.data,
     endDate: s.data,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: { "@type": "Place", name: s.casaNome || (s.casa ? `@${s.casa}` : lugar(s)),
       address: { "@type": "PostalAddress", addressLocality: s.cidade || undefined, addressRegion: s.uf || undefined, addressCountry: "BR" } },
-    performer: { "@type": "MusicGroup", name: s.nome, sameAs: ig(s.banda) },
-    organizer: { "@type": "MusicGroup", name: s.nome, url: ig(s.banda) },
+    performer: { "@type": s.artista ? "Person" : "MusicGroup", name: s.nome, sameAs: ig(s.contaArtista || s.banda) },
+    organizer: { "@type": s.artista ? "Person" : "MusicGroup", name: s.nome, url: ig(s.contaArtista || s.banda) },
     image: [`${SITE_BASE}/og.jpg`],
-    description: `${s.nome} toca Pearl Jam${s.cidade ? ` em ${s.cidade}${s.uf ? `/${s.uf}` : ""}` : ""}${s.casaNome || s.casa ? `, no ${s.casaNome || "@" + s.casa}` : ""}. Agenda de bandas cover do Só mais um fã de Pearl Jam.`,
+    description: `${s.nome} toca ${s.formato === "vedder" ? "Eddie Vedder" : "Pearl Jam"}${s.cidade ? ` em ${s.cidade}${s.uf ? `/${s.uf}` : ""}` : ""}${s.casaNome || s.casa ? `, no ${s.casaNome || "@" + s.casa}` : ""}. Agenda de bandas cover do Só mais um fã de Pearl Jam.`,
     url: `${SITE_BASE}/agenda/`,
   };
 }

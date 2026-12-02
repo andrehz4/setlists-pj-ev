@@ -19,6 +19,8 @@ import { aplicarCorrecoes, lerCorrecoes } from "./correcoes.mjs";
 import { separarSuspeitos, linhaSuspeito } from "./suspeitos/index.mjs";
 import { separarSemProva } from "./prova/index.mjs";
 import { marcarVedder } from "./vedder/classificar.mjs";
+import { creditarArtista } from "./vedder/artista.mjs";
+import { fotoDoArtista } from "./vedder/foto.mjs";
 
 const args = process.argv.slice(2);
 const DRY = args.includes("--dry-run");
@@ -48,12 +50,14 @@ async function main() {
       if (comArte || novas) console.log(`[agenda] @${b.conta}: ${comArte} arte(s) lida(s) usada(s), ${novas} nova(s) pro curador`);
       const deCasa = dasCasas.get(b.conta) || [];
       const porLink = new Map([...conta.posts, ...deCasa].map((p) => [p.link, p]));
-      // tributo ao Eddie Vedder ganha formato "vedder" (vedder/); a correção manual vem depois e manda
-      const montada = aplicarCorrecoes(marcarVedder(montarAgenda(b, [...conta.posts, ...deCasa], hoje), porLink), correcoes);
+      // tributo ao Eddie Vedder ganha formato "vedder" e o nome do artista (vedder/); a correção manual manda no formato
+      const marcada = marcarVedder(montarAgenda(b, [...conta.posts, ...deCasa], hoje), porLink, { todos: b.soVedder });
+      const montada = creditarArtista(aplicarCorrecoes(marcada, correcoes), b);
       const { ok: comProva, semProva } = separarSemProva(montada, porLink, aprovados);
       const { ok: agenda, suspeitos: susp } = separarSuspeitos(comProva, new Set(deCasa.map((p) => p.link)));
       suspeitos.push(...susp, ...semProva.map((x) => ({ ...x, motivo: "data não escrita na fonte" })));
       if (!DRY) await atualizarFoto(b.conta, conta.foto);
+      if (!DRY && b.vedder?.conta) await fotoDoArtista(b.vedder.conta); // story Vedder com a foto do artista
       shows.push(...agenda);
       infos[b.conta] = { lidoEm: new Date().toISOString(), seguidores: conta.seguidores, ultimoPost: conta.posts[0]?.data || null };
       console.log(`[agenda] @${b.conta}: ${agenda.length} show(s) de hoje em diante`);
