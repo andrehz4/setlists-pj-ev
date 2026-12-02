@@ -1,6 +1,6 @@
 # Tutorial do site, episódio 3: TAB
 
-Só o modo TAB, uma função por cena, música das telas: Dissident. AGUARDA O ANDRE APROVAR. Formato e padrão: iguais ao episódio 2.
+Só o modo TAB, uma função por cena, música das telas: Dissident. Aprovado pelo Andre em 02/12/2026, com a bateria em cena própria a pedido dele. Formato e padrão: iguais ao episódio 2.
 Números de 02/12/2026: 123 músicas com tab, 119 tocam no site (4 em PowerTab só baixam). Conferir de novo no dia da gravação.
 
 ## Roteiro
@@ -26,31 +26,36 @@ Tela: cards dos quatro, rolando. Apoio: "A BANDA SEPARADA".
 Tela: toque no PLAY, som do próprio site. Apoio: "A TAB TOCA".
 
 ### Cena 5, braço
-> Embaixo, o braço mostra onde pôr os dedos. E tem baixo e bateria também.
+> Embaixo, o braço acende onde pôr os dedos.
 
-Tela: braço da guitarra aceso, toque em BAIXO e BATERIA. Apoio: "VEJA OS DEDOS".
+Tela: braço da guitarra aceso, tocando. Apoio: "VEJA OS DEDOS".
 
-### Cena 6, solo
+### Cena 6, bateria
+> E tem até bateria: prato, caixa, bumbo, cada peça acende na batida.
+
+Tela: toque em BATERIA, peças acendendo, S da bateria com som só dela. Apoio: "ATÉ BATERIA".
+
+### Cena 7, solo
 > Quer ouvir só o Jeff? Aperta o S e o resto da banda se cala.
 
 Tela: mesa INSTRUMENTOS, S do Jeff, som só do baixo. Apoio: "SÓ O JEFF".
 
-### Cena 7, mudo
+### Cena 8, mudo
 > Quer o lugar do Mike? Aperta o M, ele fica mudo e a guitarra é sua.
 
 Tela: M do Mike, som sem ele. Apoio: "TOQUE COM A BANDA".
 
-### Cena 8, volume
-> E o volume é de cada um. Dá pra deixar o Stone lá no fundo.
+### Cena 9, volume
+> E cada um tem o seu volume.
 
 Tela: volume do Stone descendo. Apoio: "VOCÊ FAZ A MIXAGEM".
 
-### Cena 9, treino
+### Cena 10, treino
 > Pra treinar: menos velocidade, loop no trecho difícil e metrônomo.
 
 Tela: SPEED, LOOP e METRÔNOMO no rodapé. Apoio: "SEM PRESSA".
 
-### Cena 10, fecho
+### Cena 11, fecho
 > Só mais um Fã de Pearl Jam. Link na bio. E me conta: quem você quer ser na banda?
 
 ## Cuidados
@@ -59,3 +64,4 @@ Tela: SPEED, LOOP e METRÔNOMO no rodapé. Apoio: "SEM PRESSA".
 - Conferir na gravação: o loop da TAB (só ensaiado pelo Fable) e notas acesas no braço em BAIXO (no ensaio apareceu vazio).
 - O 1º compasso de Dissident é pausa: cortar pra entrar já no som. Som do site é MIDI, não é a gravação da banda.
 - Pronúncia a ouvir: Dissident, Abruzzese, "o S", "o M".
+- Fora do vídeo de propósito: versões (só 3 músicas), caixas "Tracks", volume geral, violão, ukulele e piano no braço da TAB (o teclado não acendeu no ensaio) e a TAB na gaveta do show (já está no episódio 1).

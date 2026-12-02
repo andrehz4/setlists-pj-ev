@@ -36,6 +36,11 @@ const REACOES = { timeline: {
   1: [['Quer tocar', '[excited] Quer tocar']],
   6: [['Esqueceu', '[curious] Esqueceu']],
   11: [['Só mais', '[warmly] Só mais'], ['E me conta', '[curious] E me conta']],
+}, tab: {
+  1: [['Quer tocar', '[excited] Quer tocar']],
+  6: [['E tem até', '[excited] E tem até']],
+  7: [['Quer ouvir', '[curious] Quer ouvir']],
+  11: [['Só mais', '[warmly] Só mais'], ['E me conta', '[curious] E me conta']],
 } };
 export const comReacao = (n, t) => (REACOES[EP]?.[n] || []).reduce((s, [de, para]) => {
   if (!s.includes(de)) throw new Error(`cena ${n}: trecho da reação não achado: ${de}`);
