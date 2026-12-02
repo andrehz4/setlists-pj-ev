@@ -2,11 +2,13 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { RAIZ } from './falas.mjs';
-export const ATRASO = 0.12, RESPIRO = 0.35;
+// STORY=1: versão de até 60 s (pausas menores aqui; voz e imagem aceleradas em VEL por story.sh e audio.mjs).
+const STORY = process.env.STORY === '1';
+export const ATRASO = STORY ? 0.06 : 0.12, RESPIRO = STORY ? 0.15 : 0.35, VEL = STORY ? 1.15 : 1;
 const ANTES = 0.12; // a gravação reage um pouco antes do horário anotado do toque: o dedo encosta antes
 const dur = (f) => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString();
 export const voz = (n) => `${RAIZ}voz-eleven/cena-${String(n).padStart(2, '0')}.mp3`;
-const SOBRA = { 1: 2.2, 5: 1.6, 9: 1.2 }; // tempo extra depois da fala (trecho do show nas cenas 1 e 5, fecho na 9)
+const SOBRA = STORY ? { 1: 1.6, 5: 0.9, 9: 0.3 } : { 1: 2.2, 5: 1.6, 9: 1.2 }; // tempo extra depois da fala (trecho do show nas cenas 1 e 5, fecho na 9)
 
 // Trechos: [gravação, início, fim, até quando dura na cena (s da cena; null = até o fim)]. Início = fim: quadro parado.
 const TRECHOS = {

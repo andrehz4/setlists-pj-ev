@@ -1,17 +1,19 @@
 // Mixagem única (assets/mix.wav): voz, trilha com ducking (calada quando o bootleg toca), bootleg até 2,8 s e efeitos.
 import { execFileSync } from 'node:child_process';
 import { RAIZ } from './falas.mjs';
-import { linha, voz } from './tempos.mjs';
+import { VEL, linha, voz } from './tempos.mjs';
 const TRILHA = RAIZ + '../../scripts/publish/assets/story-tracks/09-pixabay-abydos-90s-garage-rock.mp3';
 const ff = (a) => execFileSync('ffmpeg', ['-y', '-nostdin', '-loglevel', 'error', ...a], { timeout: 90000 }); // já travou com entrada infinita
-const { cenas, toques, total } = linha();
+// Tempos divididos por VEL: só a voz acelera; trilha, bootleg e efeitos ficam na velocidade normal.
+const L = linha(), total = +(L.total / VEL).toFixed(3);
+const cenas = L.cenas.map((c) => ({ ...c, ini: c.ini / VEL, voz: c.voz / VEL })), toques = L.toques.map((q) => ({ ...q, t: q.t / VEL }));
 const A = RAIZ + 'assets/', ms = (t) => Math.max(0, Math.round(t * 1000));
 const EST = 'aresample=48000,aformat=channel_layouts=stereo';
 // 1. Voz
-ff([...cenas.flatMap((c) => ['-i', voz(c.n)]), '-filter_complex', cenas.map((c, i) => `[${i}:a]${EST},adelay=${ms(c.voz)}:all=1[v${i}]`).join(';') + ';'
+ff([...cenas.flatMap((c) => ['-i', voz(c.n)]), '-filter_complex', cenas.map((c, i) => `[${i}:a]${EST},atempo=${VEL},adelay=${ms(c.voz)}:all=1[v${i}]`).join(';') + ';'
   + cenas.map((_, i) => `[v${i}]`).join('') + `amix=inputs=${cenas.length}:normalize=0,apad=whole_dur=${total},atrim=0:${total},loudnorm=I=-16:TP=-1.5[o]`, '-map', '[o]', '-ar', '48000', A + 'voz.wav']);
 // 2. Bootleg e efeitos: [arquivo, quando, volume, corte]
-const BOOT = 2.8, notas = toques.filter((q) => q.r === 'nota').map((q) => q.t + 0.15);
+const BOOT = VEL > 1 ? 2 : 2.8, notas = toques.filter((q) => q.r === 'nota').map((q) => q.t + 0.15);
 const fx = (n) => `${A}sfx/${n}.mp3`;
 const sons = toques.map((q) => [fx('toque'), q.t - 0.02, 1.0]);
 for (const q of toques) { if (q.r === 'aba') sons.push([fx('whoosh'), q.t + 0.12, 0.16]); if (q.r === 'card') sons.push([fx('papel'), q.t + 0.15, 0.5]); }
