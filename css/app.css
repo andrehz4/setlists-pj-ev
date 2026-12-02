@@ -4570,18 +4570,14 @@ html[data-theme="dark"] .alphatab-version-select {
   .fretboard-zoom-val { font-size: 9px; min-width: 28px; }
 }
 
-/* Loop overlay: card grande no centro da tela explicando o passo */
+/* Aviso no rodapé e sem véu: a pessoa precisa enxergar a nota pra marcar o trecho. Teste: scripts/regressao/tab-loop-aviso.test.mjs */
 .alphatab-loop-overlay {
   position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(26, 22, 17, 0.55);
+  left: 0; right: 0; bottom: 0;
   z-index: 10000;
   display: none;
-  align-items: center;
   justify-content: center;
-  padding: 24px;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
   pointer-events: none;
 }
 .alphatab-loop-overlay.show { display: flex; }
@@ -4589,10 +4585,10 @@ html[data-theme="dark"] .alphatab-version-select {
   background: var(--paper, #fff);
   border: 2px solid #f4a93a;
   border-radius: 14px;
-  padding: 24px 32px;
+  padding: 12px 20px;
   text-align: center;
   max-width: 480px;
-  box-shadow: 0 12px 48px rgba(0,0,0,0.4);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
   pointer-events: auto;
   animation: loop-overlay-pop 200ms ease-out;
 }
@@ -4600,23 +4596,17 @@ html[data-theme="dark"] .alphatab-version-select {
   from { transform: scale(0.92); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
-.alphatab-loop-overlay-icon {
-  font-size: 36px;
-  color: #f4a93a;
-  margin-bottom: 8px;
-  animation: loop-blink 1s ease-in-out infinite;
-}
 .alphatab-loop-overlay-title {
   font: 700 13px/1.2 var(--font-ticket, 'Oswald', sans-serif);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #f4a93a;
-  margin-bottom: 12px;
+  margin-bottom: 6px;
 }
 .alphatab-loop-overlay-step {
   font: 400 15px/1.5 var(--font-editorial, Georgia, serif);
   color: var(--ink, #1a1611);
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 .alphatab-loop-overlay-step strong { color: var(--pj, #c1272d); }
 .alphatab-loop-overlay-step small {

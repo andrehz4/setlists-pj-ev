@@ -149,7 +149,7 @@
   })();
 </script>
 
-<link rel="stylesheet" href="/css/app.css?v=2026-11-28a">
+<link rel="stylesheet" href="/css/app.css?v=2026-12-02a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -6519,7 +6519,7 @@ function _renderTabPanel(body, songKey, tabMeta) {
           if (fretPlayersContainer && tracks.length > 0) {
             const TRACK_COLORS = ['#c1272d', '#2e6b8a', '#8c5a1c', '#5c4b85', '#2e7d5b', '#a04578'];
             fretPlayersContainer.innerHTML = tracks.map((t, i) => {
-              const name = (t.name || `Track ${i + 1}`).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+              const name = _nomeDaFaixa(t, i, songKey).replace(/&/g, '&amp;').replace(/</g, '&lt;');
               const color = TRACK_COLORS[i % TRACK_COLORS.length];
               return `<label class="fretboard-player" data-idx="${i}" style="--track-color:${color}">
                 <input type="checkbox" checked data-idx="${i}">
@@ -6553,7 +6553,7 @@ function _renderTabPanel(body, songKey, tabMeta) {
           tracks.forEach((track, idx) => {
             const lbl = document.createElement('label');
             lbl.className = 'alphatab-track-toggle';
-            const name = track.name || `Track ${idx + 1}`;
+            const name = _nomeDaFaixa(track, idx, songKey);
             const color = TRACK_COLORS_FALLBACK[idx % TRACK_COLORS_FALLBACK.length];
             lbl.style.setProperty('--track-color', color);
             // Bolinha colorida casa com a cor da nota animada no braco/piano/drum,
@@ -6673,7 +6673,6 @@ function _renderTabPanel(body, songKey, tabMeta) {
           loopOverlay.className = 'alphatab-loop-overlay';
           loopOverlay.innerHTML = `
             <div class="alphatab-loop-overlay-card">
-              <div class="alphatab-loop-overlay-icon">◉</div>
               <div class="alphatab-loop-overlay-title">Marcando trecho do loop</div>
               <div class="alphatab-loop-overlay-step">Clique no <strong>primeiro beat</strong> do trecho que vai repetir</div>
               <button type="button" class="alphatab-loop-overlay-cancel">Cancelar</button>
@@ -6714,7 +6713,7 @@ function _renderTabPanel(body, songKey, tabMeta) {
             if (cur === 'off') {
               _setLoopState('arm', '◉ marcando…');
               _setAllStatus('clique num beat na tab pra marcar o início');
-              showLoopOverlay('Clique no <strong>primeiro beat</strong> do trecho que vai repetir<br><small>diretamente na tablatura abaixo</small>');
+              showLoopOverlay('Clique no <strong>primeiro beat</strong> do trecho que vai repetir<br><small>direto na tablatura</small>');
               // beatMouseDown so funciona apos player inicializado (cursor ativo).
               // Se nunca tocou (state 0), dispara play->pause rapido pra ativar.
               if (_fabState === 0) {
@@ -7453,6 +7452,11 @@ function _inferTrackKind(rawName, track) {
 // Mapeia track name → membro da banda (id usado em PJ_MEMBERS + caminho da foto).
 // Andre pediu: usar as fotos de media/band/ que ja existem na secao BANDA.
 // Cada track recebe a foto certinha do musico que toca aquele instrumento.
+// Nome curto da faixa na barra Tracks e no braço: o do arquivo, menos na bateria, que segue o card e a mesa.
+function _nomeDaFaixa(track, idx, songKey) {
+  const bruto = track.name || `Track ${idx + 1}`;
+  return _inferTrackKind(bruto, track) === 'drums' ? bateristaDaFaixa(bruto, _discoIdDaMusica(songKey)).label : bruto;
+}
 function _inferTrackMember(rawName, kind, discoId) {
   if (kind === 'drums') return bateristaDaFaixa(rawName, discoId);
   const name = String(rawName || '').toLowerCase();
