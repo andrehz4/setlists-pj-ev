@@ -8,8 +8,9 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 
 - **02/12, AGENDA EDDIE VEDDER LIGADA** (PR #686, `AGENDA_VEDDER=1`, TriggerAll #023 quarta 10:07, dry-run ok com 4 shows). 1o carrossel
   sai HOJE 02/12 10:07; story do Eddu (Osasco, 21h) 03/12 10:37: CONFERIR os dois. Vozes aprovadas de ouvido: "Eddu" se fala "Edu"
-  (`pronuncia.mjs`, teste em `scripts/regressao/voz-eddu-vedder.test.mjs`). **Pendente:** reel da agenda falhou 01/12 (`toUpperCase` de null,
-  suspeita: show da Lost Dogs 04/12 `nirvanacoverbrasil` sem cidade, lido errado; corrigir em `correcoes.json`; não confirmado).
+  (`pronuncia.mjs`, teste em `scripts/regressao/voz-eddu-vedder.test.mjs`). Lost Dogs 04/12 = Fofinho 23h30 (cartaz); registro repetido sai com
+  `duplicado` no `correcoes.json`. Reel da agenda falhou 01/12 por show sem cidade: corrigido (fica fora do vídeo), reel W49 NÃO republicado,
+  render novo ainda não testado; Andre decide.
 - **02/12, AGENDA EDDIE VEDDER COVER (o que é o módulo; ligada, ver acima)**: `scripts/agenda/vedder/` marca `formato: "vedder"`
   nos shows tributo à carreira solo (Into the Wild, SV solo, tributo ao Eddie Vedder) e posta na quarta 10:07 BRT
   (`agenda-vedder.yml`, próximos 14 dias, sem show = sem post). Nova casa `redshowpub`, apelidos "Sérgio Vedder" (Blaymorphed) e "Eddu Vedder" (Lost Dogs),
