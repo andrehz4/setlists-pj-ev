@@ -1,0 +1,12 @@
+{
+  "runAt": "2026-12-02T21:10Z",
+  "marco": "18:00 BRT",
+  "pendingTotal": 2,
+  "distribution": { "midia": 0, "community-digest": 0, "community-spotlight": 0, "shop": 0, "pjcom-news": 1, "instagram-oficial": 1 },
+  "approved": [
+    { "id": "a890fd9960", "titulo": "Segundo dia dos Ten Days: pôsteres autografados do acervo de Stone Gossard", "kind": "instagram-oficial" }
+  ],
+  "skipped": [
+    { "id": "6791bfe193", "title": "Day 2: Win a signed PJ Poster!", "reason": "texto vazio (só aviso de newsletter); mesmo assunto coberto por a890fd9960" }
+  ]
+}
