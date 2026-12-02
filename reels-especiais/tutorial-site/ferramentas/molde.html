@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Tutorial do site: Timeline</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!-- GERADO por ferramentas/compor.mjs a partir de ferramentas/molde.html: editar o molde -->
+    <style>
+      @font-face { font-family: "BS"; src: url("fonts/f2.ttf"); font-weight: 900; }
+      @font-face { font-family: "IS"; src: url("fonts/f5.ttf"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #c9b483; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "IS", sans-serif; color: #17130f; }
+      #fundo { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, #e3d2a4, #bfa872 85%); }
+      .apoio { position: absolute; left: 60px; right: 60px; top: 150px; height: 210px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+      .apoio .k { font: 700 38px "IS"; color: #fff; background: #a52a2a; padding: 6px 22px; margin-bottom: 14px; text-transform: uppercase; letter-spacing: .08em; }
+      .apoio .t { font: 900 128px/0.95 "BS"; text-transform: uppercase; white-space: nowrap; }
+      /* Janela do site: 390x844 ampliado 1,8 vezes; a câmera anda dentro dela */
+      #janela { position: absolute; left: 180px; top: 385px; width: 720px; height: 1080px; border-radius: 44px; overflow: hidden; background: #000; border: 9px solid #17130f; box-shadow: 16px 16px 0 rgba(23,19,15,.35); }
+      #cam { position: absolute; left: 0; top: 0; width: 390px; height: 844px; }
+      .tela-v { position: absolute; left: 0; top: 0; width: 390px; height: 844px; object-fit: cover; }
+      .onda { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 5px solid #d8261c; background: rgba(216,38,28,.28); opacity: 0; }
+      .mold { position: absolute; border: 2px solid #d8261c; border-radius: 6px; opacity: 0; }
+      #dedo { position: absolute; left: 0; top: 0; width: 54px; height: 54px; opacity: 0; filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
+      .leg { position: absolute; left: 70px; right: 70px; top: 1480px; height: 150px; display: flex; align-items: center; justify-content: center; text-align: center; }
+      .leg span { font: 700 48px/1.22 "IS"; color: #fff; background: #17130f; padding: 10px 24px; border-radius: 14px; text-wrap: balance; }
+      #final { position: absolute; left: 0; right: 0; top: 170px; height: 1290px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; text-align: center; }
+      #final img { width: 520px; height: 520px; border-radius: 50%; border: 9px solid #17130f; }
+      #final .q { font: 900 132px/0.95 "BS"; text-transform: uppercase; width: 900px; }
+      #final .u { font: 700 48px "IS"; }
+      #final .b { font: 700 54px "IS"; color: #fff; background: #a52a2a; padding: 14px 40px; text-transform: uppercase; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="{{TOTAL}}">
+      <div id="fundo"></div>
+      <div id="janela"><div id="cam">
+        {{CLIPS}}
+        {{MOLD}}{{ONDAS}}<img id="dedo" src="assets/dedo.svg" alt="" />
+      </div></div>
+      <section id="final" class="clip" data-start="{{FIM}}" data-duration="{{FIMD}}" data-track-index="11">
+        <img src="assets/perfil-quadrado-1000.jpg" alt="" />
+        <div class="b">↑ Link na bio</div>
+        <div class="u">somaisumfadepearljam.com.br</div>
+        <div class="q">Qual foi o seu show?</div>
+      </section>
+      {{APOIO}}
+      {{LEGS}}
+      <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="{{TOTAL}}" data-track-index="40" data-volume="1"></audio>
+    </div>
+    <script>
+      const D = {{DADOS}};
+      const tl = gsap.timeline({ paused: true });
+      // Câmera: ponto (x, y) do site no centro da janela (702x1062 por dentro), sem mostrar borda vazia
+      const W = 702, H = 1062, K = 1.8, lim = (v, min) => Math.min(0, Math.max(min, v));
+      D.camera.forEach((c) => { const s = K * c.z, p = { scale: s, x: lim(W / 2 - c.x * s, W - 390 * s), y: lim(H / 2 - c.y * s, H - 844 * s), transformOrigin: "0 0" };
+        c.m ? tl.to("#cam", { ...p, duration: c.m, ease: "power2.inOut" }, c.t) : tl.set("#cam", p, c.t); });
+      // Dedo (ponta do indicador em 34%, 4% do desenho) e onda vermelha em todo toque
+      D.toques.forEach((q, i) => { const x = q.x - 18, y = q.y - 2;
+        tl.set("#dedo", { x: x + 40, y: y + 90, scale: 1, transformOrigin: "34% 4%" }, q.t - 0.5);
+        tl.to("#dedo", { x, y, opacity: 1, duration: 0.38, ease: "power2.out" }, q.t - 0.49);
+        tl.to("#dedo", { scale: 0.78, duration: 0.08 }, q.t - 0.06);
+        tl.to("#dedo", { scale: 1, duration: 0.12 }, q.t + 0.06);
+        tl.to("#dedo", { opacity: 0, duration: 0.18 }, q.t + 0.3);
+        tl.set("#on" + i, { x: q.x, y: q.y }, 0);
+        tl.fromTo("#on" + i, { scale: 0.2, opacity: 1 }, { scale: 1.3, opacity: 0, duration: 0.55, ease: "power2.out", immediateRender: false }, q.t); });
+      D.molduras.forEach((m, i) => { tl.fromTo("#mo" + i, { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, m.t);
+        tl.to("#mo" + i, { opacity: 0, duration: 0.15 }, m.t + m.d - 0.15); });
+      document.querySelectorAll(".apoio").forEach((el) => tl.fromTo(el.children, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out", stagger: 0.08, immediateRender: false }, +el.dataset.start + 0.03));
+      tl.to("#janela", { y: 1600, duration: 0.35, ease: "power2.in" }, D.fim - 0.3);
+      tl.fromTo("#final > *", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)", stagger: 0.35, immediateRender: false }, D.fim + 0.1);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

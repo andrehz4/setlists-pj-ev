@@ -9,7 +9,7 @@ página no celular (390x844, DPR 2), voz por cena, trilha com ducking, legenda q
 - Vertical 1080x1920, **cerca de 65 s** (cerca de 165 palavras a 160 por minuto, mais respiros). Cabe em Reels e Stories.
 - **Série**: este é o episódio 1. Próximos: Cifras & Tabs, Agenda, Raridades, Fórum. Mesma abertura e mesmo fecho
   em todos (gravados uma vez, não gastam crédito de novo).
-- **Show usado nas telas**: Pacaembu, 02/12/2005 (`pj-2005-12-02`). Primeiro show do Pearl Jam no Brasil, abre com
+- **Show usado nas telas**: Pacaembu, 02/12/2005 (`pj-2005-12-02`). Primeiro show do Pearl Jam em São Paulo (a estreia no Brasil foi em Porto Alegre, 28/11/2005), abre com
   **Go**, tem 26 faixas de áudio no site. E o vídeo sai hoje, 02/12, 21 anos depois: o gancho vem de graça.
 - Voz: **Jessica** (a aprovada de ouvido em 22/11), modelo `eleven_v4`, `language_code: pt`.
 - Efeitos do ElevenLabs (Sound Effects, `/v1/sound-generation`): toque de tela, whoosh curto na troca de seção,
@@ -23,7 +23,7 @@ Texto depois de **NARRAÇÃO** é o texto exato da voz. **SFX** é efeito do Ele
 ### Cena 1, gancho. 0:00 a 0:05
 
 NARRAÇÃO:
-> Dois de dezembro de 2005. Pacaembu. O primeiro show do Pearl Jam no Brasil começou assim.
+> Dois de dezembro de 2005. Pacaembu. O primeiro show do Pearl Jam em São Paulo começou assim.
 
 - Tela: card do show na Timeline, em close no "Go" do topo do setlist. Logo depois, a faixa já tocando (2 s de áudio).
 - SFX: chiado de vinil de fundo, corta seco quando a música entra.
@@ -42,11 +42,11 @@ NARRAÇÃO:
 ### Cena 3, a Timeline. 0:13 a 0:21
 
 NARRAÇÃO:
-> Aqui estão todos os shows do Pearl Jam e do Eddie Vedder por aqui, ano a ano. Toca no show que você foi.
+> Aqui estão vinte e cinco shows do Pearl Jam e do Eddie Vedder, ano a ano. Toca no show que você foi.
 
 - Tela: rolagem pelos cards por ano (2005, 2011, 2013...), filtro Pearl Jam / Eddie Vedder, toque no card do Pacaembu.
 - SFX: papel deslizando quando a gaveta abre.
-- Apoio: "28 SHOWS. PJ E EDDIE".
+- Apoio: "25 SHOWS. PJ E EDDIE".
 
 ### Cena 4, o setlist. 0:21 a 0:31
 
