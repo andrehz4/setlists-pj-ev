@@ -4,11 +4,15 @@
 import fs from "node:fs";
 import { VOZES, arquivoDaFala, nomeFalado } from "../redes/voz.mjs";
 
+// "o Edu Vedder" foi a versão que o Andre aprovou de ouvido nesta frase (02/12/2026)
+const COM_ARTIGO = { "Edu Vedder": "o Edu Vedder" };
+const comArtigo = (a) => COM_ARTIGO[a] || a;
+
 export const ABERTURAS_VEDDER = [
   (a) => `Hoje tem tributo ao Eddie Vedder com ${a}!`,
   (a) => `Anota aí: hoje tem ${a} cantando Eddie Vedder!`,
   (a) => `Hoje a noite é de Eddie Vedder na voz de ${a}!`,
-  (a) => `Programa garantido: ${a} canta Eddie Vedder hoje!`,
+  (a) => `Programa garantido: hoje tem ${comArtigo(a)} cantando Eddie Vedder!`, // "hoje" no fim saía "Roge" (02/12)
   (a) => `Atenção, galera: hoje tem tributo ao Eddie Vedder com ${a}!`,
   (a) => `Into the Wild ao vivo: hoje tem show de ${a}!`,
   (a) => `Bora cantar Society junto? Hoje tem ${a} ao vivo!`,

@@ -28,6 +28,10 @@ export const REGRAS = [
     motivo: "dia da semana solto (\"Quinta.\" soa estranho, \"Sexta.\" vira \"Sesta\")", troca: "com artigo: \"Na quinta\", \"No sábado\"" },
   { re: /(^|[.!?]\s+)nove shows\b/i, nivel: "bloqueia", data: "2026-11-22",
     motivo: "\"Nove shows\" no começo vira \"Novos shows\"", troca: "\"São nove shows...\"" },
+  { re: /\beddu\b/i, nivel: "bloqueia", data: "2026-12-02",
+    motivo: "Eddu sai \"Eddie\" (story do Eddu Vedder, 02/12/2026)", troca: "escrever \"Edu\" só na fala; na tela fica Eddu" },
+  { re: /\bcanta Eddie Vedder hoje\b/i, nivel: "bloqueia", data: "2026-12-02",
+    motivo: "\"canta Eddie Vedder hoje\" (a Bella lê Roge; no Chris também não ficou bom)", troca: "\"hoje tem ... cantando Eddie Vedder\"" },
   { re: /\bsegue a gente\b/i, nivel: "suspeita", data: "2026-11-24",
     motivo: "\"Segue a gente\" saiu errado na Jessica (reel Even Flow); na Bella/Chris ninguém reclamou", troca: "\"Bora seguir a gente!\" (na tela pode ficar SEGUE A GENTE)" },
   { re: /\bquem\b/i, nivel: "suspeita", data: "2026-11-28",
@@ -37,7 +41,7 @@ export const REGRAS = [
 // Grafias só pra voz (na tela fica o nome oficial). Mapas que aplicam: FALADO em scripts/agenda/redes/voz.mjs e
 // CIDADE_FALADA no reel da agenda. Aqui fica o registro do que já foi decidido de ouvido.
 export const GRAFIAS_FALADAS = {
-  "PJ 90": "Pearl Jam noventa", Blaymorphed: "Blaymorfédi", Osasco: "Ozasco",
+  "PJ 90": "Pearl Jam noventa", Blaymorphed: "Blaymorfédi", Osasco: "Ozasco", "Eddu Vedder": "Edu Vedder",
 };
 
 // Outras lições de ouvido (não dá pra checar por regex):
