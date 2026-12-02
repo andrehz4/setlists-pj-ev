@@ -30,6 +30,8 @@ export const REGRAS = [
     motivo: "\"Nove shows\" no começo vira \"Novos shows\"", troca: "\"São nove shows...\"" },
   { re: /\beddu\b/i, nivel: "bloqueia", data: "2026-12-02",
     motivo: "Eddu sai \"Eddie\" (story do Eddu Vedder, 02/12/2026)", troca: "escrever \"Edu\" só na fala; na tela fica Eddu" },
+  { re: /\bcanta Eddie Vedder hoje\b/i, nivel: "bloqueia", data: "2026-12-02",
+    motivo: "\"canta Eddie Vedder hoje\" (a Bella lê Roge; no Chris também não ficou bom)", troca: "\"hoje tem ... cantando Eddie Vedder\"" },
   { re: /\bsegue a gente\b/i, nivel: "suspeita", data: "2026-11-24",
     motivo: "\"Segue a gente\" saiu errado na Jessica (reel Even Flow); na Bella/Chris ninguém reclamou", troca: "\"Bora seguir a gente!\" (na tela pode ficar SEGUE A GENTE)" },
   { re: /\bquem\b/i, nivel: "suspeita", data: "2026-11-28",

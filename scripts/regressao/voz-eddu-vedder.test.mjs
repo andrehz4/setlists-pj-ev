@@ -20,3 +20,8 @@ test("correto: todas as aberturas do artista falam Edu e passam na regra", () =>
     assert.equal(bloqueia(f), false, f);
   }
 });
+
+test("erro antigo: \"canta Eddie Vedder hoje\" (saía Roge) é barrado, e a frase nova passa", () => {
+  assert.equal(bloqueia("Programa garantido: Sérgio Vedder canta Eddie Vedder hoje!"), true);
+  assert.ok(falasVedder(bandas).includes("Programa garantido: hoje tem o Edu Vedder cantando Eddie Vedder!"));
+});
