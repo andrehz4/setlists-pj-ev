@@ -6,14 +6,17 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 
 ## Estado agora
 
-- **02/12, AGENDA EDDIE VEDDER COVER (código pronto, DESLIGADA)**: `scripts/agenda/vedder/` marca `formato: "vedder"`
+- **02/12, AGENDA EDDIE VEDDER LIGADA** (PR #686, `AGENDA_VEDDER=1`, TriggerAll #023 quarta 10:07, dry-run ok com 4 shows). 1o carrossel
+  sai HOJE 02/12 10:07; story do Eddu (Osasco, 21h) 03/12 10:37: CONFERIR os dois. Vozes aprovadas de ouvido: "Eddu" se fala "Edu"
+  (`pronuncia.mjs`, teste em `scripts/regressao/voz-eddu-vedder.test.mjs`). **Pendente:** reel da agenda falhou 01/12 (`toUpperCase` de null,
+  suspeita: show da Lost Dogs 04/12 `nirvanacoverbrasil` sem cidade, lido errado; corrigir em `correcoes.json`; não confirmado).
+- **02/12, AGENDA EDDIE VEDDER COVER (o que é o módulo; ligada, ver acima)**: `scripts/agenda/vedder/` marca `formato: "vedder"`
   nos shows tributo à carreira solo (Into the Wild, SV solo, tributo ao Eddie Vedder) e posta na quarta 10:07 BRT
-  (`agenda-vedder.yml`, próximos 14 dias, sem show = sem post). Falta o Andre: variável `AGENDA_VEDDER=1` e gatilho no
-  TriggerAll (quarta 10:07). Nova casa `redshowpub`, apelidos "Sérgio Vedder" (Blaymorphed) e "Eddu Vedder" (Lost Dogs),
+  (`agenda-vedder.yml`, próximos 14 dias, sem show = sem post). Nova casa `redshowpub`, apelidos "Sérgio Vedder" (Blaymorphed) e "Eddu Vedder" (Lost Dogs),
   hora "Show time: 21h". Lenny Prado fora (não é banda monitorada e o post não tem data).
   **Crédito e story com voz (mesmo dia):** show Vedder sai no nome do ARTISTA (Sérgio Vedder @sergiovedder, Eddu Vedder
   sem @ cadastrado, então marca @pearljamsp) em legenda, arte, carrossel, site e story. Story em vídeo próprio do artista
-  com 8 aberturas Vedder; liga sozinho depois que o Andre rodar `agenda-voz.yml` (48 falas, ~2.700 caracteres).
+  com 8 aberturas Vedder; as 48 falas já estão gravadas.
   **Perfis dos artistas** (POC pela API): Lenny Prado = vocal da Black Circle, @lennypradoofficial lido, entra como fonte
   própria (só shows Vedder). @sergiovedder é conta pessoal (API não lê). Eddu sem @ nos posts da Lost Dogs.
 - **30/11, CARROSSEL DO RODMAN AGENDADO 01/12 15:30 BRT** (TriggerAll #022, cron `30 18 1 12 *`, pasta `rodman-black`, dry-run ok). 9 slides vermelhos: "Black" salvou a vida dele (1993, sem citar método, CVV no fim), Bulls/Pistons, vestiário, palco (Dallas 98, Wrigley 2016 colo e 2018 ukulele), karaokê de Pearl Jam na Coreia do Norte (ABC 2013). Imagens: frames do reel do @nonstop + Commons (John Reilly CC BY-SA 4.0, Laika ac CC BY-SA 2.0). R2 em `especiais/rodman-black-v2/` (a v1 ficou velha no cache). Conferir amanhã se postou (`publicado` no publicar.json).
