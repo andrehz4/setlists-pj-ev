@@ -40,3 +40,20 @@ test("perfil de artista sem voz gravada não ganha story (sairia mudo); com voz,
   const [st] = storiesDoDia(shows, bandas, "2027-01-10", { vedderPronto: () => true });
   assert.deepEqual([st.banda, st.conta, st.vedder], ["Lenny Prado", "@lennypradoofficial", true]);
 });
+
+test("carrossel: slide do artista usa a foto real dele (fotos/<slug>.jpg), não o logo da banda", async () => {
+  const fs = await import("node:fs"), os = await import("node:os"), path = await import("node:path");
+  const { default: sharp } = await import("sharp");
+  const { svgsDoCarrossel } = await import("../redes/carrossel/montar.mjs");
+  const { slugArtista } = await import("./artista.mjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fotos-"));
+  const cor = (r) => sharp({ create: { width: 40, height: 40, channels: 3, background: { r, g: 0, b: 0 } } }).jpeg().toFile(path.join(dir, "x"));
+  await cor(200); fs.renameSync(path.join(dir, "x"), path.join(dir, `${slugArtista("Eddu Vedder")}.jpg`));
+  await cor(10); fs.renameSync(path.join(dir, "x"), path.join(dir, "pearljamsp.jpg"));
+  const show = { banda: "pearljamsp", nome: "Eddu Vedder", artista: "Eddu Vedder", contaArtista: null, formato: "vedder", data: "2026-12-03", cidade: "Osasco", uf: "SP" };
+  const [, slide] = await svgsDoCarrossel([show], [], "2026-12-02", "2026-12-15", "azul", { dirFotos: dir, chamada: false });
+  const foto = (n) => sharp(path.join(dir, n)).resize(500, 500, { fit: "cover" }).jpeg({ quality: 88 }).toBuffer().then((b) => b.toString("base64"));
+  assert.ok(slide.svg.includes(await foto("eddu-vedder.jpg")), "foto do Eddu");
+  assert.ok(!slide.svg.includes(await foto("pearljamsp.jpg")), "não o logo da Lost Dogs");
+  assert.equal(slugArtista("Sérgio Vedder"), "sergio-vedder");
+});

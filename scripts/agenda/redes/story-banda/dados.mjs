@@ -6,7 +6,7 @@ import crypto from "node:crypto";
 import { naRaiz } from "../../../config.mjs";
 import { localizar } from "../mapa.mjs";
 import { falasDoStory, fraseEstado, fraseHora, arquivoDaFala, vozDoDia, DIR_VOZ } from "../voz.mjs";
-import { contaDoShow, chaveDoShow } from "../../vedder/artista.mjs";
+import { contaDoShow, chaveDoShow, slugArtista } from "../../vedder/artista.mjs";
 import { ABERTURAS_VEDDER } from "../../vedder/voz-vedder.mjs";
 
 const DIR_DATAS = naRaiz("media/news/instagram-stories/narracao/datas");
@@ -28,7 +28,7 @@ export function storiesDoDia(shows, bandas, dia, { vedderPronto = () => false } 
     const conta = art ? contaDoShow(art) : chave;
     const cad = bandas.find((x) => x.conta === lista[0].banda) || { nome: lista[0].nome, cidade: "", uf: "", desde: "" };
     const b = art ? { ...cad, nome: art.artista } : cad;
-    const extra = art ? { vedder: true, etiqueta: "EDDIE VEDDER", chaveLog: chave.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-"), fotoReserva: art.banda } : {};
+    const extra = art ? { vedder: true, etiqueta: "EDDIE VEDDER", chaveLog: chave.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-"), fotoArtista: slugArtista(art.artista), fotoReserva: art.banda } : {};
     const base = b.cidade && b.uf ? localizar(b.cidade, b.uf) : null;
     const ordenados = [...lista].sort((a, c) => String(a.hora || "99").localeCompare(String(c.hora || "99")));
     return {

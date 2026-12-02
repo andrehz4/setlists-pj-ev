@@ -10,6 +10,10 @@ export function creditarArtista(shows, banda) {
     ? { ...s, nomeBanda: s.nome, nome: v.nome, artista: v.nome, contaArtista: v.conta || null } : s);
 }
 
+// Foto do artista: media/agenda/fotos/<slug>.jpg ("eddu-vedder"), gerada de <slug>-manual.jpg ou do perfil dele.
+export const slugArtista = (nome) => String(nome || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 // @ pra marcar e linkar: o do artista quando ele tem conta; senão o da banda.
 export const contaDoShow = (s) => s.contaArtista || s.banda;
 // Agrupar (legenda, carrossel, story): Sérgio Vedder solo não junta com o show da Blaymorphed.

@@ -60,7 +60,7 @@ async function main() {
       const { ok: agenda, suspeitos: susp } = separarSuspeitos(comProva, new Set(deCasa.map((p) => p.link)));
       suspeitos.push(...susp, ...semProva.map((x) => ({ ...x, motivo: "data não escrita na fonte" })));
       if (!DRY) await atualizarFoto(b.conta, conta.foto);
-      if (!DRY && b.vedder?.conta) await fotoDoArtista(b.vedder.conta); // story Vedder com a foto do artista
+      if (!DRY && b.vedder) await fotoDoArtista(b.vedder.nome, b.vedder.conta); // foto real do artista Vedder
       shows.push(...agenda);
       infos[b.conta] = { lidoEm: new Date().toISOString(), seguidores: conta.seguidores, ultimoPost: conta.posts[0]?.data || null };
       console.log(`[agenda] @${b.conta}: ${agenda.length} show(s) de hoje em diante`);

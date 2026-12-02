@@ -8,7 +8,7 @@ Blaymorphed, Into the Wild do Eddu da Lost Dogs, Eddu Vedder Symphonic...). Mód
 | `classificar.mjs` | `falaDeVedder(texto)` e `marcarVedder(shows, postsPorLink)`: grava `formato: "vedder"` no show. Chamado pelo `coletar.mjs` antes das correções manuais. |
 | `artista.mjs` | Crédito do ARTISTA: show Vedder sai como "Sérgio Vedder" (não Blaymorphed), com o @ dele. Cadastro `vedder: { nome, conta }` na banda em `bandas.json` (conta null = marca o @ da banda); `soVedder: true` = artista solo, todo show é Vedder. |
 | `voz-vedder.mjs` | 8 aberturas do story com o nome do artista ("Hoje tem tributo ao Eddie Vedder com Sérgio Vedder!"). Gravar com `agenda-voz.yml`. |
-| `foto.mjs` | Foto de perfil do @ do artista na coleta (ou `media/agenda/fotos/<conta>-manual.jpg`). |
+| `foto.mjs` | Foto REAL do artista (carrossel e story, no lugar do logo da banda): `media/agenda/fotos/<slug>.jpg`, gerada na coleta de `<slug>-manual.jpg` (prioridade) ou da foto de perfil do @ dele. Slugs: `eddu-vedder`, `sergio-vedder`, `lenny-prado`. Sem foto: logo da banda. |
 | `post.mjs` | Seleção (próximos 14 dias, sem show fechado), legenda e textos do carrossel. Usa o carrossel de ingressos da agenda (`redes/carrossel/`): capa "AGENDA / EDDIE VEDDER COVER" + 1 slide por artista, sem o slide "Toca Pearl Jam?". |
 | `post-vedder.mjs` | Post de feed de quarta (workflow `agenda-vedder.yml`, TriggerAll quarta 10:07 BRT, cron de reserva). |
 | `agenda-vedder.yml.pendente` | O workflow pronto. A sessão na nuvem não pode gravar em `.github/workflows/`: mover à mão com `git mv scripts/agenda/vedder/agenda-vedder.yml.pendente .github/workflows/agenda-vedder.yml`. |
@@ -31,7 +31,7 @@ No dia do show, o `agenda-story.yml` (story em vídeo por banda) faz um story SE
 etiqueta "EDDIE VEDDER" no lugar do "DESDE", @ dele marcado e abertura Vedder na voz. Só liga quando as 8 aberturas
 do artista estão gravadas nas duas vozes (Bella e Chris); antes disso o show segue no story da banda, como sempre.
 Artista novo: cadastrar `vedder` na banda e rodar `agenda-voz.yml` (só grava o que falta).
-Sem foto do artista, o story usa a da banda.
+Sem foto do artista, o story usa a da banda. Foto de pessoa real: só foto de verdade, nunca gerada por IA.
 
 ## Perfis dos artistas (lidos pela API em 02/12/2026, `agenda-poc.yml`)
 

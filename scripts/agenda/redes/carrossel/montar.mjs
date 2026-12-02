@@ -6,7 +6,7 @@ import sharp from "sharp";
 import { naRaiz } from "../../../config.mjs";
 import { svgCapa, MAX_CAPA } from "./svg-capa.mjs";
 import { svgBanda, svgChamada } from "./svg-banda.mjs";
-import { contaDoShow, chaveDoShow } from "../../vedder/artista.mjs";
+import { contaDoShow, chaveDoShow, slugArtista } from "../../vedder/artista.mjs";
 
 export const MAX_SLIDES = 10;
 export const MAX_PAGINAS_CAPA = 2; // até 18 shows listados; passou disso, "+ N show(s)" na última página
@@ -65,6 +65,10 @@ export async function fotoDaBanda(conta, dir = DIR_FOTOS) {
   }
 }
 
+// Artista Vedder: a foto real dele (fotos/<slug>.jpg); sem ela, a do @ (ou da banda).
+const fotoDoGrupo = async (g, dir) => (g.shows[0].artista && await fotoDaBanda(slugArtista(g.shows[0].artista), dir))
+  || fotoDaBanda(g.conta, dir);
+
 // SVGs do carrossel. bandas: lista de bandas.json (conta, nome, cidade, uf, desde, resumo).
 // rot/chamada: a agenda Eddie Vedder troca os textos fixos e tira o slide "Toca Pearl Jam?" (vedder/post.mjs).
 export async function svgsDoCarrossel(lista, bandas, inicio, fim, corId, { dirFotos = DIR_FOTOS, rot, chamada = true } = {}) {
@@ -78,7 +82,7 @@ export async function svgsDoCarrossel(lista, bandas, inicio, fim, corId, { dirFo
       // artista Vedder: slide dele, sem o "desde" e o resumo da banda de onde o show veio
       const b = sl.grupo.shows[0].artista ? { resumo: "Tributo à carreira solo do Eddie Vedder." } : porConta.get(sl.grupo.conta) || {};
       const banda = { nome: b.nome || sl.grupo.nome, cidade: b.cidade, uf: b.uf, desde: b.desde, resumo: resumoCurto(b.resumo) };
-      svg = svgBanda(banda, sl.grupo.shows, inicio, fim, corId, await fotoDaBanda(sl.grupo.conta, dirFotos), `b${i}`, rot);
+      svg = svgBanda(banda, sl.grupo.shows, inicio, fim, corId, await fotoDoGrupo(sl.grupo, dirFotos), `b${i}`, rot);
     }
     out.push({ ...sl, svg });
   }

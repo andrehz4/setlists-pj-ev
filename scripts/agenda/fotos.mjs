@@ -20,7 +20,8 @@ export async function tratarFoto(entrada, destino, { logo = false } = {}) {
 }
 
 // Devolve true se a foto da banda ficou disponível (manual tem prioridade; sem url e sem manual = false).
-export async function atualizarFoto(conta, url, { fetchImpl = fetch } = {}) {
+// logo: false = foto de pessoa (artista Vedder, scripts/agenda/vedder/foto.mjs), recorte pelo ponto de interesse.
+export async function atualizarFoto(conta, url, { fetchImpl = fetch, logo = true } = {}) {
   fs.mkdirSync(PASTA_FOTOS, { recursive: true });
   const destino = path.join(PASTA_FOTOS, `${conta}.jpg`);
   const manual = path.join(PASTA_FOTOS, `${conta}-manual.jpg`);
@@ -29,7 +30,7 @@ export async function atualizarFoto(conta, url, { fetchImpl = fetch } = {}) {
     else if (url) {
       const r = await fetchImpl(url, { signal: AbortSignal.timeout(20000) });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      await tratarFoto(Buffer.from(await r.arrayBuffer()), destino, { logo: true });
+      await tratarFoto(Buffer.from(await r.arrayBuffer()), destino, { logo });
     }
   } catch (e) {
     console.warn(`[agenda] foto de @${conta} não atualizada: ${e.message}`);

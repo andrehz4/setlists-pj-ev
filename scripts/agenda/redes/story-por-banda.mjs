@@ -63,8 +63,8 @@ async function main() {
       if (clipes.length < 3) { console.warn(`[story-banda] ${st.banda}: sem trechos de clipe suficientes, pulando`); continue; }
       const f = falasDaBanda(st, k);
       const falas = { abertura: f.abertura, whoosh: f.whoosh, estado: f.estado, data: cortarData(f.dataInteira, tmp), hora: f.hora, final: f.final };
-      // artista Vedder sem foto própria ainda: usa a da banda de onde o show veio (melhor que o quadro "LOGO")
-      const logo = [st.contaPura, st.fotoReserva].filter(Boolean).map((c) => naRaiz(`media/agenda/fotos/${c}.jpg`)).find((f) => fs.existsSync(f)) || "";
+      // artista Vedder: foto real dele; sem ela, a do @ ou a da banda (melhor que o quadro "LOGO")
+      const logo = [st.fotoArtista, st.contaPura, st.fotoReserva].filter(Boolean).map((c) => naRaiz(`media/agenda/fotos/${c}.jpg`)).find((f) => fs.existsSync(f)) || "";
       const saida = path.join(tmp, `${dia}-${chaveLog}.mp4`);
       const variacao = variacaoDoDia(dia, st, k, mapasUsados);
       mapasUsados.push(variacao);
