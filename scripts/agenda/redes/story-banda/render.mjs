@@ -75,7 +75,9 @@ export async function renderizarStory({ story, tema = "azul", variacao = "A", lo
   const ia = nq + 1;
   audios.forEach((f, k) => { const at = enc[f.chave].atempo; fc += `[${ia + k}:a]${at > 1.001 ? `atempo=${at},` : ""}aresample=44100,aformat=channel_layouts=stereo,adelay=${Math.round(f.em * 1000)}|${Math.round(f.em * 1000)}[a${k}];`; });
   fc += `[${ia + audios.length}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${trilhaVolume},afade=t=out:st=${DURACAO - 1.2}:d=1.2,atrim=0:${DURACAO}[mus];`;
-  fc += `${audios.map((_, k) => `[a${k}]`).join("")}[mus]amix=inputs=${audios.length + 1}:normalize=0:duration=longest,atrim=0:${DURACAO},afade=t=out:st=${DURACAO - 0.25}:d=0.25[a]`;
+  // trilha PRIMEIRO no amix e áudio alinhado no 0: com a fala na frente, o áudio começava na 1a fala (6 s sem a
+  // abertura gravada) e o player do celular abria o story já no segundo 6 (Eddu Vedder, 02/12/2026)
+  fc += `[mus]${audios.map((_, k) => `[a${k}]`).join("")}amix=inputs=${audios.length + 1}:normalize=0:duration=longest,aresample=async=1:first_pts=0,atrim=0:${DURACAO},afade=t=out:st=${DURACAO - 0.25}:d=0.25[a]`;
   ff([...entradas, "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", String(DURACAO), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k", saida]);
   fs.rmSync(tmp, { recursive: true, force: true });
   return saida;
