@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <title>Tutorial do site: Timeline</title>
+    <title>Tutorial do site: {{TITULO}}</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <!-- GERADO por ferramentas/compor.mjs a partir de ferramentas/molde.html: editar o molde -->
     <style>
@@ -50,18 +50,18 @@
         <img src="assets/perfil-quadrado-1000.jpg" alt="" />
         <div class="b">↑ Link na bio</div>
         <div class="u">somaisumfadepearljam.com.br</div>
-        <div class="q">Qual foi o seu show?</div>
+        <div class="q">{{PERGUNTA}}</div>
       </section>
       {{APOIO}}
       {{LEGS}}
-      <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="{{TOTAL}}" data-track-index="40" data-volume="1"></audio>
+      <audio id="mix" src="{{ASSETS}}mix.wav" data-start="0" data-duration="{{TOTAL}}" data-track-index="40" data-volume="1"></audio>
     </div>
     <script>
       const D = {{DADOS}};
       const tl = gsap.timeline({ paused: true });
       const TOT = {{TOTAL}};
-      document.querySelector("#fxa").textContent = "Go · Hail, Hail · Animal · Green Disease · Corduroy · Given to Fly · Even Flow · Faithfull · Untitled · MFC · Porch · I Got Id";
-      document.querySelector("#fxb").textContent = "Once · Glorified G · Do the Evolution · Better Man · Alive · Man of the Hour · Last Kiss · Rearviewmirror · Save You · Black · Jeremy";
+      document.querySelector("#fxa").textContent = "{{FXA}}";
+      document.querySelector("#fxb").textContent = "{{FXB}}";
       tl.fromTo("#raios", { rotation: 0 }, { rotation: 220, duration: TOT, ease: "none" }, 0);
       tl.fromTo("#vinil", { rotation: 0 }, { rotation: 360 * TOT / 4, duration: TOT, ease: "none" }, 0);
       tl.fromTo("#fxa", { y: 0 }, { y: -45 * TOT, duration: TOT, ease: "none" }, 0);

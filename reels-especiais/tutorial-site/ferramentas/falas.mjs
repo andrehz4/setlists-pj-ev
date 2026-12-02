@@ -4,6 +4,8 @@ export const RAIZ = new URL('..', import.meta.url).pathname;
 // Episódio (EP=cifras; padrão timeline): roteiro-<ep>.md. A voz do timeline fica em voz-eleven/; a dos outros, em voz-eleven/<ep>/.
 export const EP = process.env.EP || 'timeline';
 export const VOZ_DIR = `${RAIZ}voz-eleven/${EP === 'timeline' ? '' : EP + '/'}`;
+// Clipes, mixagem e página: os do timeline ficam no lugar antigo.
+export const ASSETS = EP === 'timeline' ? 'assets/' : `assets/${EP}/`, HTML = EP === 'timeline' ? 'index.html' : `${EP}.html`;
 const ROTEIRO = `roteiro-${EP}.md`;
 
 // Troca aplicada só no texto enviado pra voz; a legenda fica como no roteiro.

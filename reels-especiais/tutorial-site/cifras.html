@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Tutorial do site: Cifras</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!-- GERADO por ferramentas/compor.mjs a partir de ferramentas/molde.html: editar o molde -->
+    <style>
+      @font-face { font-family: "BS"; src: url("fonts/f2.ttf"); font-weight: 900; }
+      @font-face { font-family: "IS"; src: url("fonts/f5.ttf"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #c9b483; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "IS", sans-serif; color: #17130f; }
+      #fundo { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, #e3d2a4, #bfa872 85%); }
+      /* Fundo vivo: raios girando, setlist do Pacaembu nas laterais e vinil embaixo */
+      #raios { position: absolute; left: -660px; top: -240px; width: 2400px; height: 2400px; border-radius: 50%; background: repeating-conic-gradient(rgba(165,42,42,.13) 0deg 9deg, transparent 9deg 18deg); }
+      .faixa { position: absolute; top: 0; width: 150px; writing-mode: vertical-rl; white-space: nowrap; font: 900 130px/150px "BS"; text-transform: uppercase; color: rgba(23,19,15,.2); }
+      #fxa { left: 14px; } #fxb { right: 14px; }
+      #vinil { position: absolute; left: 190px; top: 1560px; width: 700px; height: 700px; border-radius: 50%; border: 6px solid #17130f;
+        background: radial-gradient(circle, #c9b483 0 2%, #a52a2a 2.5% 17%, transparent 17.5%), conic-gradient(rgba(255,255,255,.2), transparent 12% 38%, rgba(255,255,255,.2) 50%, transparent 62% 88%, rgba(255,255,255,.2)), repeating-radial-gradient(circle, #17130f 0 7px, #2d2620 8px 9px); }
+      .apoio { position: absolute; left: 60px; right: 60px; top: 150px; height: 210px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+      .apoio .k { font: 700 38px "IS"; color: #fff; background: #a52a2a; padding: 6px 22px; margin-bottom: 14px; text-transform: uppercase; letter-spacing: .08em; }
+      .apoio .t { font: 900 128px/0.95 "BS"; text-transform: uppercase; white-space: nowrap; }
+      /* Janela do site: 390x844 ampliado 1,8 vezes; a câmera anda dentro dela */
+      #janela { position: absolute; left: 180px; top: 385px; width: 720px; height: 1080px; border-radius: 44px; overflow: hidden; background: #000; border: 9px solid #17130f; box-shadow: 16px 16px 0 rgba(23,19,15,.35); }
+      #cam { position: absolute; left: 0; top: 0; width: 390px; height: 844px; }
+      .tela-v { position: absolute; left: 0; top: 0; width: 390px; height: 844px; object-fit: cover; }
+      .onda { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 5px solid #d8261c; background: rgba(216,38,28,.28); opacity: 0; }
+      .mold { position: absolute; border: 2px solid #d8261c; border-radius: 6px; opacity: 0; }
+      #dedo { position: absolute; left: 0; top: 0; width: 54px; height: 54px; opacity: 0; filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
+      .leg { position: absolute; left: 70px; right: 70px; top: 1480px; height: 150px; display: flex; align-items: center; justify-content: center; text-align: center; }
+      .leg span { font: 700 48px/1.22 "IS"; color: #fff; background: #17130f; padding: 10px 24px; border-radius: 14px; text-wrap: balance; }
+      #final { position: absolute; left: 0; right: 0; top: 170px; height: 1290px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; text-align: center; }
+      #final img { width: 520px; height: 520px; border-radius: 50%; border: 9px solid #17130f; }
+      #final .q { font: 900 132px/0.95 "BS"; text-transform: uppercase; width: 900px; }
+      #final .u { font: 700 48px "IS"; }
+      #final .b { font: 700 54px "IS"; color: #fff; background: #a52a2a; padding: 14px 40px; text-transform: uppercase; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="61.267">
+      <div id="fundo"></div>
+      <div id="raios"></div><div class="faixa" id="fxa" data-layout-allow-overflow></div><div class="faixa" id="fxb" data-layout-allow-overflow></div><div id="vinil"></div>
+      <div id="janela"><div id="cam">
+        <video id="cv1" class="tela-v" src="assets/cifras/clipes/c1.mp4" data-start="0.000" data-duration="5.033" data-track-index="2" muted playsinline></video>
+        <video id="cv2" class="tela-v" src="assets/cifras/clipes/c2.mp4" data-start="5.033" data-duration="5.433" data-track-index="2" muted playsinline></video>
+        <video id="cv3" class="tela-v" src="assets/cifras/clipes/c3.mp4" data-start="10.467" data-duration="4.000" data-track-index="2" muted playsinline></video>
+        <video id="cv4" class="tela-v" src="assets/cifras/clipes/c4.mp4" data-start="14.467" data-duration="6.400" data-track-index="2" muted playsinline></video>
+        <video id="cv5" class="tela-v" src="assets/cifras/clipes/c5.mp4" data-start="20.867" data-duration="4.067" data-track-index="2" muted playsinline></video>
+        <video id="cv6" class="tela-v" src="assets/cifras/clipes/c6.mp4" data-start="24.933" data-duration="4.167" data-track-index="2" muted playsinline></video>
+        <video id="cv7" class="tela-v" src="assets/cifras/clipes/c7.mp4" data-start="29.100" data-duration="5.367" data-track-index="2" muted playsinline></video>
+        <video id="cv8" class="tela-v" src="assets/cifras/clipes/c8.mp4" data-start="34.467" data-duration="6.467" data-track-index="2" muted playsinline></video>
+        <video id="cv9" class="tela-v" src="assets/cifras/clipes/c9.mp4" data-start="40.933" data-duration="7.200" data-track-index="2" muted playsinline></video>
+        <video id="cv10" class="tela-v" src="assets/cifras/clipes/c10.mp4" data-start="48.133" data-duration="6.567" data-track-index="2" muted playsinline></video>
+        <div class="mold" id="mo0" style="left:25px;top:359px;width:229px;height:47px"></div><div class="onda" id="on0"></div><div class="onda" id="on1"></div><div class="onda" id="on2"></div><div class="onda" id="on3"></div><div class="onda" id="on4"></div><div class="onda" id="on5"></div><div class="onda" id="on6"></div><div class="onda" id="on7"></div><div class="onda" id="on8"></div><div class="onda" id="on9"></div><div class="onda" id="on10"></div><div class="onda" id="on11"></div><div class="onda" id="on12"></div><div class="onda" id="on13"></div><div class="onda" id="on14"></div><div class="onda" id="on15"></div><div class="onda" id="on16"></div><div class="onda" id="on17"></div><img id="dedo" src="assets/dedo.svg" alt="" />
+      </div></div>
+      <section id="final" class="clip" data-start="54.700" data-duration="6.567" data-track-index="11">
+        <img src="assets/perfil-quadrado-1000.jpg" alt="" />
+        <div class="b">↑ Link na bio</div>
+        <div class="u">somaisumfadepearljam.com.br</div>
+        <div class="q">Qual você vai tocar primeiro?</div>
+      </section>
+      <section id="ap0" class="apoio clip" data-start="0.000" data-duration="5.033" data-track-index="10"><div class="k">toque pra aprender</div><div class="t">191 cifras</div></section>
+      <section id="ap1" class="apoio clip" data-start="5.033" data-duration="5.433" data-track-index="10"><div class="k">do Ten ao Dark Matter</div><div class="t">12 discos</div></section>
+      <section id="ap2" class="apoio clip" data-start="10.467" data-duration="4.000" data-track-index="10"><div class="k">pelo nome ou álbum</div><div class="t">Busque a música</div></section>
+      <section id="ap3" class="apoio clip" data-start="14.467" data-duration="6.400" data-track-index="10"><div class="k">dê o play</div><div class="t">A cifra toca</div></section>
+      <section id="ap4" class="apoio clip" data-start="20.867" data-duration="4.067" data-track-index="10"><div class="k">violão, ukulele e piano</div><div class="t">3 instrumentos</div></section>
+      <section id="ap5" class="apoio clip" data-start="24.933" data-duration="4.167" data-track-index="10"><div class="k">esqueceu?</div><div class="t">Toque no acorde</div></section>
+      <section id="ap6" class="apoio clip" data-start="29.100" data-duration="5.367" data-track-index="10"><div class="k">visualizador</div><div class="t">Veja os dedos</div></section>
+      <section id="ap7" class="apoio clip" data-start="34.467" data-duration="6.467" data-track-index="10"><div class="k">velocidade e loop</div><div class="t">Sem pressa</div></section>
+      <section id="ap8" class="apoio clip" data-start="40.933" data-duration="7.200" data-track-index="10"><div class="k">metrônomo e setas</div><div class="t">Tempo e batida</div></section>
+      <section id="ap9" class="apoio clip" data-start="48.133" data-duration="6.567" data-track-index="10"><div class="k">letra, tradução, análise</div><div class="t">Tudo junto</div></section>
+      <div id="lg0" class="leg clip" data-start="0.060" data-duration="1.250" data-track-index="20"><span>Quer tocar Pearl Jam?</span></div>
+      <div id="lg1" class="leg clip" data-start="1.310" data-duration="1.735" data-track-index="20"><span>São cento e noventa e uma</span></div>
+      <div id="lg2" class="leg clip" data-start="3.045" data-duration="1.735" data-track-index="20"><span>músicas cifradas no site.</span></div>
+      <div id="lg3" class="leg clip" data-start="5.093" data-duration="2.395" data-track-index="20"><span>Tem os doze discos, do Ten ao</span></div>
+      <div id="lg4" class="leg clip" data-start="7.488" data-duration="2.725" data-track-index="20"><span>Dark Matter, e mais o Eddie solo.</span></div>
+      <div id="lg5" class="leg clip" data-start="10.527" data-duration="2.550" data-track-index="20"><span>Busca pelo nome ou pelo álbum.</span></div>
+      <div id="lg6" class="leg clip" data-start="13.077" data-duration="1.130" data-track-index="20"><span>Vamos de Black.</span></div>
+      <div id="lg7" class="leg clip" data-start="14.527" data-duration="1.100" data-track-index="20"><span>Dá o play:</span></div>
+      <div id="lg8" class="leg clip" data-start="15.627" data-duration="2.331" data-track-index="20"><span>a cifra toca sozinha e acende</span></div>
+      <div id="lg9" class="leg clip" data-start="17.958" data-duration="1.769" data-track-index="20"><span>um acorde de cada vez.</span></div>
+      <div id="lg10" class="leg clip" data-start="20.927" data-duration="1.550" data-track-index="20"><span>Não é só violão.</span></div>
+      <div id="lg11" class="leg clip" data-start="22.477" data-duration="2.210" data-track-index="20"><span>Tem ukulele e tem piano.</span></div>
+      <div id="lg12" class="leg clip" data-start="24.993" data-duration="1.600" data-track-index="20"><span>Esqueceu o acorde?</span></div>
+      <div id="lg13" class="leg clip" data-start="26.593" data-duration="2.240" data-track-index="20"><span>Toca nele e o desenho aparece.</span></div>
+      <div id="lg14" class="leg clip" data-start="29.160" data-duration="2.482" data-track-index="20"><span>O visualizador mostra onde pôr os</span></div>
+      <div id="lg15" class="leg clip" data-start="31.642" data-duration="2.558" data-track-index="20"><span>dedos e já avisa o próximo acorde.</span></div>
+      <div id="lg16" class="leg clip" data-start="34.527" data-duration="1.330" data-track-index="20"><span>Muito rápido?</span></div>
+      <div id="lg17" class="leg clip" data-start="35.857" data-duration="1.720" data-track-index="20"><span>Diminui a velocidade.</span></div>
+      <div id="lg18" class="leg clip" data-start="37.577" data-duration="1.290" data-track-index="20"><span>Errou um pedaço?</span></div>
+      <div id="lg19" class="leg clip" data-start="38.867" data-duration="1.820" data-track-index="20"><span>Marca o loop e repete.</span></div>
+      <div id="lg20" class="leg clip" data-start="40.993" data-duration="2.300" data-track-index="20"><span>O metrônomo segura o tempo.</span></div>
+      <div id="lg21" class="leg clip" data-start="43.293" data-duration="2.350" data-track-index="20"><span>As setas mostram a batida.</span></div>
+      <div id="lg22" class="leg clip" data-start="45.643" data-duration="2.230" data-track-index="20"><span>E o texto aumenta, se precisar.</span></div>
+      <div id="lg23" class="leg clip" data-start="48.193" data-duration="2.200" data-track-index="20"><span>Algumas têm mais de uma versão.</span></div>
+      <div id="lg24" class="leg clip" data-start="50.393" data-duration="1.822" data-track-index="20"><span>E a letra, a tradução e</span></div>
+      <div id="lg25" class="leg clip" data-start="52.215" data-duration="2.218" data-track-index="20"><span>a análise ficam ali do lado.</span></div>
+      <div id="lg26" class="leg clip" data-start="54.760" data-duration="2.270" data-track-index="20"><span>Só mais um Fã de Pearl Jam.</span></div>
+      <div id="lg27" class="leg clip" data-start="57.030" data-duration="1.160" data-track-index="20"><span>Link na bio.</span></div>
+      <div id="lg28" class="leg clip" data-start="58.190" data-duration="0.960" data-track-index="20"><span>E me conta:</span></div>
+      <div id="lg29" class="leg clip" data-start="59.150" data-duration="1.450" data-track-index="20"><span>qual você vai tocar primeiro?</span></div>
+      <audio id="mix" src="assets/cifras/mix.wav" data-start="0" data-duration="61.267" data-track-index="40" data-volume="1"></audio>
+    </div>
+    <script>
+      const D = {"toques":[{"t":0.508,"x":273.6953125,"y":22,"cena":1,"r":"aba"},{"t":11.055,"x":195,"y":165.515625,"cena":3,"r":"busca"},{"t":13.177,"x":195,"y":251.015625,"cena":3,"r":"musica"},{"t":15.01,"x":105.765625,"y":99.78125,"cena":4,"r":"play"},{"t":22.164,"x":196.5,"y":275.28125,"cena":5,"r":"ukulele"},{"t":23.597,"x":315.5,"y":275.28125,"cena":5,"r":"piano"},{"t":26.271,"x":71.1796875,"y":571.921875,"cena":6,"r":"acorde"},{"t":31.737,"x":284.4609375,"y":663.890625,"cena":7,"r":"piano"},{"t":36.125,"x":109.90625,"y":707.890625,"cena":8,"r":"speed"},{"t":37.742,"x":321.21875,"y":707.890625,"cena":8,"r":"loop"},{"t":38.759,"x":45.7265625,"y":157,"cena":8,"r":"ini"},{"t":39.63,"x":71.1796875,"y":280.875,"cena":8,"r":"fim"},{"t":41.573,"x":93.109375,"y":750.890625,"cena":9,"r":"metronomo"},{"t":46.117,"x":287.015625,"y":431.78125,"cena":9,"r":"zoom"},{"t":48.542,"x":180.234375,"y":145.78125,"cena":10,"r":"versao"},{"t":50.396,"x":132.0390625,"y":184.28125,"cena":10,"r":"lyric"},{"t":51.547,"x":206.9609375,"y":184.28125,"cena":10,"r":"translation"},{"t":52.794,"x":288.3125,"y":184.28125,"cena":10,"r":"analise"}],"camera":[{"t":0,"x":195,"y":250,"z":1,"m":0},{"t":2,"x":195,"y":330,"z":1.12,"m":0.6},{"t":5.033,"x":195,"y":330,"z":1.12,"m":0},{"t":10.467,"x":195,"y":250,"z":1.12,"m":0},{"t":13.267,"x":195,"y":300,"z":1,"m":0.4},{"t":14.467,"x":195,"y":250,"z":1,"m":0},{"t":15.367,"x":195,"y":290,"z":1,"m":0.3},{"t":20.867,"x":195,"y":300,"z":1.12,"m":0},{"t":24.933,"x":130,"y":560,"z":1.15,"m":0},{"t":26.533,"x":90,"y":600,"z":1.8,"m":0.6},{"t":29.1,"x":195,"y":500,"z":1.1,"m":0},{"t":34.467,"x":195,"y":640,"z":1.15,"m":0},{"t":37.967,"x":195,"y":270,"z":1,"m":0.45},{"t":39.867,"x":195,"y":640,"z":1.15,"m":0.45},{"t":40.933,"x":195,"y":640,"z":1.15,"m":0},{"t":43.183,"x":150,"y":383,"z":1.5,"m":0},{"t":45.483,"x":195,"y":520,"z":1,"m":0.3},{"t":48.133,"x":195,"y":250,"z":1.1,"m":0},{"t":50.333,"x":195,"y":290,"z":1,"m":0}],"molduras":[{"t":43.333,"d":2.0000000000000004,"x":29,"y":363,"w":221,"h":39}],"fim":54.7001};
+      const tl = gsap.timeline({ paused: true });
+      const TOT = 61.267;
+      document.querySelector("#fxa").textContent = "Black · Alive · Daughter · Better Man · Corduroy · Nothingman · Wishlist · Given to Fly · Just Breathe · Sirens · Elderly Woman";
+      document.querySelector("#fxb").textContent = "Yellow Ledbetter · Even Flow · Jeremy · Off He Goes · Low Light · Guaranteed · Society · Rise · Hard Sun · Release · Once";
+      tl.fromTo("#raios", { rotation: 0 }, { rotation: 220, duration: TOT, ease: "none" }, 0);
+      tl.fromTo("#vinil", { rotation: 0 }, { rotation: 360 * TOT / 4, duration: TOT, ease: "none" }, 0);
+      tl.fromTo("#fxa", { y: 0 }, { y: -45 * TOT, duration: TOT, ease: "none" }, 0);
+      tl.fromTo("#fxb", { y: -45 * TOT }, { y: 0, duration: TOT, ease: "none" }, 0);
+      // Câmera: ponto (x, y) do site no centro da janela (702x1062 por dentro), sem mostrar borda vazia
+      const W = 702, H = 1062, K = 1.8, lim = (v, min) => Math.min(0, Math.max(min, v));
+      D.camera.forEach((c) => { const s = K * c.z, p = { scale: s, x: lim(W / 2 - c.x * s, W - 390 * s), y: lim(H / 2 - c.y * s, H - 844 * s), transformOrigin: "0 0" };
+        c.m ? tl.to("#cam", { ...p, duration: c.m, ease: "power2.inOut" }, c.t) : tl.set("#cam", p, c.t); });
+      // Dedo (ponta do indicador em 34%, 4% do desenho) e onda vermelha em todo toque
+      D.toques.forEach((q, i) => { const x = q.x - 18, y = q.y - 2;
+        tl.set("#dedo", { x: x + 40, y: y + 90, scale: 1, transformOrigin: "34% 4%" }, q.t - 0.5);
+        tl.to("#dedo", { x, y, opacity: 1, duration: 0.38, ease: "power2.out" }, q.t - 0.49);
+        tl.to("#dedo", { scale: 0.78, duration: 0.08 }, q.t - 0.06);
+        tl.to("#dedo", { scale: 1, duration: 0.12 }, q.t + 0.06);
+        tl.to("#dedo", { opacity: 0, duration: 0.18 }, q.t + 0.3);
+        tl.set("#on" + i, { x: q.x, y: q.y }, 0);
+        tl.fromTo("#on" + i, { scale: 0.2, opacity: 1 }, { scale: 1.3, opacity: 0, duration: 0.55, ease: "power2.out", immediateRender: false }, q.t); });
+      D.molduras.forEach((m, i) => { tl.fromTo("#mo" + i, { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, m.t);
+        tl.to("#mo" + i, { opacity: 0, duration: 0.15 }, m.t + m.d - 0.15); });
+      document.querySelectorAll(".apoio").forEach((el) => tl.fromTo(el.children, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out", stagger: 0.08, immediateRender: false }, +el.dataset.start + 0.03));
+      tl.to("#janela", { y: 1600, duration: 0.35, ease: "power2.in" }, D.fim - 0.3);
+      tl.fromTo("#final > *", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)", stagger: 0.35, immediateRender: false }, D.fim + 0.1);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
