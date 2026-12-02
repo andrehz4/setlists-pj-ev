@@ -36,9 +36,9 @@ Tela: braço da guitarra aceso, tocando. Apoio: "VEJA OS DEDOS".
 Tela: toque em BATERIA, peças acendendo, S da bateria com som só dela. Apoio: "ATÉ BATERIA".
 
 ### Cena 7, solo
-> Quer ouvir só o Jeff? Aperta o S e o resto da banda se cala.
+> Quer ouvir só o baixo do Jeff? Aperta o S e o resto da banda se cala.
 
-Tela: mesa INSTRUMENTOS, S do Jeff, som só do baixo. Apoio: "SÓ O JEFF".
+Tela: mesa INSTRUMENTOS, S do Jeff, som só do baixo. Apoio: "SÓ O BAIXO".
 
 ### Cena 8, mudo
 > Quer o lugar do Mike? Aperta o M, ele fica mudo e a guitarra é sua.

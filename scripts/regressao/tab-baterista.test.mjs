@@ -52,6 +52,15 @@ test("sem nome na faixa, vale o disco; raridade, cover, Eddie solo e desconhecid
   assert.equal(bateristaDaFaixa("Drums", null).label, "Bateria");
 });
 
+test("Ten: arquivo com o nome do Abbruzzese mostra Krusen, quem gravou o disco; nos outros discos o nome vale", () => {
+  // Prova do erro antigo: Black, Jeremy, Garden e Why Go mostravam Abbruzzese porque o nome do arquivo mandava.
+  for (const musica of ["black", "jeremy", "garden", "why go"]) {
+    const { card, mesa } = montarTela(bateria("Dave Abruzzese"), musica);
+    for (const tela of [card, mesa]) { assert.match(tela, /Dave Krusen/, musica); assert.doesNotMatch(tela, /Abbruzzese/, musica); }
+  }
+  assert.equal(bateristaDaFaixa("Dave Abruzzese", "vs").label, "Dave Abbruzzese");
+});
+
 test("foto do Matt só pro Matt, e toda foto citada existe", () => {
   for (const b of Object.values(BATERISTAS).filter((x) => x.id !== "matt")) {
     assert.equal(typeof b.foto, "string", b.label);
