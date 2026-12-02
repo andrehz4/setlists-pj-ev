@@ -21,3 +21,5 @@ a regra antiga reproduzindo o erro e o código atual fazendo o certo. Roda junto
 | `r2-chave-repetida.test.mjs` | agenda da semana republicada saiu com as imagens antigas (mesma chave no R2, cache de 4 h no domínio público) | 23/11/2026 |
 | `tab-som-csp.test.mjs` | TAB muda em produção: CSP sem `worker-src` bloqueava o Worker (blob) do sintetizador | 02/12/2026 |
 | `tab-mudo-solo.test.mjs` | M e S da mesa da TAB só mexiam na partitura, o som continuava | 02/12/2026 |
+| `tab-baterista.test.mjs` | TAB mostrava Matt Cameron em toda bateria e o card não reconhecia o Dave Abbruzzese | 02/12/2026 |
+| `tab-braco-baixo.test.mjs` | braço da TAB com as cordas de cabeça pra baixo, nota do topo cortada e TAMANHO sem efeito no celular | 02/12/2026 |

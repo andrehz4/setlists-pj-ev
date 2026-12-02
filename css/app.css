@@ -4555,6 +4555,13 @@ html[data-theme="dark"] .alphatab-version-select {
   .fretboard-player { flex-shrink: 0; font-size: 10px; }
   .fretboard-legend { font-size: 9px; margin-top: 4px; min-height: 12px; }
   .fretboard-svg { max-height: 95px; }
+  /* No celular a largura é que limita o braço: TAMANHO muda a largura e o que passar rola de lado. */
+  .fretboard-overlay.inline .fretboard-rolagem { overflow-x: auto; }
+  .fretboard-overlay.inline .fretboard-svg {
+    width: calc(100% * var(--fb-scale, 1));
+    max-height: none;
+    margin: 0 auto;
+  }
   /* Bar bottom (zoom + instrumentos extras) tambem compacta */
   .fretboard-bar-bottom { gap: 6px; margin-top: 4px; }
   .fretboard-zoom { padding: 2px 8px; gap: 5px; }

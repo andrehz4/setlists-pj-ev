@@ -523,6 +523,8 @@
 <script src="dados/media-manifest.js"></script>
 <script src="dados/fotos-reserva.js"></script>
 <script src="tabs/mesa-som.js"></script>
+<script src="tabs/bateristas.js"></script>
+<script src="tabs/braco-cordas.js"></script>
 <script>
 // ========================================================================
 // DATA (injected at build-time)
@@ -5700,7 +5702,7 @@ function _renderTabPanel(body, songKey, tabMeta) {
               </div>
             </div>
             <div class="fretboard-players"></div>
-            <svg class="fretboard-svg" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg>
+            <div class="fretboard-rolagem"><svg class="fretboard-svg" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg></div>
             <div class="fretboard-bar-bottom">
               <div class="fretboard-instr-bottom" role="tablist" aria-label="Instrumento do braço (TAB)">
                 <button type="button" class="fretboard-tab" data-inst="acoustic" aria-pressed="false">Violão</button>
@@ -5830,7 +5832,7 @@ function _renderTabPanel(body, songKey, tabMeta) {
         const FB_BODY_W = 70;
         const FB_NECK_LEFT = FB_HEAD_W;
         const FB_NECK_RIGHT = FB_W - FB_BODY_W;
-        const FB_PAD_T = 22;
+        const FB_PAD_T = 30; // folga pro nome da nota tocada na corda do topo
         const FB_PAD_B = 26;
         const FB_FRETS = 22;
         // Espacamento logaritmico (equal-temperament): cada fret esta a uma
@@ -6130,7 +6132,6 @@ function _renderTabPanel(body, songKey, tabMeta) {
 
         // Cores por track (cicladas) pra distinguir Stone, Mike, Jeff, etc.
         const TRACK_COLORS = ['#c1272d', '#2e6b8a', '#8c5a1c', '#5c4b85', '#2e7d5b', '#a04578'];
-        // AlphaTab string convention: 1 = aguda (topo), N = grave (fundo).
         // Detecta baixo por: (a) nome contendo bass/baix/ament (Jeff Ament eh
         // o baixista do PJ, tabs do UG geralmente nomeiam tracks como 'Jeff'
         // ou 'Bass' sem padrao), OU (b) staff com <=4 cordas (baixo tipico
@@ -6143,8 +6144,7 @@ function _renderTabPanel(body, songKey, tabMeta) {
           }
           return /bass|baix|ament/i.test(String(nameOrNote || ''));
         };
-        // MIDI base de cada corda solta na ordem 1..N (1=aguda). Pra calcular
-        // o nome da nota tocada: base[stringIdx] + fret, depois % 12.
+        // MIDI de cada corda solta do braço desenhado, da aguda (topo) pra grave (tabs/braco-cordas.js).
         const STRING_MIDI = {
           guitar:   [64, 59, 55, 50, 45, 40], // e B G D A E (do high E ao low E)
           acoustic: [64, 59, 55, 50, 45, 40], // mesma afinacao que a guitarra (standard EADGBE)
@@ -6152,12 +6152,6 @@ function _renderTabPanel(body, songKey, tabMeta) {
           ukulele:  [69, 64, 60, 67],         // A E C G (G4 reentrante: 1=A4, 4=G4 oitava alta)
         };
         const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-        const noteNameAt = (stringIdxZeroBased, fret) => {
-          const bases = STRING_MIDI[fbInstrument] || STRING_MIDI.guitar;
-          const base = bases[stringIdxZeroBased];
-          if (base == null) return '';
-          return NOTE_NAMES[(base + fret + 1200) % 12];
-        };
         // Classifica uma nota em familia: drums (percussion), piano (track
         // por nome/program), bass (4 cordas ou nome), ou guitar (fallback).
         const noteFamily = (n) => {
@@ -6265,16 +6259,16 @@ function _renderTabPanel(body, songKey, tabMeta) {
           const activeStrings = new Set();
           filtered.forEach(n => {
             if (typeof n.fret !== 'number' || typeof n.string !== 'number') return;
-            if (n.fret < 0 || n.fret > FB_FRETS) return;
-            const stringIdx = n.string - 1;
-            if (stringIdx < 0 || stringIdx >= nStrings) return;
+            const pos = posicaoNoBraco(n, STRING_MIDI[fbInstrument]);
+            if (!pos || pos.casa < 0 || pos.casa > FB_FRETS) return;
+            const stringIdx = pos.linha;
             const y = FB_PAD_T + stringIdx * stringSpacing;
             // Posicao do dot: fret 0 (corda solta) fica antes do nut; demais
             // usam fretCenter (centro entre os 2 trastes vizinhos, com
             // espacamento logaritmico real).
-            const x = n.fret === 0
+            const x = pos.casa === 0
               ? FB_PAD_L - 12
-              : fretCenter(n.fret);
+              : fretCenter(pos.casa);
             const color = TRACK_COLORS[(n.trackIdx || 0) % TRACK_COLORS.length];
 
             // Ringing line: nota ate borda direita do body, mostra que a nota
@@ -6294,11 +6288,11 @@ function _renderTabPanel(body, songKey, tabMeta) {
             // Halo (glow externo) + circulo pulsante + numero do fret
             dots += `<circle cx="${x}" cy="${y}" r="13" fill="${color}" opacity="0.25"/>`;
             dots += `<circle cx="${x}" cy="${y}" r="10" fill="${color}" opacity="0.98" stroke="#fff" stroke-width="1.5"><animate attributeName="r" values="10;12;10" dur="${pulseDur}s" repeatCount="indefinite"/></circle>`;
-            dots += `<text x="${x}" y="${y + 4}" font-family="sans-serif" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">${n.fret}</text>`;
+            dots += `<text x="${x}" y="${y + 4}" font-family="sans-serif" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">${pos.casa}</text>`;
             // Nome da nota tocada (E, A#, G, etc) acima do circulo. Stroke
             // escuro + fill claro com paint-order=stroke cria outline legivel
             // sobre madeira escura ou contra outras notas sobrepostas.
-            const noteName = noteNameAt(stringIdx, n.fret);
+            const noteName = nomeNoBraco(n);
             if (noteName) {
               dots += `<text x="${x}" y="${y - 16}" font-family="sans-serif" font-size="11" font-weight="800" fill="#f5efe3" stroke="#1a1611" stroke-width="2.5" paint-order="stroke" text-anchor="middle">${noteName}</text>`;
             }
@@ -6338,6 +6332,7 @@ function _renderTabPanel(body, songKey, tabMeta) {
             const stringCount = (staff && staff.tuning && staff.tuning.length)
               || (staff && staff.standardNotationLineCount)
               || 6;
+            const cordaGrave = (staff && staff.tuning && staff.tuning.length) ? staff.tuning[staff.tuning.length - 1] : null;
             // Track de percussao (bateria): staff.isPercussion === true ou
             // track.playbackInfo.program === 128 (canal 10 GM).
             const isPercussion = !!(staff && (staff.isPercussion ||
@@ -6349,7 +6344,7 @@ function _renderTabPanel(body, songKey, tabMeta) {
                 : (note.octave != null && note.tone != null) ? note.octave * 12 + note.tone
                 : null;
               if (note.fret != null && note.string != null) {
-                notes.push({ fret: note.fret, string: note.string, trackIdx, trackName, stringCount, realValue, isPercussion });
+                notes.push({ fret: note.fret, string: note.string, trackIdx, trackName, stringCount, cordaGrave, realValue, isPercussion });
               } else if (realValue != null) {
                 // Notas sem fret/string (piano, drums em notacao standard)
                 notes.push({ fret: null, string: null, trackIdx, trackName, stringCount, realValue, isPercussion });
@@ -6512,12 +6507,12 @@ function _renderTabPanel(body, songKey, tabMeta) {
           // Popula o voice-picker (cards Stone/Mike/Jeff) na view Cifras & Tabs.
           // Quando o painel TAB e usado inline na faixa do show, nao ha voice-picker
           // ativo (_activeVoicePicker == null) e essa chamada vira no-op.
-          if (typeof _populateVoicePicker === 'function') _populateVoicePicker(_activeVoicePicker, tracks);
+          if (typeof _populateVoicePicker === 'function') _populateVoicePicker(_activeVoicePicker, tracks, _discoIdDaMusica(songKey));
 
           // Popula o mixer-aside (sidebar lateral direita estilo Songsterr).
           // Como o voice-picker, so existe no contexto Cifras & Tabs.
           const mixerAside = document.querySelector('#view-tabs .mixer-aside');
-          if (mixerAside && typeof _populateMixer === 'function') _populateMixer(mixerAside, tracks);
+          if (mixerAside && typeof _populateMixer === 'function') _populateMixer(mixerAside, tracks, _discoIdDaMusica(songKey));
 
           // Popula checkboxes de tracks no fretboard (filtro visual)
           fbSelectedTracks = new Set(tracks.map((_, i) => i));
@@ -7292,7 +7287,6 @@ function _inferTrackMeta(name) {
   if (/bass|baix|jeff/.test(n)) return { role: 'Baixo', tagline: 'pulso steady, raizes da harmonia' };
   if (/lead|solo|mike|mccready/.test(n)) return { role: 'Guitarra solo', tagline: 'bends bluesy, pentatonica' };
   if (/rhythm|ritm|stone|gossard/.test(n)) return { role: 'Guitarra ritmica', tagline: 'arpejos limpos, base harmonica' };
-  if (/drum|bater|matt|cameron/.test(n)) return { role: 'Bateria', tagline: 'groove e dinamica' };
   if (/voc|vedder/.test(n)) return { role: 'Vocal', tagline: 'melodia da cancao' };
   if (/guit/.test(n)) return { role: 'Guitarra', tagline: 'faixa de guitarra' };
   return { role: 'Faixa', tagline: 'instrumental' };
@@ -7308,6 +7302,13 @@ function _inferMusicianPhoto(name) {
   if (typeof _inferTrackMember !== 'function' || typeof _inferTrackKind !== 'function') return null;
   const m = _inferTrackMember(name, _inferTrackKind(name, null));
   return (m && m.id) ? `media/band/${m.id}.jpg` : null;
+}
+
+// Id do disco da música aberta (null = desconhecido). Decide o baterista em tabs/bateristas.js.
+function _discoIdDaMusica(songKey) {
+  const k = _lyricsNorm(songKey);
+  const titulo = Object.keys(SONG_TO_ALBUM).find(s => _lyricsNorm(s) === k);
+  return titulo ? SONG_TO_ALBUM[titulo].id : null;
 }
 
 // Reflete o estado da mesa no card do músico (topo) e na linha do mixer-aside. Só visual: quem decide o som
@@ -7343,27 +7344,33 @@ function _mesaTabAtiva() {
 // - botao de toggle (mute/unmute) e de solo, que chamam a mesa da partitura
 // - slider de volume (0-150%) que chama api.changeTrackVolume nativo.
 //   AlphaTab persiste durante a sessao; ao trocar de musica, reseta pra 100.
-function _populateVoicePicker(picker, tracks) {
+function _populateVoicePicker(picker, tracks, discoId) {
   if (!picker || !tracks || !tracks.length) return;
   const TRACK_COLORS = ['#c1272d', '#2e6b8a', '#8c5a1c', '#5c4b85', '#2e7d5b', '#a04578'];
   const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
   picker.innerHTML = tracks.map((t, i) => {
     const rawName = t.name || `Track ${i + 1}`;
-    const { role, tagline } = _inferTrackMeta(rawName);
+    const baterista = _inferTrackKind(rawName, t) === 'drums' ? bateristaDaFaixa(rawName, discoId) : null;
+    const nome = baterista ? baterista.label : rawName;
+    const { role, tagline } = baterista
+      ? { role: baterista.role, tagline: 'groove e dinamica' }
+      : _inferTrackMeta(rawName);
     const color = TRACK_COLORS[i % TRACK_COLORS.length];
-    const photo = _inferMusicianPhoto(rawName);
-    const photoLayer = photo ? `<div class="voice-tab-photo" style="background-image:url('${photo}')" aria-hidden="true"></div><div class="voice-tab-scrim" aria-hidden="true"></div>` : '';
+    const photo = !baterista ? _inferMusicianPhoto(rawName)
+      : 'foto' in baterista ? baterista.foto : `media/band/${baterista.id}.jpg`;
+    const photoPos = /retratos/.test(photo || '') ? ';background-position:50% 45%' : ''; // retrato é close: mostra os olhos, não a testa
+    const photoLayer = photo ? `<div class="voice-tab-photo" style="background-image:url('${photo}')${photoPos}" aria-hidden="true"></div><div class="voice-tab-scrim" aria-hidden="true"></div>` : '';
     const photoFlag = photo ? ' data-has-photo' : '';
     return `
       <div class="voice-tab active" data-idx="${i}" style="--vc:${color}"${photoFlag}>
         ${photoLayer}
-        <button type="button" class="voice-tab-solo" aria-pressed="false" aria-label="Solo ${esc(rawName)} (muta os outros)" title="Solo">S</button>
-        <button type="button" class="voice-tab-toggle" aria-pressed="true" aria-label="Ligar / mutar ${esc(rawName)}">
-          <span class="voice-tab-label">${esc(rawName)}</span>
+        <button type="button" class="voice-tab-solo" aria-pressed="false" aria-label="Solo ${esc(nome)} (muta os outros)" title="Solo">S</button>
+        <button type="button" class="voice-tab-toggle" aria-pressed="true" aria-label="Ligar / mutar ${esc(nome)}">
+          <span class="voice-tab-label">${esc(nome)}</span>
           <span class="voice-tab-role">${esc(role)}</span>
           <span class="voice-tab-tag">${esc(tagline)}</span>
         </button>
-        <label class="voice-tab-vol" aria-label="Volume de ${esc(rawName)}">
+        <label class="voice-tab-vol" aria-label="Volume de ${esc(nome)}">
           <span class="vol-ico" aria-hidden="true">🔊</span>
           <input type="range" min="0" max="1.5" step="0.05" value="1">
           <span class="vol-val">100</span>
@@ -7446,23 +7453,22 @@ function _inferTrackKind(rawName, track) {
 // Mapeia track name → membro da banda (id usado em PJ_MEMBERS + caminho da foto).
 // Andre pediu: usar as fotos de media/band/ que ja existem na secao BANDA.
 // Cada track recebe a foto certinha do musico que toca aquele instrumento.
-function _inferTrackMember(rawName, kind) {
+function _inferTrackMember(rawName, kind, discoId) {
+  if (kind === 'drums') return bateristaDaFaixa(rawName, discoId);
   const name = String(rawName || '').toLowerCase();
   if (/eddie|vedder|vox|vocal|voice|sing|cant/i.test(name)) return { id: 'eddie',  label: 'Eddie Vedder',  role: 'Vocal · letras' };
   if (/mike|mccready|lead|solo|guitar 1|gtr 1/i.test(name)) return { id: 'mike',   label: 'Mike McCready', role: 'Guitarra solo' };
   if (/stone|gossard|rhythm|rythm|guitar 2|gtr 2/i.test(name)) return { id: 'stone', label: 'Stone Gossard', role: 'Guitarra rítmica' };
   if (/jeff|ament|bass|baix/i.test(name))                    return { id: 'jeff',   label: 'Jeff Ament',     role: 'Baixo · capas' };
-  if (/matt|cameron|drum|bater|percuss/i.test(name))         return { id: 'matt',   label: 'Matt Cameron',   role: 'Bateria' };
   if (/boom|gaspar|piano|key|organ|hammond|rhodes/i.test(name)) return { id: 'boom', label: 'Boom Gaspar',  role: 'Teclados · hammond' };
   // Heuristica por kind quando nao bate por nome
   if (kind === 'voice') return { id: 'eddie', label: 'Eddie Vedder',  role: 'Vocal · letras' };
   if (kind === 'bass')  return { id: 'jeff',  label: 'Jeff Ament',    role: 'Baixo · capas' };
-  if (kind === 'drums') return { id: 'matt',  label: 'Matt Cameron',  role: 'Bateria' };
   if (kind === 'piano') return { id: 'boom',  label: 'Boom Gaspar',   role: 'Teclados · hammond' };
   // Default pra guitar: alterna Mike/Stone por idx
   return null;
 }
-function _populateMixer(mixerAside, tracks) {
+function _populateMixer(mixerAside, tracks, discoId) {
   if (!mixerAside || !tracks) return;
   const trackList = mixerAside.querySelector('.mixer-tracks');
   if (!trackList) return;
@@ -7485,7 +7491,7 @@ function _populateMixer(mixerAside, tracks) {
   trackList.innerHTML = tracks.map((t, i) => {
     const rawName = t.name || `Track ${i + 1}`;
     const kind = _inferTrackKind(rawName, t);
-    let member = _inferTrackMember(rawName, kind);
+    let member = _inferTrackMember(rawName, kind, discoId);
     // Se for guitar e nao bateu por nome, alterna entre Mike e Stone
     if (!member && kind === 'guitar') {
       member = guitarPickIdx++ % 2 === 0
@@ -7495,11 +7501,12 @@ function _populateMixer(mixerAside, tracks) {
     const color = (member && MEMBER_COLORS[member.id]) || TRACK_COLORS[i % TRACK_COLORS.length];
     const icon = _MIXER_ICONS[kind] || _MIXER_ICONS.guitar;
     const _pjm = member && typeof PJ_MEMBERS !== 'undefined' ? PJ_MEMBERS.find(m => m.id === member.id) : null;
-    const _photo = (_pjm && _pjm.photo) ? _pjm.photo : (member ? `media/band/web/${member.id}.jpg` : '');
+    const _photo = (member && 'foto' in member) ? member.foto
+      : (_pjm && _pjm.photo) ? _pjm.photo : (member ? `media/band/web/${member.id}.jpg` : '');
     const _photoPos = (_pjm && _pjm.photoPos) ? _pjm.photoPos : 'center top';
     // url() dentro de variável CSS resolve a partir do arquivo de CSS (/css/), não da página: precisa da raiz '/'
     const _photoAbs = /^(\/|https?:)/.test(_photo) ? _photo : '/' + _photo;
-    const photoStyle = member ? `;--mixer-photo:url('${_photoAbs}');--mixer-photo-pos:${_photoPos}` : '';
+    const photoStyle = _photo ? `;--mixer-photo:url('${_photoAbs}');--mixer-photo-pos:${_photoPos}` : '';
     const displayName = member ? member.label : rawName;
     const trackIdAttr = member ? ` data-track-id="${member.id}"` : '';
     // Foto real <img> (mesma tecnica/asset da secao BANDA: media/band/<id>.jpg
@@ -7507,7 +7514,7 @@ function _populateMixer(mixerAside, tracks) {
     const photoImg = (member && _photo)
       ? `<img class="mixer-track-photo" src="${_photo}" alt="${esc(displayName)}" loading="lazy" decoding="async" style="object-position:${_photoPos}" onerror="this.style.display='none'">`
       : '';
-    const roleHtml = member ? `<span class="mixer-track-role" style="font:700 8px/1 var(--font-mono);letter-spacing:.16em;color:var(--ink-dim);text-transform:uppercase;display:block;margin-top:2px;">${esc(member.role)}</span>` : '';
+    const roleHtml = (member && member.role) ? `<span class="mixer-track-role" style="font:700 8px/1 var(--font-mono);letter-spacing:.16em;color:var(--ink-dim);text-transform:uppercase;display:block;margin-top:2px;">${esc(member.role)}</span>` : '';
     return `
       <div class="mixer-track active" data-idx="${i}" data-kind="${kind}"${trackIdAttr} style="--track-color:${color}${photoStyle}" role="listitem" title="${esc(rawName)}">
         <div class="mixer-track-info">
