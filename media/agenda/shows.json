@@ -1,55 +1,60 @@
 {
-  "atualizado": "2026-12-01T12:18:19.794Z",
+  "atualizado": "2026-12-02T05:29:03.807Z",
   "bandas": {
     "blaymorphed": {
-      "lidoEm": "2026-12-01T12:18:03.751Z",
-      "seguidores": 33487,
+      "lidoEm": "2026-12-02T05:28:48.751Z",
+      "seguidores": 33493,
       "ultimoPost": "2026-11-29T20:33:41+0000"
     },
     "blackcirclepj": {
-      "lidoEm": "2026-12-01T12:18:05.245Z",
-      "seguidores": 103363,
-      "ultimoPost": "2026-11-26T21:27:09+0000"
+      "lidoEm": "2026-12-02T05:28:50.439Z",
+      "seguidores": 103358,
+      "ultimoPost": "2026-12-01T21:31:43+0000"
     },
     "singlesplayspearljam": {
-      "lidoEm": "2026-12-01T12:18:07.173Z",
-      "seguidores": 9327,
+      "lidoEm": "2026-12-02T05:28:51.773Z",
+      "seguidores": 9326,
       "ultimoPost": "2025-07-07T16:21:11+0000"
     },
     "pjnoventa": {
-      "lidoEm": "2026-12-01T12:18:09.969Z",
-      "seguidores": 74854,
+      "lidoEm": "2026-12-02T05:28:53.780Z",
+      "seguidores": 74846,
       "ultimoPost": "2026-11-30T01:57:55+0000"
     },
     "pearljamsp": {
-      "lidoEm": "2026-12-01T12:18:11.626Z",
-      "seguidores": 21677,
-      "ultimoPost": "2026-11-30T23:35:42+0000"
+      "lidoEm": "2026-12-02T05:28:55.342Z",
+      "seguidores": 21684,
+      "ultimoPost": "2026-12-02T01:44:20+0000"
     },
     "pearljamcoverribeirao": {
-      "lidoEm": "2026-12-01T12:18:13.699Z",
-      "seguidores": 33773,
-      "ultimoPost": "2026-11-29T17:00:05+0000"
+      "lidoEm": "2026-12-02T05:28:56.962Z",
+      "seguidores": 33780,
+      "ultimoPost": "2026-12-01T21:45:47+0000"
     },
     "thehomerpj": {
-      "lidoEm": "2026-12-01T12:18:15.876Z",
+      "lidoEm": "2026-12-02T05:28:58.676Z",
       "seguidores": 6363,
       "ultimoPost": "2026-11-28T14:08:16+0000"
     },
     "pearljam.bandajeremy": {
-      "lidoEm": "2026-12-01T12:18:17.226Z",
-      "seguidores": 6171,
+      "lidoEm": "2026-12-02T05:29:00.235Z",
+      "seguidores": 6174,
       "ultimoPost": "2026-10-28T23:39:01+0000"
     },
     "loveboat_tribute": {
-      "lidoEm": "2026-12-01T12:18:18.656Z",
+      "lidoEm": "2026-12-02T05:29:01.378Z",
       "seguidores": 3825,
       "ultimoPost": "2026-09-13T18:23:12+0000"
     },
     "banda_alivepj": {
-      "lidoEm": "2026-12-01T12:18:19.456Z",
-      "seguidores": 239,
+      "lidoEm": "2026-12-02T05:29:02.107Z",
+      "seguidores": 246,
       "ultimoPost": "2026-11-24T00:55:42+0000"
+    },
+    "lennypradoofficial": {
+      "lidoEm": "2026-12-02T05:29:03.578Z",
+      "seguidores": 6543,
+      "ultimoPost": "2026-12-01T14:03:54+0000"
     }
   },
   "oficial": [],
@@ -57,7 +62,7 @@
     {
       "id": "pearljamsp-2026-12-03-osasco",
       "banda": "pearljamsp",
-      "nome": "Lost Dogs",
+      "nome": "Eddu Vedder",
       "data": "2026-12-03",
       "casa": "latavelharock",
       "casaNome": "Lata Velha",
@@ -66,7 +71,11 @@
       "fechado": false,
       "observacao": "Into The Wild solo",
       "hora": "21:00",
-      "fonte": "https://www.instagram.com/p/DgYkb0Lx5tH/"
+      "fonte": "https://www.instagram.com/p/DgYkb0Lx5tH/",
+      "formato": "vedder",
+      "nomeBanda": "Lost Dogs",
+      "artista": "Eddu Vedder",
+      "contaArtista": null
     },
     {
       "id": "blaymorphed-2026-12-04-sao-bernardo",
@@ -81,6 +90,24 @@
       "observacao": null,
       "hora": null,
       "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
+    },
+    {
+      "id": "pearljamsp-2026-12-04-alphaville",
+      "banda": "pearljamsp",
+      "nome": "Eddu Vedder",
+      "data": "2026-12-04",
+      "casa": "caoveioalphaville",
+      "casaNome": "Cão Véio",
+      "cidade": "Alphaville",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": "Into The Wild solo",
+      "hora": "21:00",
+      "fonte": "https://www.instagram.com/p/DgYmSi1x3vF/",
+      "formato": "vedder",
+      "nomeBanda": "Lost Dogs",
+      "artista": "Eddu Vedder",
+      "contaArtista": null
     },
     {
       "id": "pearljamsp-2026-12-04-nirvanacoverbrasil",
@@ -109,20 +136,6 @@
       "observacao": null,
       "hora": null,
       "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/"
-    },
-    {
-      "id": "pearljamsp-2026-12-04-alphaville",
-      "banda": "pearljamsp",
-      "nome": "Lost Dogs",
-      "data": "2026-12-04",
-      "casa": "caoveioalphaville",
-      "casaNome": "Cão Véio",
-      "cidade": "Alphaville",
-      "uf": "SP",
-      "fechado": false,
-      "observacao": "Into The Wild solo",
-      "hora": "21:00",
-      "fonte": "https://www.instagram.com/p/DgYmSi1x3vF/"
     },
     {
       "id": "banda_alivepj-2026-12-05-local",
@@ -157,28 +170,28 @@
       "banda": "pearljamsp",
       "nome": "Lost Dogs",
       "data": "2026-12-05",
-      "casa": null,
+      "casa": "rockbarrota270",
       "casaNome": "Rota 270",
       "cidade": "Cotia",
       "uf": "SP",
       "fechado": false,
       "observacao": null,
       "hora": "23:00",
-      "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/"
+      "fonte": "https://www.instagram.com/p/DgbZzitxTjw/"
     },
     {
       "id": "pearljamcoverribeirao-2026-12-05-ribeirao-preto",
       "banda": "pearljamcoverribeirao",
       "nome": "Pearl Jam Cover Ribeirão",
       "data": "2026-12-05",
-      "casa": "galpao20",
+      "casa": null,
       "casaNome": "galpao20 Noite de gravação",
       "cidade": "Ribeirão Preto",
       "uf": "SP",
       "fechado": false,
-      "observacao": "noite de gravação",
+      "observacao": null,
       "hora": null,
-      "fonte": "https://www.instagram.com/p/Dfad1Rcv_ke/"
+      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
     },
     {
       "id": "pjnoventa-2026-12-05-sao-paulo",
@@ -193,6 +206,20 @@
       "observacao": "Trio",
       "hora": "22:00",
       "fonte": "https://www.instagram.com/reel/DgWRQknNM0S/"
+    },
+    {
+      "id": "pearljamcoverribeirao-2026-12-06-sao-paulo",
+      "banda": "pearljamcoverribeirao",
+      "nome": "Pearl Jam Cover Ribeirão",
+      "data": "2026-12-06",
+      "casa": null,
+      "casaNome": "Avenida Paulista",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
     },
     {
       "id": "pearljamcoverribeirao-2026-12-06-expectativa",
@@ -211,7 +238,7 @@
     {
       "id": "blaymorphed-2026-12-07-maua",
       "banda": "blaymorphed",
-      "nome": "Blaymorphed",
+      "nome": "Sérgio Vedder",
       "data": "2026-12-07",
       "casa": "comics_smashburger",
       "casaNome": null,
@@ -220,12 +247,16 @@
       "fechado": false,
       "observacao": "Sergio Vedder solo",
       "hora": null,
-      "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
+      "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/",
+      "formato": "vedder",
+      "nomeBanda": "Blaymorphed",
+      "artista": "Sérgio Vedder",
+      "contaArtista": "sergiovedder"
     },
     {
       "id": "pearljamsp-2026-12-10-sao-paulo",
       "banda": "pearljamsp",
-      "nome": "Lost Dogs",
+      "nome": "Eddu Vedder",
       "data": "2026-12-10",
       "casa": null,
       "casaNome": "Blues Beer",
@@ -234,7 +265,11 @@
       "fechado": false,
       "observacao": "Into The Wild solo",
       "hora": "20:00",
-      "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/"
+      "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/",
+      "formato": "vedder",
+      "nomeBanda": "Lost Dogs",
+      "artista": "Eddu Vedder",
+      "contaArtista": null
     },
     {
       "id": "blaymorphed-2026-12-11-sao-bernardo",
@@ -276,7 +311,7 @@
       "fechado": false,
       "observacao": null,
       "hora": null,
-      "fonte": "https://www.instagram.com/p/Dfad1Rcv_ke/",
+      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/",
       "detalhe": "https://www.instagram.com/reel/Dff3wf9OxQf/"
     },
     {
@@ -403,7 +438,7 @@
       "fechado": false,
       "observacao": null,
       "hora": null,
-      "fonte": "https://www.instagram.com/p/Dfad1Rcv_ke/"
+      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
     },
     {
       "id": "pjnoventa-2026-12-18-carapicuiba",
@@ -473,7 +508,7 @@
       "fechado": false,
       "observacao": null,
       "hora": null,
-      "fonte": "https://www.instagram.com/p/Dfad1Rcv_ke/",
+      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/",
       "detalhe": "https://www.instagram.com/p/Dezl-WrstM2/"
     },
     {
@@ -544,7 +579,7 @@
       "fechado": false,
       "observacao": null,
       "hora": null,
-      "fonte": "https://www.instagram.com/p/Dfad1Rcv_ke/"
+      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
     },
     {
       "id": "pearljamsp-2026-12-26-sao-paulo",
@@ -572,7 +607,7 @@
       "fechado": false,
       "observacao": null,
       "hora": null,
-      "fonte": "https://www.instagram.com/p/Dfad1Rcv_ke/"
+      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
     },
     {
       "id": "pearljamcoverribeirao-2027-01-02-botucatu",
@@ -586,7 +621,7 @@
       "fechado": false,
       "observacao": null,
       "hora": null,
-      "fonte": "https://www.instagram.com/p/Dfad1Rcv_ke/"
+      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
     },
     {
       "id": "pearljamcoverribeirao-2027-01-02-expectativa",
@@ -614,7 +649,21 @@
       "fechado": false,
       "observacao": null,
       "hora": null,
-      "fonte": "https://www.instagram.com/p/Dfad1Rcv_ke/"
+      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
+    },
+    {
+      "id": "pearljamcoverribeirao-2027-01-22-franca",
+      "banda": "pearljamcoverribeirao",
+      "nome": "Pearl Jam Cover Ribeirão",
+      "data": "2027-01-22",
+      "casa": "therootsfranca",
+      "casaNome": null,
+      "cidade": "Franca",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
     },
     {
       "id": "pearljamcoverribeirao-2027-01-23-jau",
@@ -628,7 +677,7 @@
       "fechado": false,
       "observacao": null,
       "hora": null,
-      "fonte": "https://www.instagram.com/p/Dfad1Rcv_ke/"
+      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
     },
     {
       "id": "pearljamcoverribeirao-2027-01-29-curitiba",
@@ -642,7 +691,7 @@
       "fechado": false,
       "observacao": null,
       "hora": null,
-      "fonte": "https://www.instagram.com/p/Dfad1Rcv_ke/"
+      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
     },
     {
       "id": "pearljamcoverribeirao-2027-01-30-sao-paulo",
@@ -656,7 +705,7 @@
       "fechado": false,
       "observacao": null,
       "hora": null,
-      "fonte": "https://www.instagram.com/p/Dfad1Rcv_ke/"
+      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
     },
     {
       "id": "blackcirclepj-2027-02-26-sao-paulo",
@@ -673,20 +722,6 @@
       "fonte": "https://www.instagram.com/reel/DfiTRfBsBvD/"
     },
     {
-      "id": "pearljamcoverribeirao-2027-03-05-goiania",
-      "banda": "pearljamcoverribeirao",
-      "nome": "Pearl Jam Cover Ribeirão",
-      "data": "2027-03-05",
-      "casa": "vikings_pub",
-      "casaNome": null,
-      "cidade": "Goiânia",
-      "uf": "GO",
-      "fechado": false,
-      "observacao": null,
-      "hora": null,
-      "fonte": "https://www.instagram.com/p/Dfad1Rcv_ke/"
-    },
-    {
       "id": "blackcirclepj-2027-03-13-recife",
       "banda": "blackcirclepj",
       "nome": "Black Circle",
@@ -701,6 +736,20 @@
       "fonte": "https://www.instagram.com/reel/DfiTRfBsBvD/"
     },
     {
+      "id": "pearljamcoverribeirao-2027-03-13-araraquara",
+      "banda": "pearljamcoverribeirao",
+      "nome": "Pearl Jam Cover Ribeirão",
+      "data": "2027-03-13",
+      "casa": "corleonemh",
+      "casaNome": null,
+      "cidade": "Araraquara",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
+    },
+    {
       "id": "blackcirclepj-2027-03-14-fortaleza",
       "banda": "blackcirclepj",
       "nome": "Black Circle",
@@ -713,6 +762,20 @@
       "observacao": null,
       "hora": null,
       "fonte": "https://www.instagram.com/reel/DfiTRfBsBvD/"
+    },
+    {
+      "id": "pearljamcoverribeirao-2027-04-03-goiania",
+      "banda": "pearljamcoverribeirao",
+      "nome": "Pearl Jam Cover Ribeirão",
+      "data": "2027-04-03",
+      "casa": "vikings_pub",
+      "casaNome": null,
+      "cidade": "Goiânia",
+      "uf": "GO",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
     }
   ]
 }
