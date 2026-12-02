@@ -522,6 +522,7 @@
 <script src="dados/songs-db.js"></script>
 <script src="dados/media-manifest.js"></script>
 <script src="dados/fotos-reserva.js"></script>
+<script src="tabs/mesa-som.js"></script>
 <script>
 // ========================================================================
 // DATA (injected at build-time)
@@ -6475,10 +6476,38 @@ function _renderTabPanel(body, songKey, tabMeta) {
           _setAllStatus(`${fmtTag} · click Play`);
         });
         // Seletor de tracks: quando o arquivo .gp carregar, monta checkboxes
-        // pra cada track. Toggle atualiza visual (renderTracks) + audio (isMute).
+        // pra cada track. Toggle atualiza visual (renderTracks) + audio (mesa do sintetizador).
         const escTrack = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
         api.scoreLoaded.on(score => {
           const tracks = (score && score.tracks) ? score.tracks : [];
+
+          // Mesa (M e S) desta partitura. Aplicar o estado limpo já no começo desfaz mudo e solo que o
+          // sintetizador guardou da versão anterior (trocar de versão não zera os canais sozinho).
+          const mesa = criarMesaSom(tracks.length);
+          let trackBar = null;
+          const marca = (el, on) => { if (el) el.checked = on; };
+          const atualizarMesa = () => {
+            mesa.aplicar(api);
+            tracks.forEach((_, i) => {
+              marca(trackBar && trackBar.querySelector(`input[data-track-idx="${i}"]`), mesa.soa(i));
+              marca(fretPlayersContainer && fretPlayersContainer.querySelector(`input[data-idx="${i}"]`), mesa.soa(i));
+              _syncVoiceTab(i, mesa.soa(i), mesa.emSolo(i));
+              _syncMixerTrack(i, mesa.mudo(i), mesa.emSolo(i));
+            });
+            const visiveis = tracks.filter((_, i) => mesa.soa(i));
+            fbSelectedTracks = new Set(visiveis.map(t => t.index));
+            drawActiveNotes(_lastNotes);
+            // Partitura mostra só quem soa (ninguém soando = mostra todos). Só redesenha se a lista mudou.
+            const mostrar = visiveis.length ? visiveis : tracks;
+            const lista = (ts) => (ts || []).map(t => t.index).join();
+            if (lista(mostrar) !== lista(api.tracks)) api.renderTracks(mostrar);
+          };
+          mesa.aplicar(api);
+          api.mesaTab = {
+            alternarMudo: (i) => { mesa.alternarMudo(i); atualizarMesa(); },
+            alternarSolo: (i) => { mesa.alternarSolo(i); atualizarMesa(); },
+            ligar: (i, on) => { mesa.ligar(i, on); atualizarMesa(); },
+          };
 
           // Popula o voice-picker (cards Stone/Mike/Jeff) na view Cifras & Tabs.
           // Quando o painel TAB e usado inline na faixa do show, nao ha voice-picker
@@ -6507,19 +6536,13 @@ function _renderTabPanel(body, songKey, tabMeta) {
               cb.addEventListener('change', (e) => {
                 e.stopPropagation();
                 const idx = parseInt(cb.dataset.idx, 10);
-                if (cb.checked) fbSelectedTracks.add(idx);
-                else fbSelectedTracks.delete(idx);
-                drawActiveNotes(_lastNotes);
-                // Sync visual com voice-picker (cards no topo do cifra-detail)
-                if (typeof _syncVoiceTab === 'function') _syncVoiceTab(idx, cb.checked);
-                // Sync com alphatab-tracks (mute audio). Soh dispara click se
-                // estados ja divergirem, evita loop com o handler dali.
-                const cbTrack = document.querySelector(`.alphatab-tracks input[data-track-idx="${idx}"]`);
-                if (cbTrack && cbTrack.checked !== cb.checked) cbTrack.click();
+                api.mesaTab.ligar(idx, cb.checked);
               });
             });
           }
 
+          // Barra da versão anterior aponta pras tracks antigas: sai e é refeita.
+          tabPane.querySelectorAll('.alphatab-tracks').forEach(el => el.remove());
           if (tracks.length <= 1) return;
           // Na view Cifras, o trackbar vai pro transport-bottom (substitui o
           // status text "tocando GP4..."). No setlist, fica no top como antes.
@@ -6527,8 +6550,8 @@ function _renderTabPanel(body, songKey, tabMeta) {
           const transport = inCifraView
             ? (tabPane.querySelector('.alphatab-transport-bottom') || tabPane.querySelector('.alphatab-transport'))
             : tabPane.querySelector('.alphatab-transport');
-          if (!transport || transport.querySelector('.alphatab-tracks')) return;
-          const trackBar = document.createElement('div');
+          if (!transport) return;
+          trackBar = document.createElement('div');
           trackBar.className = 'alphatab-tracks';
           trackBar.innerHTML = '<span class="alphatab-tracks-label">Tracks:</span>';
           const TRACK_COLORS_FALLBACK = ['#c1272d', '#2e6b8a', '#8c5a1c', '#5c4b85', '#2e7d5b', '#a04578'];
@@ -6545,23 +6568,9 @@ function _renderTabPanel(body, songKey, tabMeta) {
           });
           transport.appendChild(trackBar);
           trackBar.addEventListener('change', (e) => {
-            const checks = Array.from(trackBar.querySelectorAll('input[type=checkbox]'));
-            const selectedIdx = checks.filter(c => c.checked).map(c => parseInt(c.dataset.trackIdx, 10));
-            // Mute audio das nao selecionadas
-            tracks.forEach((t, i) => {
-              if (t.playbackInfo) t.playbackInfo.isMute = !selectedIdx.includes(i);
-            });
-            // Re-renderiza visualmente so as selecionadas (se ao menos 1).
-            const visible = selectedIdx.length ? selectedIdx.map(i => tracks[i]) : tracks;
-            api.renderTracks(visible);
-            // Sync com voice-picker e fretboard-players (sintaxe-segura via .click).
-            const target = e && e.target;
-            if (target && target.dataset && target.dataset.trackIdx != null) {
-              const idx = parseInt(target.dataset.trackIdx, 10);
-              if (typeof _syncVoiceTab === 'function') _syncVoiceTab(idx, target.checked);
-              const cbFret = document.querySelector(`.fretboard-players input[data-idx="${idx}"]`);
-              if (cbFret && cbFret.checked !== target.checked) cbFret.click();
-            }
+            const alvo = e.target;
+            if (!alvo || !alvo.dataset || alvo.dataset.trackIdx == null) return;
+            api.mesaTab.ligar(parseInt(alvo.dataset.trackIdx, 10), alvo.checked);
           });
         });
         // Play/Pause em ambas as barras (top + bottom)
@@ -7301,20 +7310,37 @@ function _inferMusicianPhoto(name) {
   return (m && m.id) ? `media/band/${m.id}.jpg` : null;
 }
 
-// Sync state visual de um voice-tab (cards no topo) com um boolean.
-// Chamado pelos handlers do .fretboard-players e .alphatab-tracks pra
-// fechar o loop quando o usuario toggla os checkboxes de baixo.
-function _syncVoiceTab(idx, isOn) {
+// Reflete o estado da mesa no card do músico (topo) e na linha do mixer-aside. Só visual: quem decide o som
+// é a mesa da partitura (api.mesaTab, criada no scoreLoaded).
+function _syncVoiceTab(idx, isOn, isSolo) {
   document.querySelectorAll(`.voice-tab[data-idx="${idx}"]`).forEach(card => {
     card.classList.toggle('active', isOn);
+    card.classList.toggle('solo', isSolo);
     const toggle = card.querySelector('.voice-tab-toggle');
     if (toggle) toggle.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    const solo = card.querySelector('.voice-tab-solo');
+    if (solo) solo.setAttribute('aria-pressed', isSolo ? 'true' : 'false');
   });
+}
+function _syncMixerTrack(idx, isMudo, isSolo) {
+  document.querySelectorAll(`.mixer-track[data-idx="${idx}"]`).forEach(row => {
+    row.classList.toggle('muted', isMudo);
+    row.classList.toggle('active', !isMudo);
+    row.classList.toggle('solo', isSolo);
+    [['m', isMudo], ['s', isSolo]].forEach(([classe, on]) => {
+      const btn = row.querySelector(`.mixer-track-btn.${classe}`);
+      if (!btn) return;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+}
+function _mesaTabAtiva() {
+  return (_activeAlphaTabApi && _activeAlphaTabApi.mesaTab) || null;
 }
 
 // Popula o voice-picker com 1 card por track da partitura. Cada card tem:
-// - botao de toggle (mute/unmute) que sincroniza com os checkboxes de
-//   .fretboard-players e .alphatab-tracks via .click() nativo
+// - botao de toggle (mute/unmute) e de solo, que chamam a mesa da partitura
 // - slider de volume (0-150%) que chama api.changeTrackVolume nativo.
 //   AlphaTab persiste durante a sessao; ao trocar de musica, reseta pra 100.
 function _populateVoicePicker(picker, tracks) {
@@ -7351,16 +7377,8 @@ function _populateVoicePicker(picker, tracks) {
     toggle.addEventListener('click', (e) => {
       e.stopPropagation();
       const card = toggle.closest('.voice-tab');
-      const idx = card.dataset.idx;
-      const newState = !card.classList.contains('active');
-      const cbFret = document.querySelector(`.fretboard-players input[data-idx="${idx}"]`);
-      const cbTrack = document.querySelector(`.alphatab-tracks input[data-track-idx="${idx}"]`);
-      if (cbFret && cbFret.checked !== newState) cbFret.click();
-      if (cbTrack && cbTrack.checked !== newState) cbTrack.click();
-      if (!cbFret && !cbTrack) {
-        card.classList.toggle('active', newState);
-        toggle.setAttribute('aria-pressed', newState ? 'true' : 'false');
-      }
+      const mesa = _mesaTabAtiva();
+      if (mesa) mesa.ligar(parseInt(card.dataset.idx, 10), !card.classList.contains('active'));
     });
   });
 
@@ -7368,22 +7386,8 @@ function _populateVoicePicker(picker, tracks) {
   picker.querySelectorAll('.voice-tab-solo').forEach(soloBtn => {
     soloBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const card = soloBtn.closest('.voice-tab');
-      const targetIdx = card.dataset.idx;
-      const allCards = picker.querySelectorAll('.voice-tab');
-      const isCurrentlySolo = card.classList.contains('solo');
-      allCards.forEach(c => {
-        const idx = c.dataset.idx;
-        const shouldBeOn = isCurrentlySolo ? true : (idx === targetIdx);
-        c.classList.toggle('solo', !isCurrentlySolo && idx === targetIdx);
-        const t = c.querySelector('.voice-tab-toggle');
-        const s = c.querySelector('.voice-tab-solo');
-        if (s) s.setAttribute('aria-pressed', (!isCurrentlySolo && idx === targetIdx) ? 'true' : 'false');
-        // Aciona o toggle so se o estado precisa mudar; toggle propaga
-        // pros checkboxes do fretboard + alphatab-tracks via .click() nativo
-        // (mesma logica que ja existe no voice-tab-toggle handler).
-        if (t && c.classList.contains('active') !== shouldBeOn) t.click();
-      });
+      const mesa = _mesaTabAtiva();
+      if (mesa) mesa.alternarSolo(parseInt(soloBtn.closest('.voice-tab').dataset.idx, 10));
     });
   });
 
@@ -7415,9 +7419,8 @@ function _populateVoicePicker(picker, tracks) {
 
 // ===== MIXER ASIDE (sidebar lateral de tracks, estilo Songsterr) =====
 // Popula .mixer-tracks com 1 row por track. Cada row: cor+nome+slider+
-// botoes C/S/M + icone do instrumento. Sincroniza bidirecionalmente
-// com voice-picker (cards Stone/Mike/Jeff) e fretboard-players (mute
-// visual). Volume hooked direto em api.changeTrackVolume.
+// botoes C/S/M + icone do instrumento. M e S passam pela mesa da partitura
+// (api.mesaTab), que tambem atualiza voice-picker e checkboxes. Volume hooked direto em api.changeTrackVolume.
 const _MIXER_ICONS = {
   voice:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 19v3"/></svg>',
   guitar:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4l6 6-2 2-2-2-7 7c-1 1-3 1-4 0s-1-3 0-4l7-7-2-2zM6 18l-2 2"/></svg>',
@@ -7547,57 +7550,14 @@ function _populateMixer(mixerAside, tracks) {
     });
   });
 
-  // Mute toggle: dispara click no checkbox fretboard-players / alphatab-tracks
-  trackList.querySelectorAll('.mixer-track-btn.m').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const row = btn.closest('.mixer-track');
-      const idx = row.dataset.idx;
-      const wasMuted = row.classList.contains('muted');
-      const newActive = wasMuted;  // toggling: se ja muted, volta a active
-      row.classList.toggle('muted', !wasMuted);
-      row.classList.toggle('active', newActive);
-      btn.classList.toggle('active', !wasMuted);
-      btn.setAttribute('aria-pressed', !wasMuted ? 'true' : 'false');
-      // Sync com voice-picker (toggle ja propaga pros checkboxes)
-      const vpToggle = document.querySelector(`.voice-tab[data-idx="${idx}"] .voice-tab-toggle`);
-      if (vpToggle) {
-        const vpCard = vpToggle.closest('.voice-tab');
-        if (vpCard && vpCard.classList.contains('active') === !newActive) {
-          vpToggle.click();
-        }
-      } else {
-        // Fallback: aciona direto os checkboxes
-        const cbFret = document.querySelector(`.fretboard-players input[data-idx="${idx}"]`);
-        const cbTrack = document.querySelector(`.alphatab-tracks input[data-track-idx="${idx}"]`);
-        if (cbFret && cbFret.checked === !newActive) cbFret.click();
-        if (cbTrack && cbTrack.checked === !newActive) cbTrack.click();
-      }
-    });
-  });
-
-  // Solo: muta as outras tracks (delega pra logica do voice-picker se existir,
-  // senao implementa local).
-  trackList.querySelectorAll('.mixer-track-btn.s').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const row = btn.closest('.mixer-track');
-      const targetIdx = row.dataset.idx;
-      const wasSolo = row.classList.contains('solo');
-      const vpSolo = document.querySelector(`.voice-tab[data-idx="${targetIdx}"] .voice-tab-solo`);
-      if (vpSolo) {
-        vpSolo.click();
-        // Sync visual: voice-picker ja propaga, agora atualiza mixer rows
-        trackList.querySelectorAll('.mixer-track').forEach(r => {
-          const isTarget = r.dataset.idx === targetIdx;
-          r.classList.toggle('solo', !wasSolo && isTarget);
-          const sBtn = r.querySelector('.mixer-track-btn.s');
-          if (sBtn) {
-            sBtn.classList.toggle('active', !wasSolo && isTarget);
-            sBtn.setAttribute('aria-pressed', (!wasSolo && isTarget) ? 'true' : 'false');
-          }
-        });
-      }
+  // M e S: a mesa da partitura muda o som e devolve o visual (linha, card e checkboxes)
+  [['m', 'alternarMudo'], ['s', 'alternarSolo']].forEach(([classe, acao]) => {
+    trackList.querySelectorAll(`.mixer-track-btn.${classe}`).forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const mesa = _mesaTabAtiva();
+        if (mesa) mesa[acao](parseInt(btn.closest('.mixer-track').dataset.idx, 10));
+      });
     });
   });
 
