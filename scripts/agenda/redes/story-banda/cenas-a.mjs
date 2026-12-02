@@ -44,7 +44,7 @@ export function logo(T, story, logoUri) {
     <rect x="400" y="-30" width="170" height="46" fill="${COR.papel}" opacity="0.92" transform="rotate(36 485 -7)"/></g>`;
   const at = p(T, 3.55, 0.35, enter);
   const arroba = `<text x="540" y="${1230 - 20 * at}" opacity="${at.toFixed(3)}" text-anchor="middle" font-family="${F_INTER_XB}" font-weight="800" font-size="50" fill="${COR.creme}">${esc(story.conta)}</text>`;
-  const desde = etiqueta(T, { texto: `DESDE ${story.desde}`, f: 110, x: 540, y: 1270, fundo: COR.creme, cor: COR.tinta, rot: -1.5, at: 3.8, ancora: "centro" });
+  const desde = etiqueta(T, { texto: story.etiqueta || `DESDE ${story.desde}`, f: 110, x: 540, y: 1270, fundo: COR.creme, cor: COR.tinta, rot: -1.5, at: 3.8, ancora: "centro" });
   const oc = p(T, 4.05, 0.35, enter);
   const origem = `<g opacity="${oc.toFixed(3)}"><circle cx="${540 - (story.cidadeBase.length * 12) - 30}" cy="1462" r="14" fill="${COR.pin}" stroke="${COR.creme}" stroke-width="4"/>
     <text x="${540 + 10}" y="1476" text-anchor="middle" font-family="${F_INTER_XB}" font-weight="800" font-size="40" fill="${COR.creme}">${esc(story.cidadeBase)}</text></g>`;

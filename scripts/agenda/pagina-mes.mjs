@@ -24,10 +24,11 @@ function showHTML(s, cor, hoje) {
   const r = rel(hoje, s.data);
   const cidade = [s.cidade, s.uf].filter(Boolean).join("/");
   const tags = [r && `<span class="ag-tag ag-tag--rel">${r}</span>`, s.hora && `<span class="ag-tag ag-tag--hora">${fmtHora(s.hora)}</span>`,
+    s.formato === "vedder" && !/vedder/i.test(s.observacao || "") && `<span class="ag-tag">Eddie Vedder</span>`,
     s.observacao && `<span class="ag-tag">${esc(s.observacao)}</span>`].filter(Boolean).join("");
   const post = s.detalhe || s.fonte;
   return `<li class="ag-show ag-c-${cor[s.banda]}" data-uf="${esc(s.uf || "")}">
-<p class="ag-show-banda"><a href="${ig(s.banda)}" rel="nofollow">${esc(s.nome)}</a></p>
+<p class="ag-show-banda"><a href="${ig(s.contaArtista || s.banda)}" rel="nofollow">${esc(s.nome)}</a></p>
 <p class="ag-show-local">${local(s)}${cidade ? `<span class="ag-sep" aria-hidden="true"> · </span><span class="ag-cidade">${esc(cidade)}</span>` : ""}</p>
 <p class="ag-show-extra">${tags}${post ? `<a class="ag-post" href="${esc(post)}" rel="nofollow">post da banda<span aria-hidden="true"> ↗</span></a>` : ""}</p>
 </li>`;

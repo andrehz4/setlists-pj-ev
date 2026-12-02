@@ -181,6 +181,7 @@ webhooks (`backend/src/routes/webhooks.js`):
 | publish-story.yml | `0 16 * * *` | 13:00 | cron |
 | agenda.yml | `17 12 * * *` | 09:17 | cron (desde 2026-10-09; cron do YAML fica de reserva) |
 | agenda-semana.yml | `7 13 * * 1` | seg 10:07 | cron (idem) |
+| agenda-vedder.yml | `7 13 * * 3` | qua 10:07 | TriggerAll (criar); cron de reserva. Só roda com `AGENDA_VEDDER=1` |
 | agenda-story.yml | `37 13 * * *` | 10:37 | cron (idem; o GitHub chegou a atrasar 6 h) |
 | publish-capsula.yml | `0 23 * * *` | 20:00 | cron (desde 2026-10-28, trigger #015; cron do YAML fica de reserva, run idempotente) |
 | **publish-instagram.yml** | (sem cron proprio) | **toda vez que a routine pusha** + ~06h | **webhook push** `claude/news-routine-*` (webhooks.js:127-177, dedup 3min) + encadeia publish-story no sucesso |

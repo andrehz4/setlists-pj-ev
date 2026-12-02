@@ -16,5 +16,5 @@ export function showsDoDiaPorUf(shows, dia) {
 }
 
 // Contas pra marcar: a banda e a casa (quando a casa tem @).
-export const contasDoShow = (s) => [s.banda, s.casa].filter(Boolean);
+export const contasDoShow = (s) => [s.contaArtista || s.banda, s.casa].filter(Boolean); // artista Vedder: o @ dele
 export const horaCurta = (h) => (h ? h.replace(":00", "h").replace(":", "h") : null);

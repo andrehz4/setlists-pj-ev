@@ -14,7 +14,9 @@ export const ROTEIRO = [
   { r0: 0, r1: 3.0, t0: 0, t1: 3.0 },          // abertura (sobre o clipe 0)
   { r0: 3.0, r1: 5.5, t0: 3.0, t1: 5.5 },      // logo
   { r0: 5.5, r1: 6.2, broll: 1 },              // corte de b-roll
-  { r0: 6.2, r1: 9.7, t0: 5.5, t1: 9.0 },      // mapa
+  // mapa a partir de T 5.9: no desenho a foto sai (5.5-5.85) cruzando com o mapa, mas aqui há o corte de b-roll no
+  // meio e a foto voltava "fantasma" depois do corte (pulo aos 6,4 s, story do Eddu Vedder 02/12/2026)
+  { r0: 6.2, r1: 9.7, t0: 5.9, t1: 9.0 },      // mapa
   { r0: 9.7, r1: 14.2, t0: 9.0, t1: 12.5 },    // shows (esticado, tempo de leitura)
   { r0: 14.2, r1: 14.9, broll: 2 },            // corte de b-roll
   { r0: 14.9, r1: 21.3, t0: 12.5, t1: 15.0 },  // final (anima em 2,5 s e segura)

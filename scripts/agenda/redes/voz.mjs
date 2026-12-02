@@ -14,7 +14,7 @@ export const IDIOMA = null; // sem forçar: soou brasileiro; com "pt" soou portu
 
 // Como a voz deve falar o nome (sigla e número soletrados do jeito certo)
 // Só pra voz (na tela fica o nome oficial). Decisões do Andre após ouvir os testes de 2026-10-06.
-const FALADO = { "PJ 90": "Pearl Jam noventa", Blaymorphed: "Blaymorfédi" };
+const FALADO = { "PJ 90": "Pearl Jam noventa", Blaymorphed: "Blaymorfédi", "Eddu Vedder": "Edu Vedder" };
 export const nomeFalado = (nome) => FALADO[nome] || nome;
 
 export const ABERTURAS = [
@@ -117,10 +117,11 @@ export const falasNecessarias = (nomes, ufs = []) => [...nomes.flatMap((n) => AB
 
 // Falas do story de uma banda num dia: variação escolhida pelo dia (rodízio) mais k (ordem da banda no dia), pra
 // bandas do mesmo dia não abrirem nem fecharem com a mesma frase.
-export function falasDoStory(nomeBanda, dia, k = 0) {
+// `aberturas`: show Vedder usa as do artista (scripts/agenda/vedder/voz-vedder.mjs).
+export function falasDoStory(nomeBanda, dia, k = 0, aberturas = ABERTURAS) {
   const n = (Number(String(dia).replaceAll("-", "")) || 0) + k;
   const voz = vozDoDia(dia);
-  const abertura = ABERTURAS[n % ABERTURAS.length](nomeFalado(nomeBanda));
+  const abertura = aberturas[n % aberturas.length](nomeFalado(nomeBanda));
   const final = FINAIS[(n + 1) % FINAIS.length];
   return { voz, abertura: arquivoDaFala(abertura, voz), final: arquivoDaFala(final, voz), textos: { abertura, final } };
 }

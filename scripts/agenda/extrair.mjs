@@ -117,7 +117,7 @@ export function casaNaLegenda(legenda, ignorar = []) {
 // Não pega "Entrada VIP até as 22h" nem "Abertura da casa: 19h".
 export function horaNaLegenda(legenda) {
   const fmt = (h, m) => `${String(h).padStart(2, "0")}:${m || "00"}`;
-  const a = legenda.match(/(?:showtime|show às|show as)\s*:?\s*(\d{1,2})(?::|h)(\d{2})?/i) || legenda.match(/\b(\d{1,2})h(\d{2})?\s*showtime/i);
+  const a = legenda.match(/(?:show\s?time|show às|show as)\s*:?\s*(\d{1,2})(?::|h)(\d{2})?/i) || legenda.match(/\b(\d{1,2})h(\d{2})?\s*show\s?time/i);
   if (a) return fmt(a[1], a[2]);
   const linha = legenda.split("\n").find((l) => /🕙|🕘|🕚|📅/.test(l) && !/vip|abertura|entrada/i.test(l));
   const b = linha && linha.match(/\b(\d{1,2})(?:h|:)(\d{2})?\b(?!\/)/);

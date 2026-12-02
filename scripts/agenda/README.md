@@ -10,6 +10,7 @@ Agenda de shows das bandas cover de Pearl Jam (POC desde 2026-10-04). Plano e pe
 | `montar.mjs` | Junta os posts de uma banda numa lista de shows de hoje em diante. |
 | `coletar.mjs` | Roda tudo, grava `media/agenda/shows.json`, gera `/agenda/` e avisa os novos no Telegram. |
 | `pagina.mjs`, `sitemap.mjs` | Página estática com JSON-LD `MusicEvent` e a seção `agenda:start/end` do sitemap. |
+| `vedder/` | Agenda Eddie Vedder cover: marca `formato: "vedder"` e post de quarta (README lá). |
 | `poc-ig.mjs` | Avaliar banda nova (workflow manual `agenda-poc.yml`). |
 | `arte/` | Agenda na ARTE do post. O coletor guarda a imagem reduzida em `media/news/agenda-arte/` e lista em `pendentes.json` (posts com "agenda" na legenda, imagem e até 21 dias). O curador (routine Claude, passo 1.5 de `scripts/news/routine-prompt.md`) lê e grava em `lidas.json`. No coletor seguinte a legenda manda e a arte só completa (data nova, hora, casa); a imagem lida sai do repo. |
 
