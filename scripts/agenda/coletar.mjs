@@ -19,7 +19,7 @@ import { aplicarCorrecoes, lerCorrecoes } from "./correcoes.mjs";
 import { separarSuspeitos, linhaSuspeito } from "./suspeitos/index.mjs";
 import { separarSemProva } from "./prova/index.mjs";
 import { marcarVedder } from "./vedder/classificar.mjs";
-import { creditarArtista } from "./vedder/artista.mjs";
+import { creditarArtista, juntarVedder } from "./vedder/artista.mjs";
 import { fotoDoArtista } from "./vedder/foto.mjs";
 
 const args = process.argv.slice(2);
@@ -52,7 +52,10 @@ async function main() {
       const porLink = new Map([...conta.posts, ...deCasa].map((p) => [p.link, p]));
       // tributo ao Eddie Vedder ganha formato "vedder" e o nome do artista (vedder/); a correção manual manda no formato
       const marcada = marcarVedder(montarAgenda(b, [...conta.posts, ...deCasa], hoje), porLink, { todos: b.soVedder });
-      const montada = creditarArtista(aplicarCorrecoes(marcada, correcoes), b);
+      const creditada = creditarArtista(aplicarCorrecoes(marcada, correcoes), b);
+      // perfil de ARTISTA (bandas.json `artista: true`, ex. Lenny Prado): só os shows Vedder; o resto é vida pessoal,
+      // turnê fora ou show da banda dele (que já vem do perfil da banda)
+      const montada = b.artista ? creditada.filter((s) => s.formato === "vedder") : creditada;
       const { ok: comProva, semProva } = separarSemProva(montada, porLink, aprovados);
       const { ok: agenda, suspeitos: susp } = separarSuspeitos(comProva, new Set(deCasa.map((p) => p.link)));
       suspeitos.push(...susp, ...semProva.map((x) => ({ ...x, motivo: "data não escrita na fonte" })));
@@ -74,6 +77,7 @@ async function main() {
     console.warn(`[agenda] turnê oficial falhou, mantém a de antes: ${e.message}`);
     oficial = (antes.oficial || []).filter((s) => s.data >= hoje);
   }
+  shows.splice(0, shows.length, ...juntarVedder(shows)); // show Vedder lido do artista e da banda: fica um
   shows.sort((a, b) => a.data.localeCompare(b.data) || a.nome.localeCompare(b.nome));
   const vistos = new Set(antes.shows.map((s) => s.id));
   const novos = shows.filter((s) => !vistos.has(s.id) && !s.fechado);

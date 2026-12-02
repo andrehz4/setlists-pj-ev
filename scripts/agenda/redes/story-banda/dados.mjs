@@ -24,6 +24,7 @@ export function storiesDoDia(shows, bandas, dia, { vedderPronto = () => false } 
   }
   return [...porBanda].map(([chave, lista]) => {
     const art = artistaDoStory(lista[0], vedderPronto);
+    if (!art && bandas.find((x) => x.conta === lista[0].banda)?.artista) return null; // artista sem voz gravada: sem story
     const conta = art ? contaDoShow(art) : chave;
     const cad = bandas.find((x) => x.conta === lista[0].banda) || { nome: lista[0].nome, cidade: "", uf: "", desde: "" };
     const b = art ? { ...cad, nome: art.artista } : cad;
@@ -40,7 +41,7 @@ export function storiesDoDia(shows, bandas, dia, { vedderPronto = () => false } 
           casa: s.casa ? `@${s.casa}` : s.casaNome || null, casaPura: s.casa || null };
       }).filter((s) => s.lonlat),
     };
-  }).filter((st) => st.shows.length);
+  }).filter((st) => st && st.shows.length);
 }
 
 // Contas pra marcar: a banda e as casas (sem repetir).

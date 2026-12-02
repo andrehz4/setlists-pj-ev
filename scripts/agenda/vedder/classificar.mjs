@@ -5,11 +5,12 @@
 const plano = (t) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 const FORTE = new RegExp([
-  "into the wild", "natureza selvagem", "eddieveddercover", "vedder\\s*symphonic", "\\bsv\\s+solo\\b",
-  "eddie\\s*vedder\\s*(?:solo|cover|tribute|tributo|acustico)",
+  // #eddieveddercoveroficial NÃO conta: a Lost Dogs usa até em show da banda completa (Campinas 21/11/2026)
+  "into the wild", "natureza selvagem", "vedder\\s*symphonic", "\\bsv\\s+solo\\b", "obra do eddie\\s*vedder",
+  "eddie\\s+vedder\\s+(?:solo|cover|tribute|tributo|acustico)", // com espaço: a hashtag colada não conta
   "tribut\\w*\\s+(?:a|ao|de|do)\\s+(?:o\\s+)?eddie\\s*vedder",
 ].join("|"));
-const SOLO = /\bvedder\s+solo\b|\b(?:show|projeto|carreira|apresentacao)\s+solo\b/;
+const SOLO = /\bvedder\s+solo\b|\b(?:show|projeto|apresentacao)\s+solo\b/; // "carreira solo" não: "não vai faltar músicas da carreira solo" é show da banda
 
 export function falaDeVedder(texto) {
   const t = plano(texto);

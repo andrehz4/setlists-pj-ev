@@ -32,3 +32,14 @@ etiqueta "EDDIE VEDDER" no lugar do "DESDE", @ dele marcado e abertura Vedder na
 do artista estão gravadas nas duas vozes (Bella e Chris); antes disso o show segue no story da banda, como sempre.
 Artista novo: cadastrar `vedder` na banda e rodar `agenda-voz.yml` (só grava o que falta).
 Sem foto do artista, o story usa a da banda.
+
+## Perfis dos artistas (lidos pela API em 02/12/2026, `agenda-poc.yml`)
+
+| Artista | Banda | Perfil próprio | Como entra |
+|---|---|---|---|
+| Lenny Prado | Black Circle (RJ) | @lennypradoofficial, lido pela API | Fonte própria (`artista: true`): só os shows Vedder dele entram; família, turnê no Reino Unido e show da Black Circle ficam fora. Show da Black Circle com tributo ao Eddie também sai no nome dele. |
+| Sérgio Vedder | Blaymorphed (Santo André) | @sergiovedder: "Invalid user id" (conta pessoal, a API não lê) | Pelos posts da Blaymorphed e das casas (apelido "Sérgio Vedder"). Se ele virar conta profissional (Criador, grátis), é só pôr `artista: true` nele como o Lenny. |
+| Eddu Vedder | Lost Dogs (SP) | nenhum @ achado nos 50 últimos posts da Lost Dogs ("nosso vocal Eddu") | Pelos posts da Lost Dogs; marca @pearljamsp. |
+
+- Mesmo show lido do artista e da banda vira um só (`juntarVedder`), o do perfil do artista, completado com o outro.
+- `#eddieveddercoveroficial` não conta como sinal: a Lost Dogs usa até em show da banda completa.

@@ -14,3 +14,19 @@ export function creditarArtista(shows, banda) {
 export const contaDoShow = (s) => s.contaArtista || s.banda;
 // Agrupar (legenda, carrossel, story): Sérgio Vedder solo não junta com o show da Blaymorphed.
 export const chaveDoShow = (s) => (s.artista ? `${s.banda}:${s.artista}` : s.banda || s.nome);
+
+// Mesmo show Vedder lido de duas fontes (perfil do artista e perfil da banda, ou post de casa): fica um só, o do
+// perfil do próprio artista se houver, completado com o que o outro sabe (casa, hora, cidade).
+const mesmoLugar = (a, b) => !a.casa || !b.casa || a.casa === b.casa || (a.cidade && a.cidade === b.cidade);
+export function juntarVedder(shows) {
+  const fica = [];
+  for (const s of shows) {
+    const igual = s.artista && fica.find((f) => f.artista === s.artista && f.data === s.data && mesmoLugar(f, s));
+    if (!igual) { fica.push(s); continue; }
+    const [dono, outro] = s.banda === s.contaArtista ? [s, igual] : [igual, s];
+    const junto = { ...dono };
+    for (const k of ["casa", "casaNome", "cidade", "uf", "hora", "observacao", "detalhe"]) junto[k] ||= outro[k];
+    fica[fica.indexOf(igual)] = junto;
+  }
+  return fica;
+}

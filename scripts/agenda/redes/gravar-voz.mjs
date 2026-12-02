@@ -21,7 +21,7 @@ const { shows } = await lerEstado(naRaiz("media/agenda/shows.json"), { shows: []
 const ufs = [...new Set(shows.map((s) => s.uf).filter(Boolean))];
 const SO = process.env.VOZ_SO; // gravar só uma voz (ex: VOZ_SO=Bella), pra dividir o gasto entre meses
 for (const voz of VOZES.filter((v) => !SO || v.nome === SO))
-  for (const t of [...falasNecessarias(bandas.map((b) => b.nome), ufs), ...falasVedder(bandas)]) if (!(await existe(arquivoDaFala(t, voz)))) faltam.push({ t, voz });
+  for (const t of [...falasNecessarias(bandas.filter((b) => !b.artista).map((b) => b.nome), ufs), ...falasVedder(bandas)]) if (!(await existe(arquivoDaFala(t, voz)))) faltam.push({ t, voz });
 // Memória de pronúncia (pronuncia.mjs): fala com combinação que já soou estranha não é gravada; suspeita só avisa.
 for (const f of [...faltam]) for (const p of checarFala(f.t)) {
   console.warn(`[voz] ${p.nivel === "bloqueia" ? "NÃO GRAVA" : "atenção"}: "${f.t}" (${p.motivo}; troca: ${p.troca})`);

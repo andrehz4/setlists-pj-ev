@@ -23,7 +23,11 @@
       "cidade": "Rio de Janeiro",
       "uf": "RJ",
       "desde": 2016,
-      "resumo": "Formada no Rio em 2016, roda o país com o tributo ao Pearl Jam e com o Pearl Jam Symphonic, ao lado de uma orquestra. Em 2023, num show do Pearl Jam em Austin, Eddie Vedder recebeu uma bandeira da banda e dedicou a ela Spin the Black Circle."
+      "resumo": "Formada no Rio em 2016, roda o país com o tributo ao Pearl Jam e com o Pearl Jam Symphonic, ao lado de uma orquestra. Em 2023, num show do Pearl Jam em Austin, Eddie Vedder recebeu uma bandeira da banda e dedicou a ela Spin the Black Circle.",
+      "vedder": {
+        "nome": "Lenny Prado",
+        "conta": "lennypradoofficial"
+      }
     },
     {
       "conta": "singlesplayspearljam",
@@ -95,6 +99,21 @@
       "uf": "RS",
       "desde": 2025,
       "resumo": "Tributo ao Pearl Jam de Pelotas (RS), com a missão de levar os clássicos e o clima dos shows da banda aos palcos do sul do Brasil. Estreou em agosto de 2025 no Bloco e, em 2026, tocou o Ten inteiro no Urbano Cultural."
+    },
+    {
+      "conta": "lennypradoofficial",
+      "nome": "Lenny Prado",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "artista": true,
+      "resumo": "Vocalista da Black Circle, faz shows solo de tributo ao Eddie Vedder, com Pearl Jam e músicas próprias. Quando cantou Black pela primeira vez para o Eddie, ouviu dele: como você conhece essa dor?",
+      "apelidos": [
+        "Lenny Prado"
+      ],
+      "vedder": {
+        "nome": "Lenny Prado",
+        "conta": "lennypradoofficial"
+      }
     }
   ]
 }
