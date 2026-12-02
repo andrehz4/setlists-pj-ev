@@ -10,6 +10,7 @@ const ROTEIRO = `roteiro-${EP}.md`;
 
 // Troca aplicada só no texto enviado pra voz; a legenda fica como no roteiro.
 const FALADO = [
+  [/Abbruzzese/g, 'Abruzzese'], // grafia da voz gravada
   [/\b2005\b/g, 'dois mil e cinco'],
   [/trezentas e cinquenta e cinco\./g, 'trezentas e cinquenta e cinco vezes.'],
 ];

@@ -16,7 +16,7 @@ Tela: aba Cifras & Tabs, lista rolando. Apoio: "119 TABS".
 Tela: toque em Dissident e no botão TAB. Apoio: "TOQUE EM TAB".
 
 ### Cena 3, os músicos
-> Cada músico tem a sua parte: Stone, Mike, Jeff e a bateria do Dave Abruzzese.
+> Cada músico tem a sua parte: Stone, Mike, Jeff e a bateria do Dave Abbruzzese.
 
 Tela: cards dos quatro, rolando. Apoio: "A BANDA SEPARADA".
 
@@ -60,8 +60,8 @@ Tela: SPEED, LOOP e METRÔNOMO no rodapé. Apoio: "SEM PRESSA".
 
 ## Cuidados
 
-- ANTES DE GRAVAR: em Dissident a mesa INSTRUMENTOS mostra "Matt Cameron" na bateria, e o card de cima diz Dave Abruzzese (certo: o disco é Vs.). Corrigir no site.
-- Conferir na gravação: o loop da TAB (só ensaiado pelo Fable) e notas acesas no braço em BAIXO (no ensaio apareceu vazio).
+- Baterista da mesa corrigido e no ar em 02/12 (grafia certa: Abbruzzese).
+- Baixo conferido em produção (Interlude, 2:09). Conferir na gravação: o LOOP da TAB. O botão flutuante cobre BATERIA: escolher o instrumento antes do play.
 - O 1º compasso de Dissident é pausa: cortar pra entrar já no som. Som do site é MIDI, não é a gravação da banda.
-- Pronúncia a ouvir: Dissident, Abruzzese, "o S", "o M".
+- Pronúncia a ouvir: Dissident, Abbruzzese, "o S", "o M".
 - Fora do vídeo de propósito: versões (só 3 músicas), caixas "Tracks", volume geral, violão, ukulele e piano no braço da TAB (o teclado não acendeu no ensaio) e a TAB na gaveta do show (já está no episódio 1).
