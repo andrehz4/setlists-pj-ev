@@ -30,7 +30,10 @@ export function semanaIso(dia) {
 // Shows abertos de terça (inicio) a domingo, por data (ordem do shows.json dentro do dia, igual ao carrossel).
 export function showsDoReel(todos, inicio) {
   const fim = somaDias(inicio, 5);
-  return todos.filter((s) => !s.fechado && s.data >= inicio && s.data <= fim)
+  const daSemana = todos.filter((s) => !s.fechado && s.data >= inicio && s.data <= fim);
+  // sem cidade não há ponto no mapa nem texto na cena: fica fora do vídeo (segue no site) e não derruba o render
+  for (const s of daSemana) if (!s.cidade) console.warn(`[agenda-reel] fora do vídeo, sem cidade: ${s.id}`);
+  return daSemana.filter((s) => s.cidade)
     .map((s, i) => [s, i]).sort((a, b) => a[0].data.localeCompare(b[0].data) || a[1] - b[1]).map(([s]) => s);
 }
 
