@@ -1,5 +1,5 @@
 // Post de feed "Agenda Eddie Vedder cover" (quarta 10:07 BRT): shows com formato "vedder" dos próximos 14 dias,
-// arte única e legenda com o @ da banda e da casa. Workflow agenda-vedder.yml. Módulo apartado:
+// no carrossel de ingressos da agenda (capa + 1 slide por artista) e legenda com o @ do artista e da casa. Workflow agenda-vedder.yml. Módulo apartado:
 // só roda com AGENDA_VEDDER=1 e só publica com AGENDA_PUBLICAR=1 (variáveis do repo); sem a 2a, gera a arte e
 // mostra a legenda. Fora da fila de notícias (nunca entra no reel). Idempotente por semana ISO (_vedder-log.json).
 // Flags: --dry-run, --no-git. AGENDA_DIA força o dia (teste).
@@ -10,13 +10,14 @@ import { commitAndPush } from "../../lib/git.mjs";
 import { enviarTelegram } from "../../lib/telegram.mjs";
 import { diaBRT } from "../../lib/brt.mjs";
 import { publicarViaR2 } from "../../publish/midia-r2.mjs";
-import { publishSingleImage } from "../../publish/instagram.mjs";
+import { publishTaggedCarousel } from "../../publish/instagram.mjs";
 import { getCurrentCycleColor } from "../../publish/color-cycle.mjs";
 import { readQueue } from "../../publish/queue.mjs";
 import { isoWeekKey } from "../../publish/reel-week.mjs";
-import { contasDaSemana, somaDias } from "../redes/semana.mjs";
-import { gerarArteSemana } from "../redes/arte-semana.mjs";
-import { showsVedder, legendaVedder, CABECALHO, DIAS } from "./post.mjs";
+import { somaDias } from "../redes/semana.mjs";
+import { gerarCarrossel } from "../redes/carrossel/montar.mjs";
+import { corDoCiclo } from "../redes/carrossel/svg-base.mjs";
+import { showsVedder, legendaVedder, OPCOES_CARROSSEL, DIAS } from "./post.mjs";
 
 const args = process.argv.slice(2);
 const DRY = args.includes("--dry-run");
@@ -46,14 +47,15 @@ async function main() {
   console.log(`[agenda-vedder] ${semana} (${inicio} a ${fim}): ${lista.length} show(s) | publicar=${PUBLICAR}`);
   if (!lista.length) return;
   const legenda = legendaVedder(lista, inicio);
-  const contas = contasDaSemana(lista);
-  const cor = getCurrentCycleColor((await readQueue()).postCount);
+  const cor = corDoCiclo(getCurrentCycleColor((await readQueue()).postCount));
   await fs.mkdir(PASTA, { recursive: true });
-  const arquivo = `${PASTA}/agenda-vedder-${semana}.jpg`;
-  await gerarArteSemana(lista, inicio, fim, arquivo, cor, CABECALHO);
-  console.log(`${legenda}\n[agenda-vedder] arte: ${arquivo} | marcar: ${contas.join(", ")}`);
+  const { bandas = [] } = await lerEstado(naRaiz("media/agenda/bandas.json"), { bandas: [] });
+  const slides = await gerarCarrossel(lista, bandas, inicio, fim, cor, PASTA, `agenda-vedder-${semana}`, OPCOES_CARROSSEL);
+  console.log(`${legenda}\n[agenda-vedder] carrossel: ${slides.map((s) => `${s.tipo}(${s.contas.join(",")})`).join(" | ")}`);
   if (!PUBLICAR) return;
-  const r = await publishSingleImage({ imageUrl: await urlPublica(arquivo, semana), caption: legenda, contas });
+  const comUrl = [];
+  for (const s of slides) comUrl.push({ imageUrl: await urlPublica(s.arquivo, semana), contas: s.contas });
+  const r = await publishTaggedCarousel(comUrl, legenda);
   console.log(`[agenda-vedder] OK postId=${r.postId} marcou=${r.marcou}`);
   log.entradas.push({ semana, postId: r.postId, marcou: r.marcou, shows: lista.map((s) => s.id), em: new Date().toISOString() });
   log.entradas = log.entradas.slice(-60);

@@ -24,7 +24,8 @@ export const MAX_MENCOES = 20;
 // `opts` (agenda Eddie Vedder, scripts/agenda/vedder/): titulo(inicio, fim), dias e hashtags próprios.
 const TITULO = (i, f) => `🎸 AGENDA DA SEMANA: Pearl Jam ao vivo no Brasil (${dm(i)} a ${dm(f)})`;
 const TAGS = "#pearljam #pearljamcover #pearljamtributo #agendadeshows #smufdpj";
-export function legendaSemana(lista, inicio, { titulo = TITULO, dias = 7, hashtags = TAGS } = {}) {
+const AVISO = "Confirme sempre no perfil da banda antes de sair de casa.";
+export function legendaSemana(lista, inicio, { titulo = TITULO, dias = 7, hashtags = TAGS, aviso = AVISO } = {}) {
   let mencoes = 0;
   const citadas = new Set();
   const arroba = (h) => {
@@ -51,7 +52,7 @@ export function legendaSemana(lista, inicio, { titulo = TITULO, dias = 7, hashta
     "",
     ...linhas,
     "",
-    "Confirme sempre no perfil da banda antes de sair de casa.",
+    aviso,
     "Agenda completa e atualizada: somaisumfadepearljam.com.br/agenda",
     "",
     hashtags,

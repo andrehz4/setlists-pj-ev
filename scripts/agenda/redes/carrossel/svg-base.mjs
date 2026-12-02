@@ -6,6 +6,8 @@ export const W = 1080, H = 1350;
 export const CREME = "#ede4cc", CREME2 = "#f7f1de", TINTA = "#0a0908";
 export const ASSIN = "Só Mais um Fã de PEARL JAM";
 export const RODAPE = "agenda completa: somaisumfadepearljam.com.br/agenda";
+// Textos fixos do carrossel. A agenda Eddie Vedder (scripts/agenda/vedder/post.mjs) troca por ROT_VEDDER.
+export const ROT_SEMANA = { titulo: "AGENDA", sub: "DA SEMANA", periodo: "SEMANA", faixa: "AGENDA DA SEMANA", aoVivo: "PEARL JAM AO VIVO" };
 
 // base: fundo da vez · texto: acento de texto pequeno sobre creme · marca: áreas · titulo: título grande sobre creme.
 // No vermelho o acento escurece (#c40500): a data em vermelho puro sumia no fundo vermelho da arte antiga.

@@ -2,10 +2,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { falaDeVedder, marcarVedder } from "./classificar.mjs";
-import { showsVedder, legendaVedder, CABECALHO } from "./post.mjs";
+import { showsVedder, legendaVedder, OPCOES_CARROSSEL } from "./post.mjs";
+import { svgsDoCarrossel } from "../redes/carrossel/montar.mjs";
 import { showDoAvisoSolto } from "../extrair-solto.mjs";
 import { distribuirPosts } from "../casas/index.mjs";
-import { svgSemana } from "../redes/arte-semana.mjs";
 
 const LOST_DOGS = `ATENÇÃO OSASCO
 
@@ -69,7 +69,7 @@ test("agenda do mês: só a linha com \"(SV Solo)\" é marcada, a legenda inteir
   assert.equal(marcarVedder([{ formato: "pj", observacao: "SV Solo" }], posts)[0].formato, "pj", "correção manual manda");
 });
 
-test("post: janela de 14 dias, só shows vedder públicos, legenda e arte com cabeçalho próprio", () => {
+test("post: janela de 14 dias, só shows vedder públicos, legenda e carrossel da agenda com textos Vedder", async () => {
   const shows = [
     { id: "1", data: "2026-12-03", banda: "pearljamsp", casa: "latavelharock", cidade: "Osasco", uf: "SP", nome: "Lost Dogs", formato: "vedder", hora: "21:00" },
     { id: "2", data: "2026-12-04", banda: "blaymorphed", cidade: "São Bernardo", uf: "SP", nome: "Blaymorphed" },
@@ -83,10 +83,12 @@ test("post: janela de 14 dias, só shows vedder públicos, legenda e arte com ca
   assert.match(leg, /^🎤 AGENDA EDDIE VEDDER COVER: .*\(03\/12 a 16\/12\)/);
   assert.match(leg, /@pearljamsp\nqui 03\/12 · @latavelharock, Osasco\/SP \(21h\)/);
   assert.match(leg, /#eddieveddercover/);
-  const svg = svgSemana(lista, "2026-12-03", "2026-12-16", "#123", CABECALHO);
-  assert.match(svg, />EDDIE VEDDER</);
-  assert.match(svg, />COVER · 03\/12 A 16\/12</);
-  assert.ok(!svg.includes("DA SEMANA"));
+  assert.match(leg, /perfil do artista/);
+  const slides = await svgsDoCarrossel(lista, [], "2026-12-03", "2026-12-16", "azul", OPCOES_CARROSSEL);
+  assert.deepEqual(slides.map((s) => s.tipo), ["capa", "banda", "banda"], "sem o slide Toca Pearl Jam?");
+  assert.match(slides[0].svg, />EDDIE VEDDER COVER</);
+  assert.match(slides[0].svg, />PERÍODO</);
+  assert.ok(!slides.some((s) => s.svg.includes("DA SEMANA")));
 });
 
 // ---- crédito do artista (Sérgio Vedder, não Blaymorphed) e story com voz ----

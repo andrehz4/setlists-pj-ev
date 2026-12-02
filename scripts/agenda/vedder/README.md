@@ -9,7 +9,7 @@ Blaymorphed, Into the Wild do Eddu da Lost Dogs, Eddu Vedder Symphonic...). Mód
 | `artista.mjs` | Crédito do ARTISTA: show Vedder sai como "Sérgio Vedder" (não Blaymorphed), com o @ dele. Cadastro `vedder: { nome, conta }` na banda em `bandas.json` (conta null = marca o @ da banda); `soVedder: true` = artista solo, todo show é Vedder. |
 | `voz-vedder.mjs` | 8 aberturas do story com o nome do artista ("Hoje tem tributo ao Eddie Vedder com Sérgio Vedder!"). Gravar com `agenda-voz.yml`. |
 | `foto.mjs` | Foto de perfil do @ do artista na coleta (ou `media/agenda/fotos/<conta>-manual.jpg`). |
-| `post.mjs` | Seleção (próximos 14 dias, sem show fechado) e legenda. Reaproveita `redes/semana.mjs` e `redes/arte-semana.mjs`. |
+| `post.mjs` | Seleção (próximos 14 dias, sem show fechado), legenda e textos do carrossel. Usa o carrossel de ingressos da agenda (`redes/carrossel/`): capa "AGENDA / EDDIE VEDDER COVER" + 1 slide por artista, sem o slide "Toca Pearl Jam?". |
 | `post-vedder.mjs` | Post de feed de quarta (workflow `agenda-vedder.yml`, TriggerAll quarta 10:07 BRT, cron de reserva). |
 | `agenda-vedder.yml.pendente` | O workflow pronto. A sessão na nuvem não pode gravar em `.github/workflows/`: mover à mão com `git mv scripts/agenda/vedder/agenda-vedder.yml.pendente .github/workflows/agenda-vedder.yml`. |
 

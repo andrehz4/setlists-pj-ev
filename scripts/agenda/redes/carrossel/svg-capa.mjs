@@ -2,7 +2,7 @@
 // cada show é um ingresso com a data no canhoto. Até 9 shows por página; semana cheia ganha uma 2ª página
 // (montar.mjs) e só o que passar das páginas vira "+ N show(s)" acima do rodapé.
 import { W, H, CREME, CREME2, TINTA, ASSIN, RODAPE, CORES, clamp, n1, dm, diaSem, semanaIso, medir, caber,
-  txt, tspan, grao, ticket, abre, barras } from "./svg-base.mjs";
+  txt, tspan, grao, ticket, abre, barras, ROT_SEMANA } from "./svg-base.mjs";
 
 export const MAX_CAPA = 9;
 export const Y_RESTO = 1220, Y_RODAPE = 1304;
@@ -18,7 +18,7 @@ export function prepararCapa(lista, max = MAX_CAPA) {
 }
 
 // parte: "1/2", "2/2" (null = página única) · resto: shows que não couberam em nenhuma página.
-export function svgCapa(lista, inicio, fim, corId = "azul", p = "cp", { parte = null, resto = null } = {}) {
+export function svgCapa(lista, inicio, fim, corId = "azul", p = "cp", { parte = null, resto = null, rot = ROT_SEMANA } = {}) {
   const c = CORES[corId], d = prepararCapa(lista), escuro = corId === "preto", num = semanaIso(inicio);
   if (resto != null) d.resto = resto;
   const out = [abre, `<defs>
@@ -34,9 +34,9 @@ ${grao(p + "g", TINTA, 4, 70, 150, .5, 1.4, .05, .14)}
     `<line x1="${hs}" y1="${hy + 34}" x2="${hs}" y2="${hy + hh - 34}" stroke="${TINTA}" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 14" opacity=".35"/>`,
     txt(100, 114, ASSIN, { f: "pf", size: 30, fill: TINTA }),
     txt(748, 114, parte ? `Nº ${num} · PARTE ${parte}` : `Nº ${num}`, { f: "xb", size: 18, fill: "#5a554c", anchor: "end" }),
-    txt(94, 298, "AGENDA", { f: "anton", size: 196, fill: c.titulo }),
-    txt(98, 362, "DA SEMANA", { f: "anton", size: 58, fill: TINTA }),
-    txt(900, 130, "SEMANA", { f: "xb", size: 18, fill: "#5a554c", anchor: "middle" }),
+    txt(94, 298, rot.titulo, { f: "anton", size: caber(rot.titulo, 196, "anton", 660), fill: c.titulo }),
+    txt(98, 362, rot.sub, { f: "anton", size: caber(rot.sub, 58, "anton", 660), fill: TINTA }),
+    txt(900, 130, rot.periodo, { f: "xb", size: 18, fill: "#5a554c", anchor: "middle" }),
     txt(900, 222, dm(inicio), { f: "anton", size: 84, fill: TINTA, anchor: "middle" }),
     txt(900, 292, "A " + dm(fim), { f: "anton", size: 56, fill: c.titulo, anchor: "middle" }),
     ...barras(836, 128, 318, 42, 23));

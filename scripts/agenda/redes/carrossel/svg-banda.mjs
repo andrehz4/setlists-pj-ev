@@ -1,7 +1,7 @@
 // Slide por banda (proposta 2b) e slide final de chamada. Selo: foto do perfil colada no ingresso (data URI,
 // o librsvg não baixa URL) ou, sem foto, carimbo redondo com as iniciais.
 import { H, CREME, CREME2, TINTA, ASSIN, RODAPE, CORES, clamp, n1, esc, dm, diaSem, semanaIso, medir, caber, txt,
-  fonte, ticket, abre, fundoIngresso, ingressoGrande, barras } from "./svg-base.mjs";
+  fonte, ticket, abre, fundoIngresso, ingressoGrande, barras, ROT_SEMANA } from "./svg-base.mjs";
 import { horaCurta } from "../regiao.mjs";
 
 export const MAX_SHOWS_BANDA = 4;
@@ -33,13 +33,13 @@ function nomeEmLinhas(nome, maxW, maxSize, minUma) {
   }
   return best;
 }
-function canhotoSemana(cx, y, h, inicio, fim, c, extra) {
-  const out = [txt(cx, y + 74, "SEMANA", { f: "xb", size: 18, fill: "#5a554c", anchor: "middle" }),
+function canhotoSemana(cx, y, h, inicio, fim, c, extra, rot = ROT_SEMANA) {
+  const out = [txt(cx, y + 74, rot.periodo, { f: "xb", size: 18, fill: "#5a554c", anchor: "middle" }),
     txt(cx, y + 160, dm(inicio), { f: "anton", size: 80, fill: TINTA, anchor: "middle" }),
     txt(cx, y + 226, "A " + dm(fim), { f: "anton", size: 54, fill: c.titulo, anchor: "middle" })];
   if (extra) out.push(txt(cx, y + 276, extra, { f: "xb", size: 20, fill: TINTA, anchor: "middle" }));
   const yb = y + h - 92;
-  if (yb - (y + 300) > 300) out.push(txt(0, 0, "PEARL JAM AO VIVO", { f: "xb", size: 24, fill: "#5a554c", anchor: "middle", tf: `translate(${cx + 8},${n1((y + 300 + yb) / 2)}) rotate(-90)` }));
+  if (yb - (y + 300) > 300) out.push(txt(0, 0, rot.aoVivo, { f: "xb", size: 24, fill: "#5a554c", anchor: "middle", tf: `translate(${cx + 8},${n1((y + 300 + yb) / 2)}) rotate(-90)` }));
   out.push(...barras(cx - 64, 128, yb, 40), txt(cx, yb + 66, `Nº ${semanaIso(inicio)}`, { f: "xb", size: 16, fill: "#5a554c", anchor: "middle" }));
   return out;
 }
@@ -71,7 +71,7 @@ function selo(p, banda, nome, num, c, fotoHref) {
 }
 
 // banda: { nome, cidade?, uf?, desde?, resumo? } · shows: [{ data, casa?, cidade?, uf? }] · fotoHref: data URI ou null.
-export function svgBanda(banda, shows, inicio, fim, corId = "azul", fotoHref = null, p = "bd") {
+export function svgBanda(banda, shows, inicio, fim, corId = "azul", fotoHref = null, p = "bd", rot = ROT_SEMANA) {
   const c = CORES[corId], nome = banda.nome.toUpperCase();
   const lista = shows.slice().sort((a, b) => a.data.localeCompare(b.data)).slice(0, MAX_SHOWS_BANDA);
   const out = [abre, ...fundoIngresso(p, corId)];
@@ -84,14 +84,14 @@ export function svgBanda(banda, shows, inicio, fim, corId = "azul", fotoHref = n
   const TH = Math.max(560, Math.round(fim0 + 44 - TY));
   out.push(...ingressoGrande(p, TX, TY, TW, TH, SX, CREME2), ...selo(p, banda, nome, semanaIso(inicio), c, fotoHref));
   const RX = 410, RW = 360;
-  out.push(txt(RX, 142, ASSIN, { f: "pf", size: 24, fill: TINTA }), txt(RX, 178, "AGENDA DA SEMANA", { f: "xb", size: 18, fill: "#5a554c" }));
+  out.push(txt(RX, 142, ASSIN, { f: "pf", size: 24, fill: TINTA }), txt(RX, 178, rot.faixa, { f: "xb", size: 18, fill: "#5a554c" }));
   let ry = 288;
   const cid = banda.cidade ? [banda.cidade, banda.uf].filter(Boolean).join("/").toUpperCase() : null;
   if (cid) { out.push(txt(RX, ry, cid, { f: "anton", size: caber(cid, 62, "anton", RW), fill: c.titulo })); ry += 44; }
   if (banda.desde) out.push(txt(RX, ry, `NA ESTRADA DESDE ${banda.desde}`, { f: "xb", size: caber(`NA ESTRADA DESDE ${banda.desde}`, 22, "xb", RW), fill: TINTA }));
   nm.linhas.forEach((l, i) => out.push(txt(CX, nomeBase[i], l, { f: "anton", size: nm.size, fill: TINTA })));
   res.forEach((l, i) => out.push(txt(CX, resTop + i * 38, l, { f: "sb", size: 26, fill: "#3d3a34" })));
-  out.push(...canhotoSemana(910, TY, TH, inicio, fim, c, `${lista.length} ${lista.length === 1 ? "SHOW" : "SHOWS"}`));
+  out.push(...canhotoSemana(910, TY, TH, inicio, fim, c, `${lista.length} ${lista.length === 1 ? "SHOW" : "SHOWS"}`, rot));
 
   const y0 = TY + TH + 34, y1 = 1236, BH = 104, GAP = 16, n = lista.length;
   const s = clamp((y1 - y0) / (n * BH + (n - 1) * GAP), .72, 1.3), h = BH * s, gap = GAP * s;
