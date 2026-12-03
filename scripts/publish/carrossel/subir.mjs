@@ -28,8 +28,14 @@ export function montarDoc({ pasta, anterior, legenda, arquivos, quando }) {
   return { destino, doc: { agendado: quando || anterior?.agendado || "a definir", imagens, legenda: texto } };
 }
 
+// Slide carimbado (história de fã sem autorização, piloto) não vai pro ar.
+export function barrarRascunho(html) {
+  if (html.includes("data-rascunho")) throw new Error("slides com carimbo de rascunho: falta a autorização da pessoa (autorizado: true e carrossel:ver de novo)");
+}
+
 async function main([pasta, quando]) {
-  const dir = naRaiz(`reels-especiais/${pasta}`), json = `${dir}/publicar.json`;
+  const dir = naRaiz(`reels-especiais/${pasta}`), json = `${dir}/publicar.json`, pagina = `${dir}/design/carrossel.html`;
+  if (fs.existsSync(pagina)) barrarRascunho(fs.readFileSync(pagina, "utf8"));
   const anterior = fs.existsSync(json) ? JSON.parse(fs.readFileSync(json, "utf8")) : null;
   const arquivos = fs.readdirSync(`${dir}/saida`).filter((f) => /^\d\d\.jpg$/.test(f));
   const { destino, doc } = montarDoc({ pasta, anterior, quando, arquivos, legenda: fs.readFileSync(`${dir}/legenda.txt`, "utf8") });

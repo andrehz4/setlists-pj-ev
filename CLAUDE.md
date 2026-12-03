@@ -33,6 +33,7 @@ Validar mudança no pipeline = `npm test` + `node mock-ig/run.mjs feed` com iten
   `reel/`, `routine/`). Arquivos que eram gigantes viraram fachada (mesma API) ou roteiro curto.
 - `scripts/publish/carrossel/`: módulo de carrossel especial, do tema ao post. **Carrossel novo começa pelo README de lá**:
   `npm run carrossel:novo`, `carrossel:ver`, `carrossel:subir` (nenhum deles posta; quem posta é o TriggerAll).
+  História real de fã (quadro "Hard to Imagine"): `npm run historia:nova`, guia em `scripts/publish/carrossel/hard-to-imagine/README.md`.
   Peças prontas, paletas e o modelo de dados do Claude Design. Fotos de cada post ficam fora do git.
 - `scripts/publish/show-da-semana/`: série de carrossel "Show #N" (um show por post: pôster, história com fonte,
   setlist show/bis, fecho). Regras pra IA e ritmo no README de lá; fontes e coletores (pôsteres do pearljam.com, Fanviews do fórum,

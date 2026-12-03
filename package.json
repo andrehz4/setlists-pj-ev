@@ -41,6 +41,7 @@
     "test": "node --test \"scripts/**/*.test.mjs\" \"mock-ig/*.test.mjs\" \"colab/*.test.mjs\"",
     "carrossel:novo": "node scripts/publish/carrossel/novo.mjs",
     "carrossel:ver": "node scripts/publish/carrossel/ver.mjs",
+    "historia:nova": "node scripts/publish/carrossel/hard-to-imagine/novo.mjs",
     "carrossel:subir": "node scripts/publish/carrossel/subir.mjs",
     "fontes:mac": "mkdir -p ~/Library/Fonts && cp -n media/fonts/*.ttf ~/Library/Fonts/ ; echo fontes do projeto em ~/Library/Fonts"
   },

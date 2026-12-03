@@ -7,6 +7,8 @@ Do tema ao post no Instagram e no Facebook. Dois jeitos de montar, um jeito só 
 | **Peças** (`pecas.mjs`), o padrão | história com fotos e fontes | `montana-grind` (capa pelas peças), `rodman-black` (molde de origem) |
 | **Modelo do Claude Design** (`media/carrossel/ranking/modelo.html`) | dados, barras, ranking | `eddie-ranking-solo` |
 
+História real de fã (quadro **Hard to Imagine**): molde próprio, `npm run historia:nova`, guia em `hard-to-imagine/README.md`.
+
 Fora daqui: o carrossel diário de notícias (`scripts/publish/feed/`) e o Show da Semana (`../show-da-semana/`).
 
 ## Carrossel novo, passo a passo
