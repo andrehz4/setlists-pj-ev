@@ -1,4 +1,4 @@
-import { C, MIOLO } from "./tempo.js";
+import { C, MIOLO, VOZ } from "./tempo.js";
 // Títulos e etiquetas presas às peças 3D.
 const $ = (id) => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
 const r = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), sai = (x) => 1 - (1 - x) ** 3, z = (o, d = 0) => o.position.z + d;
@@ -29,10 +29,10 @@ function bloco(id, t, a, b) {
 const LINHAS = [...document.querySelectorAll("#dados .ln")];
 export function textos(t, m, projeta, P) {
   bloco("t0", m, C.dados + 0.1, C.abre3d - 0.8); bloco("t1", m, C.abre3d + 0.3, C.bandeira - 0.5); bloco("t2", m, C.ev - 0.1, C.estrelas - 0.25);
-  bloco("t3", m, C.estrelas + 0.15, 99); bloco("t4", m, C.pau, 99); bloco("t5", m, C.fim + 1.3, 99);
+  bloco("t3", m, C.estrelas + 0.15, 99); bloco("t4", m, C.pau, 99); bloco("t5", m, C.titulo, 99);
   for (const [id, a, b] of [["t3", 0, C.foto], ["t4", C.pau, C.estojo], ["t5", C.fim, MIOLO]]) if (m < a || m >= b) $(id).style.opacity = 0;
   const fora = 1 - r(m, C.abre3d - 0.8, C.abre3d - 0.5);
-  LINHAS.forEach((l, i) => { const e = sai(r(m, C.dados + 0.9 + i * 0.9, C.dados + 1.4 + i * 0.9)); l.style.opacity = e * fora; l.style.transform = `translateX(${(1 - e) * -60}px)`; });
+  LINHAS.forEach((l, i) => { const a = [VOZ.ano, VOZ.holo, VOZ.p90][i], e = sai(r(m, a, a + 0.5)); l.style.opacity = e * fora; l.style.transform = `translateX(${(1 - e) * -60}px)`; });
   $("aviso").style.opacity = r(m, C.dados + 0.5, C.dados + 0.9) * fora;
   $("veu").style.opacity = m > C.ev - 0.2 && m < C.estojo ? 1 : 0;
   ETIQ.forEach(([, a, b, anc, [x, y]], i) => {

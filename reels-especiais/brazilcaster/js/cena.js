@@ -6,7 +6,7 @@ import { corpo, escudo, simbolo } from "./corpo.js";
 import { braco, escala, tensor, tarraxas } from "./braco.js";
 import { captador, ponte, controles, placa, cordas } from "./ferragens.js";
 import { textos } from "./textos.js";
-import { ABRE, C } from "./tempo.js";
+import { ABRE, C, MIOLO } from "./tempo.js";
 
 const L = 1080, A = 1920;
 const rampa = (t, a, b) => THREE.MathUtils.clamp((t - a) / (b - a), 0, 1);
@@ -44,7 +44,8 @@ const ABRE3D = { cordas: [0, 0, 13, 0], ponte: [0, 0, 10, 0.08], simbolo: [0, 0,
 const z0 = { escala: 0.02, tensor: -0.15, escudo: 0.01, simbolo: 0.01 };
 const FECHA = 14.2;
 // Miolo -> relógio 3D: [m inicial, m final, t inicial, t final]
-const RELOGIO = [[C.abre3d, C.bandeira, 0, 6.7], [C.ev, C.estrelas, 7.4, 9.0], [C.estrelas, C.foto, 9.0, 11.5], [C.pau, C.estojo, 12.2, 14.1], [C.fim, 38.4, 14.1, 18]];
+const RELOGIO = [[C.abre3d, C.explode, 0, 1.7], [C.explode, C.bandeira, 1.7, 6.7], [C.ev, C.estrelas, 7.4, 9.0], [C.estrelas, C.foto, 9.0, 11.5], [C.pau, C.estojo, 12.2, 14.1],
+  [C.fim, C.titulo, 14.1, 16.0], [C.titulo, MIOLO, 16.0, 18]];
 const relogio = (m) => { const k = RELOGIO.findLast((r) => m >= r[0]); return k ? k[2] + (k[3] - k[2]) * rampa(m, k[0], k[1]) : 0; };
 
 // Câmera: tempo, alvo xyz, giro, altura, distância; "l" = passeio lento e constante até o próximo ponto

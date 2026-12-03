@@ -1,9 +1,14 @@
 # Brazilcaster por dentro
 
 POC vertical para mandar ao Sérgio Vedder. **NÃO publicado; só postar com o ok dele.**
+- **v3 (atual): `renders/brazilcaster-v3.mp4` (77,2 s), com narração da Ana Alice** entre as falas do Sérgio; `-v3-celular.mp4` é a leve.
 - v1: `renders/brazilcaster.mp4` (18 s). v2: `renders/brazilcaster-v2.mp4` (48,4 s) e `-v2-celular.mp4` (leve). Renders fora do git.
 
-## Roteiro da v2
+## Narração
+Textos em `ferramentas/falas.mjs`, gravação em `ferramentas/voz.mjs` (conta paga, cache em `assets/voz/`, fora do git). Início de cada fala e
+cortes em `js/tempo.js`. Mudou um dado: trocar a fala e o texto da tela, gravar, ajustar `VOZ` e `C`, som.mjs, render.
+
+## Roteiro da v2 e da v3
 Cartão do Sérgio (5 s), Eddie tocando, a Telecaster original em preto com os dados, giro que troca para a Brazilcaster, vista explodida,
 bandeira e close do escudo, símbolo EV, estrelas, foto e pau-brasil, estojo, montagem final, cartão do Sérgio (5 s). Cortes em `js/tempo.js`.
 
@@ -11,7 +16,7 @@ bandeira e close do escudo, símbolo EV, estrelas, foto e pau-brasil, estojo, mo
 1. `node ferramentas/tempos.mjs <segundos da abertura> <segundos do fechamento>`.
 2. Vídeo dele: em `index.html`, trocar a div `sergio-abre` (e `sergio-fim`) por `<video class="clip real" muted playsinline>` com os mesmos
    `data-*`, mais um `<audio>` com `id` para a voz. Só áudio: manter o cartão, mudar o texto e acrescentar o `<audio>`.
-3. `node ferramentas/som.mjs` e `npx hyperframes@0.8.114 render --output renders/brazilcaster-v2.mp4 --fps 30`.
+3. `node ferramentas/som.mjs` e `npx hyperframes@0.8.114 render --output renders/brazilcaster-v4.mp4 --fps 30`.
 
 ## Dados da guitarra ORIGINAL do Eddie (nunca apresentar como da Brazilcaster)
 | Na tela | Fontes |
