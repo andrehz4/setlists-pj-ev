@@ -29,7 +29,7 @@ const BLOCOS = {
     await b.gravar(); await dorme(500); await b.rola('scrollY + 2600', 130, 35); await dorme(800); },
   async abre() { await b.ir(SITE); await dorme(5000); await b.gravar(); await dorme(1200);
     await b.toca('a.tab[href="/agenda/"]', 'aba'); b.marca('abriu'); await dorme(3500); },
-  async proximo() { await agenda(); await b.gravar(); await dorme(1200); await ancora('.ag-prox a', 'proximo'); await dorme(2500); },
+  async proximo() { await agenda(); await b.rola('scrollY + 260', 6); await dorme(500); await b.gravar(); await dorme(1200); await ancora('.ag-prox a', 'proximo'); await dorme(2500); },
   async estado() { await agenda(); await b.rola(ate(`document.querySelector('.ag-filtro')`, 130), 6); await dorme(500); await b.gravar(); await dorme(1200);
     await b.toca('label[for="ag-uf-MG"]', 'MG'); b.marca('filtrou'); await dorme(1200); await b.rola('scrollY + 320', 40); await dorme(1500); },
   async show() { await agenda(); await b.rola(ate(FOFINHO, 330), 6); await dorme(500); await caixas(FOFINHO, ['.ag-show-banda', '.ag-casa', '.ag-cidade', '.ag-tag--hora', '.ag-post']); await b.gravar(); await dorme(2500); },
