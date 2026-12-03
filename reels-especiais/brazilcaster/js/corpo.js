@@ -1,0 +1,54 @@
+// Corpo da Brazilcaster: frente verde com glitter, filete claro, laterais e fundo de pau-brasil. Escudo e símbolo EV.
+import * as THREE from "three";
+import { M, malha, grupo, curva, forma, retangulo, bloco, cil } from "./base.js";
+
+const CORPO = curva([[1.15, 9.3], [1.5, 8.3], [2.4, 7.6], [3.4, 8.0], [4.2, 9.2], [5.0, 9.6], [5.6, 8.9], [5.5, 7.3], [4.85, 5.3], [4.5, 3.5], [4.85, 1.5], [5.75, -0.6], [6.3, -2.5],
+  [6.0, -4.4], [4.6, -5.75], [1.8, -6.1], [-1.8, -6.1], [-4.6, -5.75], [-6.0, -4.4], [-6.3, -2.4], [-5.8, -0.4], [-4.9, 1.7], [-4.55, 3.7], [-4.85, 5.8], [-5.5, 7.7], [-5.5, 9.1],
+  [-4.7, 10.0], [-3.2, 10.1], [-1.9, 9.75], [-1.15, 9.8]], 340);
+const ESP = 1.75, REC = 0.7;
+const furos = () => [retangulo(3.3, 1.35, 0.2, 0, 5.95), retangulo(2.9, 0.75, 0.2, 0, 1.45, 0.17), retangulo(0.9, 5.4, 0.3, 3.35, -1.2), retangulo(2.2, 2.3, 0.12, 0, 8.45)];
+
+function glitter() { // flocos com cor e inclinação próprias: cada um brilha num ângulo
+  const N = 1024, cor = new Uint8Array(N * N * 4), nor = new Uint8Array(N * N * 4);
+  let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let y = 0; y < N; y += 4) for (let x = 0; x < N; x += 4) {
+    const b = r(), k = b > 0.93 ? 1.9 : 0.6 + b * 0.55, nx = (r() - 0.5) * 120, ny = (r() - 0.5) * 120;
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
+      const p = ((y + j) * N + x + i) * 4;
+      cor.set([6 * k, Math.min(255, 112 * k), 44 * k, 255], p); nor.set([128 + nx, 128 + ny, 225, 255], p);
+    }
+  }
+  const tex = (d, srgb) => { const t = new THREE.DataTexture(d, N, N); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(0.11, 0.11);
+    t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
+  return new THREE.MeshPhysicalMaterial({ map: tex(cor, true), normalMap: tex(nor), metalness: 0.55, roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.06 });
+}
+function pauBrasil() {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 512; const x = c.getContext("2d");
+  x.fillStyle = "#b23c14"; x.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 150; i++) { x.fillStyle = `rgba(${i % 3 ? "70,14,4" : "226,112,44"},${0.08 + 0.34 * Math.abs(Math.sin(i * 7.7))})`; x.fillRect(0, (i * 197) % 512, 512, 1 + 5 * Math.abs(Math.sin(i * 3.3))); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(0.1, 0.45); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.3 });
+}
+export function corpo() {
+  const pau = pauBrasil(), verde = glitter(), vazada = () => { const f = forma(CORPO); f.holes.push(...furos().map((p) => new THREE.Path(p))); return f; };
+  return grupo(malha(bloco(forma(CORPO), ESP - REC, 0.05), pau, 0, 0, -ESP), malha(bloco(vazada(), REC - 0.2, 0.001), pau, 0, 0, -REC),
+    malha(bloco(vazada(), 0.08, 0.001), M.branco, 0, 0, -0.2), malha(bloco(vazada(), 0.12, 0.04), verde, 0, 0, -0.12),
+    malha(new THREE.ShapeGeometry(furos().map(forma)), M.miolo, 0, 0, -REC + 0.01));
+}
+export const ouro = new THREE.MeshStandardMaterial({ color: 0xffcc4d, metalness: 0.72, roughness: 0.2, envMapIntensity: 1.8 });
+export function escudo() {
+  const f = forma(curva([[1.16, 7.45], [1.75, 7.35], [2.5, 7.05], [3.4, 7.4], [4.2, 8.4], [4.85, 8.6], [4.95, 7.4], [4.3, 5.5], [3.95, 3.7], [3.8, 2.4], [2.9, 2.2], [0, 2.5], [-3.0, 2.6], [-3.5, 2.75],
+    [-3.95, 4.4], [-3.75, 6.3], [-2.7, 7.7], [-1.5, 8.2], [-1.17, 8.1], [-1.16, 7.45]], 320));
+  f.holes.push(new THREE.Path(retangulo(3.3, 1.35, 0.2, 0, 5.95)));
+  const g = grupo(malha(bloco(f, 0.1, 0.03), ouro));
+  for (const [x, y] of [[-3.2, 3.0], [-3.6, 5.4], [-2.0, 7.7], [4.55, 8.2], [4.0, 5.4], [3.5, 2.6], [2.0, 6.95]]) g.add(malha(cil(0.11, 0.05, 20, 0.08), M.cromo, x, y, 0.1));
+  return g;
+}
+export function simbolo() { // anel azul com as letras EV, desenho simplificado do que aparece nas fotos
+  const azul = new THREE.MeshPhysicalMaterial({ color: 0x123fc4, roughness: 0.25, clearcoat: 1 });
+  const V = (a) => a.map(([x, y]) => new THREE.Vector2(x, y)), anel = forma(new THREE.Path().absarc(0, 0, 0.98, 0, Math.PI * 2).getPoints(60));
+  anel.holes.push(new THREE.Path(new THREE.Path().absarc(0, 0, 0.8, 0, Math.PI * 2).getPoints(60)));
+  const e = V([[-0.62, 0.42], [0.0, 0.42], [0.0, 0.2], [-0.36, 0.2], [-0.36, 0.1], [-0.06, 0.1], [-0.06, -0.1], [-0.36, -0.1], [-0.36, -0.2], [0.0, -0.2], [0.0, -0.42], [-0.62, -0.42]]);
+  const v = V([[0.04, 0.42], [0.28, 0.42], [0.37, -0.02], [0.46, 0.42], [0.7, 0.42], [0.48, -0.42], [0.26, -0.42]]);
+  return grupo(...[anel, forma(e), forma(v)].map((f) => malha(bloco(f, 0.06, 0.015), azul, 0, 3.95, 0.1)));
+}

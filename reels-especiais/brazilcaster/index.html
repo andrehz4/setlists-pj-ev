@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Brazilcaster por dentro</title>
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/" } }
+    </script>
+    <style>
+      @font-face { font-family: "BS"; src: url("fonts/f2.ttf"); font-weight: 900; }
+      @font-face { font-family: "IS"; src: url("fonts/f5.ttf"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #efe4c8; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "IS", sans-serif; font-weight: 700; color: #17130f; }
+      #fundo { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 52%, #fbf5e4, #e6d6ae 95%); }
+      #tres, svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+      #veu { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; opacity: 0; background: linear-gradient(#ebdcb7 0 470px, rgba(235,220,183,0)); }
+      #linhas line { stroke: #0b6b35; stroke-width: 4; } #linhas circle { fill: #0b6b35; stroke: #fff; stroke-width: 4; }
+      .etq { position: absolute; left: 0; top: 0; background: #0b6b35; color: #fff; font-size: 38px; line-height: 1; padding: 14px 22px; border-radius: 8px; white-space: nowrap; }
+      .tit { position: absolute; left: 70px; right: 70px; top: 150px; }
+      .tit .k { font-size: 34px; letter-spacing: .06em; text-transform: uppercase; color: #0b6b35; }
+      .masc { overflow: hidden; } .sobe { display: block; }
+      .tit .g { font: 900 132px/1 "BS"; text-transform: uppercase; white-space: nowrap; }
+      .fio { height: 7px; width: 560px; margin-top: 16px; background: #0b6b35; transform-origin: 0 50%; }
+      .tit .p { font-size: 42px; line-height: 1.25; margin-top: 22px; }
+      #t5 { text-align: center; } #t5 .g { font-size: 92px; } #t5 .p { margin-top: 8px; font-size: 38px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="brazilcaster" data-start="0" data-duration="18" data-width="1080" data-height="1920">
+      <div id="fundo"></div>
+      <canvas id="tres" width="1080" height="1920"></canvas>
+      <div id="veu"></div>
+      <svg id="linhas" viewBox="0 0 1080 1920"></svg>
+      <div id="etiquetas"></div>
+      <div class="tit" id="t1"><div class="masc"><span class="sobe k">A guitarra brasileira do Eddie</span></div><div class="masc"><span class="sobe g">Brazilcaster</span></div><div class="fio"></div></div>
+      <div class="tit" id="t2"><div class="masc"><span class="sobe k">Verde, dourado e azul</span></div><div class="masc"><span class="sobe g">A bandeira</span></div><div class="fio"></div><div class="masc"><span class="sobe p">O dourado é o escudo. O azul é o símbolo EV.</span></div></div>
+      <div class="tit" id="t3"><div class="masc"><span class="sobe k">No lugar das bolinhas</span></div><div class="masc"><span class="sobe g">Estrelas</span></div><div class="fio"></div><div class="masc"><span class="sobe p">São as estrelas dos estados brasileiros.</span></div></div>
+      <div class="tit" id="t4"><div class="masc"><span class="sobe k">A madeira</span></div><div class="masc"><span class="sobe g">Pau-brasil</span></div><div class="fio"></div><div class="masc"><span class="sobe p">Um pedaço de 40 anos que o Sérgio achou numa madeireira.</span></div></div>
+      <div class="tit" id="t5"><div class="masc"><span class="sobe k">Um presente de fã, em 2015</span></div><div class="masc"><span class="sobe g">Feita por Sérgio Vedder</span></div><div class="masc"><span class="sobe p">com amigos luthiers · @sergiovedder</span></div></div>
+      <audio id="som" src="assets/mix.wav" data-start="0" data-duration="18" data-track-index="9" data-volume="1"></audio>
+    </div>
+    <script type="module" src="js/cena.js"></script>
+  </body>
+</html>
