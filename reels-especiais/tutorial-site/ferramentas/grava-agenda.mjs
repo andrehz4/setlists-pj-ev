@@ -22,7 +22,7 @@ const caixas = async (el, sels) => console.log('caixas', await b.ev(`JSON.string
 // Link de âncora: o pulo do navegador é seco; desliza até o mesmo ponto, como um dedo faria.
 const ancora = async (sel, rotulo, passos = 22) => {
   const alvo = await b.ev(`(() => { const a = document.querySelector('${sel}'); a.addEventListener('click', (e) => e.preventDefault(), { once: true }); return a.getAttribute('href').slice(1); })()`);
-  await b.toca(sel, rotulo); await dorme(150); await b.rola(ate(`document.getElementById('${alvo}')`, 70), passos, 30); b.marca('chegou'); };
+  await b.toca(sel, rotulo); await dorme(150); await b.rola(ate(`document.getElementById('${alvo}')`, 72), passos, 30); b.marca('chegou'); };
 
 const BLOCOS = {
   async lista() { await agenda(); await b.rola(ate(`document.querySelector('#ag-2026-12-03')`, 120), 6); await dorme(500);

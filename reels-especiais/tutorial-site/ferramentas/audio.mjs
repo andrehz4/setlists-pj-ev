@@ -34,7 +34,7 @@ const n = fc.length;
 const ini = notas.length ? cenas[1].ini - 0.2 : 0;
 const cala = [...notas.slice(1).map((t) => [t - 0.1, t + BOOT - 0.3]), ...site.map((x) => [x.em, x.em + x.tam - 0.2])].map(([a, z]) => `between(t,${a.toFixed(2)},${z.toFixed(2)})`).join('+');
 ins.push('-stream_loop', '-1', '-t', String(Math.ceil(total)), '-i', TRILHA, '-i', SAI + 'voz.wav');
-fc.push(`[${n}:a]${EST},atrim=0:${total - ini},asetpts=PTS-STARTPTS,afade=t=in:d=0.6,adelay=${ms(ini)}:all=1,volume=0.30,volume=0:enable='${cala}'[m]`,
+fc.push(`[${n}:a]${EST},atrim=0:${total - ini},asetpts=PTS-STARTPTS,afade=t=in:d=0.6,adelay=${ms(ini)}:all=1,volume=0.30${cala ? `,volume=0:enable='${cala}'` : ''}[m]`,
   `[${n + 1}:a]${EST},asplit[voz][sc]`, '[m][sc]sidechaincompress=threshold=0.02:ratio=8:attack=30:release=450[d]',
   `[d]afade=t=out:st=${(total - 2.5).toFixed(2)}:d=2.4[tr]`,
   Array.from({ length: n }, (_, i) => `[s${i}]`).join('') + `[voz][tr]amix=inputs=${n + 2}:normalize=0:duration=longest,apad=whole_dur=${total},atrim=0:${total},alimiter=limit=0.89:level=0[o]`);
