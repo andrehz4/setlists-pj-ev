@@ -1,0 +1,11 @@
+{
+  "runAt": "2026-12-03T03:09Z",
+  "marco": "00:00 BRT",
+  "pendingTotal": 2,
+  "distribution": { "midia": 1, "community-digest": 0, "community-spotlight": 0, "shop": 0, "pjcom-news": 1 },
+  "approved": [],
+  "skipped": [
+    { "id": "ab85ebb446", "title": "Dividend yield: como interpretar indicador", "reason": "sem menção a PJ (economia)" },
+    { "id": "8348b282b6", "title": "ICE Out Now!", "reason": "texto vazio (só aviso de newsletter; pearljam.com bloqueado no proxy da routine)" }
+  ]
+}
