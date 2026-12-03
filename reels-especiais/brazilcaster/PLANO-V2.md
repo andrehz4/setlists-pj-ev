@@ -1,4 +1,4 @@
-# Brazilcaster, versão 2 (pedido do Andre em 03/12/2026)
+# Brazilcaster, versão 2 (pedido do Andre em 03/12/2026). EXECUTADO em 03/12/2026, ver README.md
 
 POC para mandar ao Sérgio Vedder. Ele grava abertura e fechamento, confere os dados, a gente ajusta e posta. Nada publicado até lá.
 

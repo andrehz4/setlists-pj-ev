@@ -39,7 +39,7 @@ function nome() { // logotipo pequeno na mão, escrito ao longo dela
   x.strokeText("BRAZILCASTER", 20, 104, 984); x.fillStyle = "#0a4a22"; x.fillText("BRAZILCASTER", 20, 104, 984);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   const m = malha(new THREE.PlaneGeometry(3.6, 0.7), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.4 }), 0.35, 29.6, -0.04);
-  m.rotation.z = Math.PI / 2; m.castShadow = false; return m;
+  m.rotation.z = Math.PI / 2; m.castShadow = false; m.userData.so = "br"; return m;
 }
 export function escala() {
   const w0 = larg(Y0) / 2, w1 = larg(Y1) / 2;
@@ -47,7 +47,9 @@ export function escala() {
   const casa = (n) => Y1 - 25.5 * (1 - 2 ** (-n / 12));
   for (let n = 1; n <= 21; n++) g.add(vareta([-larg(casa(n)) / 2, casa(n), 0.22], [larg(casa(n)) / 2, casa(n), 0.22], 0.045, M.cromo));
   for (const n of [3, 5, 7, 9, 12, 15, 17, 19, 21]) for (const x of n === 12 ? [-0.45, 0.45] : [0])
-    g.add(malha(bloco(estrela(n > 12 ? 0.24 : 0.34), 0.03, 0.004), M.branco, x, (casa(n) + casa(n - 1)) / 2, 0.205));
+    for (const [so, geo] of [["br", bloco(estrela(n > 12 ? 0.24 : 0.34), 0.03, 0.004)], ["orig", cil(0.125, 0.03)]]) {
+      const m = malha(geo, M.branco, x, (casa(n) + casa(n - 1)) / 2, 0.205); m.userData.so = so; g.add(m);
+    }
   g.add(malha(bloco(forma(retangulo(1.68, 0.15, 0.03, 0, Y1 + 0.06)), 0.34, 0.03), M.branco));
   return g;
 }

@@ -17,6 +17,8 @@ export function malha(geo, mat, x = 0, y = 0, z = 0) {
   m.position.set(x, y, z); m.castShadow = m.receiveShadow = true;
   return m;
 }
+// Guarda o material da versão "original" (a Telecaster do Eddie) para a troca feita em cena.js
+export const original = (m, mat) => { m.userData.mats = [m.material, mat]; return m; };
 export const grupo = (...f) => { const g = new THREE.Group(); g.add(...f); return g; };
 export const curva = (pts, n = 260, tensao = 0.5) =>
   new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), true, "centripetal", tensao)
