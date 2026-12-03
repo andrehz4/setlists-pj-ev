@@ -31,8 +31,9 @@ Validar mudança no pipeline = `npm test` + `node mock-ig/run.mjs feed` com iten
   repo, domínio, link de notícia, Graph API, URL do fórum, caminhos de estado.
 - `scripts/publish/`: tudo que publica (README lá, com o mapa das subpastas `feed/`, `fila/`, `ig/`, `slide/`, `story/`,
   `reel/`, `routine/`). Arquivos que eram gigantes viraram fachada (mesma API) ou roteiro curto.
-- `scripts/publish/carrossel/`: modelo de carrossel de dados do Claude Design (`media/carrossel/ranking/`), paletas
-  trocáveis e render em JPG pelo Chrome headless (README lá). Conteúdo e fotos de cada post ficam fora do git.
+- `scripts/publish/carrossel/`: módulo de carrossel especial, do tema ao post. **Carrossel novo começa pelo README de lá**:
+  `npm run carrossel:novo`, `carrossel:ver`, `carrossel:subir` (nenhum deles posta; quem posta é o TriggerAll).
+  Peças prontas, paletas e o modelo de dados do Claude Design. Fotos de cada post ficam fora do git.
 - `scripts/publish/show-da-semana/`: série de carrossel "Show #N" (um show por post: pôster, história com fonte,
   setlist show/bis, fecho). Regras pra IA e ritmo no README de lá; fontes e coletores (pôsteres do pearljam.com, Fanviews do fórum,
   setlist.fm) no `FONTES.md`; fichas em `media/show-da-semana/fichas/`.

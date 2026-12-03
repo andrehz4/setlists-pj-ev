@@ -1,38 +1,63 @@
-# Carrossel de dados (modelo do Claude Design)
+# Módulo de carrossel
 
-Modelo de carrossel 1080x1350 desenhado no Claude Design em 16/11/2026 (ranking do Eddie solo, post de 17/11).
-Reaproveitável: troca o conteúdo no HTML e a cor por paleta.
+Do tema ao post no Instagram e no Facebook. Dois jeitos de montar, um jeito só de publicar.
 
-- Modelo: `media/carrossel/ranking/modelo.html` + `support.js` (runtime do Design, NÃO editar; sem ele as barras
-  dos slides 2 e 3 e as marcações do slide 7 somem). Cores ficam em variáveis no `:root`:
-  `--destaque`, `--fundo`, `--alerta`, `--papel`, `--papel2`, `--claro`.
-- Paletas prontas: `paletas.mjs` (`amarelo` é a original; `laranja`, `vermelho`, `verde`, `azul`, `rosa`).
-- Render: `render.mjs` abre cada `data-screen-label` no Chrome headless e salva `01.jpg ... 10.jpg`.
+| Jeito | Quando | Exemplos em `reels-especiais/` |
+|---|---|---|
+| **Peças** (`pecas.mjs`), o padrão | história com fotos e fontes | `montana-grind` (capa pelas peças), `rodman-black` (molde de origem) |
+| **Modelo do Claude Design** (`media/carrossel/ranking/modelo.html`) | dados, barras, ranking | `eddie-ranking-solo` |
 
-## Usar de novo
+Fora daqui: o carrossel diário de notícias (`scripts/publish/feed/`) e o Show da Semana (`../show-da-semana/`).
 
-1. Copiar `media/carrossel/ranking/modelo.html` e `support.js` para uma pasta FORA do git
-   (ex.: `reels-especiais/<tema>/design/`) e pôr as fotos em `uploads/` ao lado (o modelo aponta para
-   `uploads/foto-capa-eddie-setlist.png`, `uploads/selo-smufdpj.jpg` e `uploads/ev-commons-*.jpg`).
-2. Trocar textos, números e nomes de foto no HTML copiado (dados das barras ficam no `<script type="text/x-dc">`
-   no fim do arquivo).
-3. Gerar:
-   ```
-   node scripts/publish/carrossel/render.mjs <pasta>/modelo.html <pasta>/saida azul
-   node scripts/publish/carrossel/render.mjs <pasta>/modelo.html <pasta>/saida '{"destaque":"#00C2A8"}'
-   ```
-   Paleta parcial completa o resto com a amarela. Cor inválida derruba (de propósito).
+## Carrossel novo, passo a passo
 
-Para mudar o layout, mandar o HTML de volta ao Claude Design (Share > Project HTML > Project archive traz o zip).
-Fotos de terceiros e as imagens finais nunca entram no git (repo público).
-Precisa do Google Chrome (`CHROME_BIN` troca o caminho) e de internet (fontes do Google Fonts).
+1. **Criar:** `npm run carrossel:novo -- meu-tema azul` (paletas: amarelo, laranja, vermelho, verde, azul, rosa).
+   Nasce `reels-especiais/meu-tema/` com `gera.mjs`, `legenda.txt`, selo e `.gitignore` (imagens nunca entram no git).
+2. **Pesquisar:** ver o que o site já publicou (`media/news/items/`), depois a fonte original. Cada número e cada fala
+   precisa de fonte lida. O que só foi anunciado se escreve "foi programado"; o que não confirmou fica fora.
+3. **Imagens** em `design/uploads/`: material oficial (trailer com `yt-dlp`, quadro com `ffmpeg -ss`), Wikimedia Commons com
+   licença, ou foto própria. Foto de agência (AP, Getty) não. Só escrever o nome da pessoa ou do lugar na foto se a
+   origem disser quem ou onde é. Crédito no slide e na legenda.
+4. **Escrever os slides** no `gera.mjs` com as peças abaixo. De 2 a 10 slides.
+5. **Ver:** `npm run carrossel:ver -- meu-tema azul` gera, renderiza em `saida/` e abre. Olhar slide por slide: título em
+   cima da foto, texto no rodapé, rosto cortado, crédito faltando.
+6. **Legenda** em `legenda.txt`: PT-BR, sem travessão, até 2200 caracteres, créditos, fontes e uma pergunta no fim.
+7. **Aprovação do Andre** (slides e legenda). Sem o ok dele, para aqui.
+8. **Subir:** `npm run carrossel:subir -- meu-tema "03/12 15:30 BRT"` manda pro R2, confere byte a byte e escreve o
+   `publicar.json`. Não posta. Mudou um slide depois? Roda de novo: ele usa pasta nova (`-v2`), porque o Cloudflare
+   guarda a imagem antiga por horas. O agendamento continua valendo, porque aponta pra pasta do repo.
+9. **Commit e push** (o workflow lê da main) e **teste seco:**
+   `gh workflow run publish-reel-especial.yml -f pasta=meu-tema -f dry-run=true`. O log tem que dizer `[especial] meu-tema: N imagens`.
+10. **Agendar** no TriggerAll (https://triggerall.vercel.app, "Nova Trigger", pelo navegador): GitHub Action, `andrehz4`,
+    `setlists-pj-ev`, `publish-reel-especial.yml`, `main`, variável Railway `GITHUB_ACTION`, inputs `{"pasta": "meu-tema"}`,
+    cron em UTC (BRT + 3 h; 03/12 15:30 = `30 18 3 12 *`). **Nunca "Disparar agora" com a pasta certa: posta na hora.**
+    Receita completa: `/Users/andrehz/Documents/Githubhz/fabrica-quiz/docs/AGENDAR-PUBLICACAO.md`.
+11. **Conferir depois:** `publicado` aparece no `publicar.json` e chega aviso no Telegram. Não posta duas vezes.
 
-## Publicar agendado (carrossel especial)
+## Peças (`pecas.mjs`)
 
-1. Subir os JPGs para a pasta `especiais/` do R2 (essa não apaga sozinha; `reels/` apaga em 3 dias):
-   `npx wrangler r2 object put smufdpj-midia/especiais/<pasta>/01.jpg --file 01.jpg --content-type image/jpeg --remote`
-2. Criar `reels-especiais/<pasta>/publicar.json` com `imagens` (2 a 10 links, na ordem) e `legenda`.
-3. Mesmo workflow do reel especial (`publish-reel-especial.yml`, input `pasta`), disparado pelo TriggerAll. O
-   `scripts/publish/reel/especial.mjs` vê `imagens` e chama `especial.mjs` daqui: confere cada link, publica o
-   carrossel no IG, espelha álbum no FB, grava `publicado` (não posta duas vezes) e avisa no Telegram.
-Receita do TriggerAll: `/Users/andrehz/Documents/Githubhz/fabrica-quiz/docs/AGENDAR-PUBLICACAO.md`.
+`capaCheia` (capa de impacto), `slide`, `pagina`, e pro corpo: `em(top, html)`, `foto(arq, larg, alt, giro)`, `texto`,
+`titulo`, `grande`, `aspas`, `caixa`, `tag`, `linha`.
+
+- **Capa:** uma imagem só, de borda a borda, com ação ou rosto, e título de 3 linhas. Foto pequena emoldurada de gente de
+  costas foi reprovada (Montana Grind, 02/12/2026). `pos` escolhe o recorte; `altura` menor dá menos zoom. Mostrar 2 opções.
+- **Título do slide:** uma linha, até uns 18 caracteres em 124 px. Com duas, entra na foto.
+- **Tema sensível:** nunca citar método; fechar com o CVV (188). Ver `rodman-black`.
+
+## Arquivos
+
+| Arquivo | Papel |
+|---|---|
+| `novo.mjs`, `ver.mjs`, `subir.mjs` | Os três comandos. |
+| `pecas.mjs` | Peças de HTML. |
+| `paletas.mjs` | Cores (`--destaque`, `--fundo`, `--alerta`, `--papel`, `--papel2`, `--claro`). Cor inválida derruba. |
+| `render.mjs` | Cada `data-screen-label` vira um JPG 1080x1350 pelo Chrome (`CHROME_BIN` troca o caminho). Tenta 3 vezes: com o Mac cheio o Chrome às vezes cai ao fechar. |
+| `especial.mjs` | Publica no IG e espelha no FB. Chamado por `scripts/publish/reel/especial.mjs` quando o `publicar.json` traz `imagens`. |
+
+## Modelo do Claude Design (dados e barras)
+
+Copiar `media/carrossel/ranking/modelo.html` e `support.js` (runtime do Design, NÃO editar) pra `reels-especiais/<tema>/design/`,
+trocar textos e fotos (dados das barras no `<script type="text/x-dc">` do fim) e renderizar com
+`node scripts/publish/carrossel/render.mjs <pasta>/modelo.html <pasta>/saida azul`. A paleta também aceita JSON parcial:
+`'{"destaque":"#00E5FF"}'`. Daí em diante, passos 5 a 11. Mudar o layout: devolver o HTML ao Claude Design.
+Precisa do Google Chrome e de internet (fontes do Google Fonts).

@@ -4,6 +4,7 @@
 // Super Rádio Tupi, shop.pearljam.com, JustWatch (29/11/2026). Uso: node reels-especiais/montana-grind/gera.mjs && \
 //   node scripts/publish/carrossel/render.mjs reels-especiais/montana-grind/design/carrossel.html reels-especiais/montana-grind/saida azul
 import fs from "node:fs";
+import { capaCheia } from "../../scripts/publish/carrossel/pecas.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -33,20 +34,15 @@ const slide = (n, t, ttl, corpo, fonte, tam = 124) => slides.push(`<div data-scr
 const em = (top, html, extra = "left:72px;right:72px;") => `<div style="position:absolute;top:${top}px;${extra}">${html}</div>`;
 const ano = (t) => `<div style="${BS}font-size:84px;line-height:1;${D}">${t}</div>`;
 
-slides.push(`<div data-screen-label="slide-01" style="${fundo}">
-  ${em(60, tag("MONTANA GRIND"))}${em(140, foto("capa.jpg", 936, 526, -1.5), "left:60px;")}
-  ${em(745, `<div style="${BS}font-size:112px;line-height:.87;text-transform:uppercase;letter-spacing:-2px;">Um brasileiro filmou por 11 anos as pistas do <span style="${D}">Jeff Ament</span></div>`, "left:64px;right:64px;")}
-  ${em(1150, texto("Pista de skate onde não tinha nada. E a trilha é do baixista do Pearl Jam.", 32), "left:64px;right:64px;")}
-  <div style="position:absolute;bottom:54px;left:64px;font-size:20px;font-weight:700;color:rgba(255,255,255,.7);">Imagem: Montana Grind / Time Riding Productions</div>
-  <div style="position:absolute;bottom:42px;right:64px;${BS}font-size:44px;${D}letter-spacing:2px;">ARRASTA →</div>
-</div>`);
+slides.push(capaCheia({ arq: "capa-jeff.jpg", pos: "0% 50%", chapeu: "MONTANA GRIND", credito: "Imagem: Montana Grind / Time Riding Productions",
+  titulo: `11 anos filmando as pistas do <span style="${D}white-space:nowrap;">Jeff Ament</span>`, apoio: "O diretor é brasileiro. A trilha é do próprio Jeff." }));
 
 slide(2, "O FILME", "67 minutos, 11 anos", em(350, foto("poster.jpg", 420, 622, -2), "left:72px;")
   + em(350, texto("Danilo dos Reis, o Dan Reis, é brasileiro. Dirigiu, filmou e montou o documentário.", 38) + linha
   + texto("Gravou de 2014 a 2025, em mais de 30 pistas e comunidades de Montana, nos Estados Unidos.", 38) + linha
   + texto("O assunto é o que uma pista de skate faz por cidade pequena e reserva indígena.", 38), "left:560px;right:72px;"), "Fontes: montanagrind.com, Tupi");
 
-slide(3, "DE ONDE VEM", "Menino de Big Sandy", em(310, foto("jeff.jpg", 912, 450, 1.2), "left:72px;")
+slide(3, "DE ONDE VEM", "Menino de Big Sandy", em(310, foto("volante.jpg", 912, 450, 1.2), "left:72px;")
   + em(830, texto("O Jeff cresceu numa cidade de Montana que tem 605 moradores no censo de 2020. Via as manobras na revista Skateboarder e treinava nas rampas que o pai, George, ajudava a construir.", 36) + linha
   + texto("“Ele me deu uma habilidade pra vida”, diz o Jeff sobre o pai.", 36)), "Fontes: AP, Flathead Beacon · Imagem: Montana Grind", 118);
 
