@@ -1,0 +1,12 @@
+{
+  "runAt": "2026-12-03T21:00Z",
+  "marco": "18:00 BRT",
+  "pendingTotal": 2,
+  "distribution": { "midia": 0, "community-digest": 0, "community-spotlight": 0, "shop": 0, "instagram-oficial": 1, "pjcom-news": 1 },
+  "approved": [
+    { "id": "e128ca9f48", "titulo": "Terceiro dia dos Ten Days: React\\Respond, de Geoff Whitman, ganha exposição em LA", "kind": "instagram-oficial" }
+  ],
+  "skipped": [
+    { "id": "dbe849c5fa", "title": "Day 3: React Respond Exhibit & Flash Sale", "reason": "texto vazio (só aviso de newsletter); assunto coberto pelo post do IG oficial e128ca9f48" }
+  ]
+}
