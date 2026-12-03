@@ -11,7 +11,7 @@ Fora daqui: o carrossel diário de notícias (`scripts/publish/feed/`) e o Show 
 
 ## Carrossel novo, passo a passo
 
-1. **Criar:** `npm run carrossel:novo -- meu-tema azul` (paletas: amarelo, laranja, vermelho, verde, azul, rosa).
+1. **Criar:** `npm run carrossel:novo -- meu-tema azul` (paletas: amarelo, laranja, vermelho, verde, verde-forte, azul, rosa).
    Nasce `reels-especiais/meu-tema/` com `gera.mjs`, `legenda.txt`, selo e `.gitignore` (imagens nunca entram no git).
 2. **Pesquisar:** ver o que o site já publicou (`media/news/items/`), depois a fonte original. Cada número e cada fala
    precisa de fonte lida. O que só foi anunciado se escreve "foi programado"; o que não confirmou fica fora.

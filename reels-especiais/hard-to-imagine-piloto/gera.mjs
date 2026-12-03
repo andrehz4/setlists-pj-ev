@@ -1,5 +1,5 @@
 // PILOTO do quadro "Hard to Imagine" (histórias reais de fãs). ESTA HISTÓRIA É FICTÍCIA: serve só pra definir o padrão visual.
-// NÃO PUBLICAR. Fotos: acervo próprio (Ibirapuera, 20 e 22/11/2026). Ver: npm run carrossel:ver -- hard-to-imagine-piloto rosa
+// NÃO PUBLICAR. Fotos: acervo próprio (Ibirapuera, 20 e 22/11/2026). Ver: npm run carrossel:ver -- hard-to-imagine-piloto verde-forte
 import fs from "node:fs";
 import { capaCheia, slide, pagina, em, foto, texto, linha, caixa, aspas } from "../../scripts/publish/carrossel/pecas.mjs";
 

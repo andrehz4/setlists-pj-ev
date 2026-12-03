@@ -4,7 +4,7 @@ import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 
 const aqui = (p) => fileURLToPath(new URL(p, import.meta.url));
-const cor = process.argv[2] || "#FF3D7F";
+const cor = process.argv[2] || "#2FB457";
 const saida = process.argv[3] || aqui("./design/uploads/nome.png");
 const CORTE = 150; // acima disso é tinta; maior = traço mais fino
 const alfa = await sharp(aqui("../letra-eddie/musicas/song-images-4/hard-to-imagine.png")).extractChannel("alpha").toBuffer();

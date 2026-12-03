@@ -8,6 +8,8 @@ export const PALETAS = {
   laranja: { destaque: "#FF7A1A", fundo: "#140C07", alerta: "#D7263D", papel: "#FFF1D6", papel2: "#F3DFC0", claro: "#fff" },
   vermelho: { destaque: "#E8202A", fundo: "#0F0B0B", alerta: "#FFCC1A", papel: "#F4EEE6", papel2: "#E6DCCD", claro: "#fff" },
   verde: { destaque: "#9BE15D", fundo: "#0B140E", alerta: "#FF5A36", papel: "#EEF4E6", papel2: "#DCE8CF", claro: "#fff" },
+  // quadro "Hard to Imagine" (aprovado pelo Andre em 03/12/2026); branco na etiqueta fica legível, no verde de cima não
+  "verde-forte": { destaque: "#2FB457", fundo: "#07150D", alerta: "#FF5A36", papel: "#EEF4E6", papel2: "#DCE8CF", claro: "#fff" },
   azul: { destaque: "#4FC3F7", fundo: "#08111A", alerta: "#FF4F79", papel: "#EAF2F8", papel2: "#D5E4EF", claro: "#fff" },
   rosa: { destaque: "#FF3D7F", fundo: "#1C0830", alerta: "#FFB347", papel: "#FCEAF1", papel2: "#F2D6E2", claro: "#fff" },
 };
