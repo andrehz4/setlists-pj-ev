@@ -82,8 +82,9 @@ font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ag-tinta)}
 .ag-basico-mais{margin-top:20px!important;padding-top:14px;border-top:1.5px dashed var(--ag-cinza);font-weight:600}
 @media (min-width:760px){.ag-basico{padding:30px 32px}.ag-basico-lista{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
 
-/* filtro UF */
-.ag-filtro{position:sticky;top:0;z-index:5;min-width:0;margin:0 -16px 6px;padding:10px 16px;border:0;border-bottom:2px solid var(--ag-tinta);background:var(--ag-fundo);display:flex;align-items:center;gap:10px}
+/* filtro UF: no celular rola com a página (grudado, ficava atrás do menu e tapava o show); grudado só em tela larga */
+@media (min-width:900px){.ag-filtro{position:sticky;top:0;z-index:5}}
+.ag-filtro{min-width:0;margin:0 -16px 6px;padding:10px 16px;border:0;border-bottom:2px solid var(--ag-tinta);background:var(--ag-fundo);display:flex;align-items:center;gap:10px}
 .ag-filtro-tit{float:left;padding:0;font:15px "Special Elite",monospace;color:var(--ag-cinza)}
 .ag-filtro-op{display:flex;flex-wrap:wrap;gap:6px}
 .ag-uf-in{position:absolute;opacity:0;width:1px;height:1px}
