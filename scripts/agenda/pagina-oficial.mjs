@@ -82,7 +82,7 @@ export function secaoBasico() {
   return `<section class="ag-sec ag-basico" id="primeira-vez" aria-labelledby="ag-t-basico">
 <h2 class="ag-h2 ag-h2--p" id="ag-t-basico">Primeira vez num show? O básico</h2>
 <ol class="ag-basico-lista">
-<li><p class="ag-basico-tit">A banda</p><p>Pearl Jam é a banda de Seattle que nasceu em 1990 e segue na estrada com Eddie Vedder, Stone Gossard, Jeff Ament, Mike McCready e Matt Cameron. Eddie também faz shows solo, mais intimistas.</p></li>
+<li><p class="ag-basico-tit">A banda</p><p>Pearl Jam é a banda de Seattle que nasceu em 1990 e segue na estrada com Eddie Vedder, Stone Gossard, Jeff Ament e Mike McCready. Matt Cameron, baterista desde 1998, saiu em julho de 2025; em setembro de 2026, quem tocou com eles foi Abe Laboriel Jr. Eddie também faz shows solo, mais intimistas.</p></li>
 <li><p class="ag-basico-tit">Ingressos</p><p>A pré-venda de ingressos costuma abrir primeiro pro Ten Club, o fã-clube oficial, e depois vem a venda geral no link oficial.</p></li>
 <li><p class="ag-basico-tit">O repertório</p><p>O repertório muda a cada noite: depois do show, o setlist sai no setlist.fm e aqui no site, na seção <a href="/show/">Shows</a>.</p></li>
 </ol>

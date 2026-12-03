@@ -93,7 +93,7 @@ export function detalhesDoPostDoDia(legenda, dataPost, handlesIgnorar = []) {
 // Procura nas posições típicas de menção e ignora créditos de foto/vídeo e hashtags.
 const NAO_CASA = new Set(["quinta", "sexta", "sabado", "domingo", "segunda", "terca", "quarta", "hoje", "amanha", "palco",
   "querido", "querida", "incrivel", "nosso", "nossa", "show", "shows", "ingressos", "pearl", "tributo",
-  "cidade", "noite", "festa", "galera", "regiao", "shopping", "evento", "estreia", "abertura"]);
+  "cidade", "noite", "festa", "galera", "regiao", "shopping", "evento", "estreia", "abertura", "expectativa"]);
 export function casaNaLegenda(legenda, ignorar = []) {
   const fora = new Set(ignorar.map((h) => h.toLowerCase()));
   const ok = (t) => t && t.length >= 5 && !fora.has(t) && !NAO_CASA.has(semAcento(t)) && !/\.(jpg|png|com|br)$/.test(t);
