@@ -6,12 +6,14 @@ import { capaCheia, slide, pagina, em, foto, texto, linha, caixa, aspas } from "
 const total = 7;
 const FA = "@nome_do_fa";
 const mao = (t, tam = 50, cor = "var(--destaque)") => `<div style="font-family:'Permanent Marker',cursive;font-size:${tam}px;line-height:1.1;color:${cor};">${t}</div>`;
+// Nome do quadro na letra dos setlists (gerar antes: node nome.mjs).
+const nome = (larg) => `<img src="uploads/nome.png" alt="Hard to Imagine" style="display:block;width:${larg}px;">`;
 const vaga = `<div style="background:var(--claro);padding:12px;transform:rotate(-2deg);width:400px;"><div style="width:400px;height:500px;background:var(--papel2);color:var(--fundo);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:38px;line-height:1.2;">FOTO<br>DO FÃ<br>AQUI</div></div>`;
 const carimbo = em(72, `<div style="background:var(--papel);color:var(--fundo);font-weight:900;font-size:20px;letter-spacing:.06em;padding:10px 14px;">PILOTO · HISTÓRIA FICTÍCIA</div>`, "right:64px;");
 
 const slides = [
-  capaCheia({ arq: "capa.jpg", chapeu: "HISTÓRIA REAL DE FÃ #0", pos: "50% 12%", altura: 960, tam: 132, credito: "Foto: crédito aqui",
-    titulo: `${mao("Hard to Imagine", 84)}<div style="height:22px"></div>Perdi o celular. Ele voltou com o vídeo`,
+  capaCheia({ arq: "capa.jpg", chapeu: "HARD TO IMAGINE #0", pos: "50% 12%", altura: 960, tam: 132, credito: "Foto: crédito aqui",
+    titulo: `${nome(800)}<div style="height:22px"></div>Perdi o celular. Ele voltou com o vídeo`,
     apoio: mao("Difícil de imaginar. Mas aconteceu comigo.", 40, "var(--claro)") + `<div style="margin-top:12px;">${FA}</div>` }),
   slide({ n: 2, total, chapeu: "QUEM CONTA", titulo: "Prazer, sou fã", fonte: "Foto: crédito aqui",
     corpo: em(350, vaga, "left:72px;") + em(350, mao("Nome do fã", 58) + linha + texto("Moro em Campinas e escuto Pearl Jam desde os 13 anos.") + linha
@@ -31,7 +33,7 @@ const slides = [
   slide({ n: 7, total, chapeu: "HARD TO IMAGINE", titulo: "E com você?",
     corpo: em(330, mao("Aconteceu com você também?", 62)) + em(490, texto(`Você tem uma história única com o Pearl Jam, igual à de <span style="color:var(--destaque)">${FA}</span>?`, 54))
       + em(800, caixa("Manda pra gente por DM", "ou conta aqui nos comentários. A próxima pode ser a sua."))
-      + em(1030, `<img src="uploads/selo-smufdpj.jpg" alt="" style="display:block;margin:0 auto;width:210px;height:210px;border-radius:50%;border:5px solid var(--destaque);">`) }),
+      + em(1050, nome(700)) }),
 ].map((s) => s.replace(/<\/div>$/, `${carimbo}</div>`));
 
 const html = pagina(slides).replace("&family=Archivo", "&family=Permanent+Marker&family=Archivo");
