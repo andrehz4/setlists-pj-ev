@@ -1,0 +1,13 @@
+{
+  "runAt": "2026-12-04T21:00Z",
+  "marco": "18:00 BRT",
+  "pendingTotal": 3,
+  "distribution": { "midia": 1, "community-digest": 0, "community-spotlight": 0, "shop": 0, "instagram-oficial": 1, "pjcom-news": 1 },
+  "approved": [
+    { "id": "53070f4286", "titulo": "Quarto dia dos Ten Days: pôster autografado por Jeff Ament para o Ten Club", "kind": "instagram-oficial" }
+  ],
+  "skipped": [
+    { "id": "f0b52d84a8", "title": "Day 4: Since Forever Print Giveaway", "reason": "texto vazio (mesmo assunto coberto pelo post oficial 53070f4286)" },
+    { "id": "dfb901e7cf", "title": "SOAK counts the cost of forgiveness on decembers", "reason": "sem menção a PJ" }
+  ]
+}
