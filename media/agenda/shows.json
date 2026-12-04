@@ -1,82 +1,64 @@
 {
-  "atualizado": "2026-12-03T15:07:51.990Z",
+  "atualizado": "2026-12-04T12:18:02.733Z",
   "bandas": {
     "blaymorphed": {
-      "lidoEm": "2026-12-03T15:07:36.993Z",
-      "seguidores": 33495,
+      "lidoEm": "2026-12-04T12:17:48.178Z",
+      "seguidores": 33499,
       "ultimoPost": "2026-11-29T20:33:41+0000"
     },
     "blackcirclepj": {
-      "lidoEm": "2026-12-03T15:07:38.707Z",
-      "seguidores": 103381,
-      "ultimoPost": "2026-12-02T20:23:46+0000"
+      "lidoEm": "2026-12-04T12:17:49.900Z",
+      "seguidores": 103398,
+      "ultimoPost": "2026-12-03T21:45:45+0000"
     },
     "singlesplayspearljam": {
-      "lidoEm": "2026-12-03T15:07:39.849Z",
+      "lidoEm": "2026-12-04T12:17:51.079Z",
       "seguidores": 9326,
       "ultimoPost": "2025-07-07T16:21:11+0000"
     },
     "pjnoventa": {
-      "lidoEm": "2026-12-03T15:07:41.402Z",
-      "seguidores": 74845,
+      "lidoEm": "2026-12-04T12:17:52.741Z",
+      "seguidores": 74846,
       "ultimoPost": "2026-11-30T01:57:55+0000"
     },
     "pearljamsp": {
-      "lidoEm": "2026-12-03T15:07:42.822Z",
-      "seguidores": 21682,
-      "ultimoPost": "2026-12-02T01:44:20+0000"
+      "lidoEm": "2026-12-04T12:17:54.424Z",
+      "seguidores": 21699,
+      "ultimoPost": "2026-12-04T01:54:13+0000"
     },
     "pearljamcoverribeirao": {
-      "lidoEm": "2026-12-03T15:07:43.918Z",
-      "seguidores": 33792,
-      "ultimoPost": "2026-12-02T18:16:42+0000"
+      "lidoEm": "2026-12-04T12:17:55.535Z",
+      "seguidores": 33805,
+      "ultimoPost": "2026-12-03T20:25:27+0000"
     },
     "thehomerpj": {
-      "lidoEm": "2026-12-03T15:07:46.410Z",
+      "lidoEm": "2026-12-04T12:17:57.634Z",
       "seguidores": 6363,
       "ultimoPost": "2026-11-28T14:08:16+0000"
     },
     "pearljam.bandajeremy": {
-      "lidoEm": "2026-12-03T15:07:47.826Z",
-      "seguidores": 6174,
-      "ultimoPost": "2026-12-02T10:40:53+0000"
+      "lidoEm": "2026-12-04T12:17:58.884Z",
+      "seguidores": 6175,
+      "ultimoPost": "2026-12-03T23:10:46+0000"
     },
     "loveboat_tribute": {
-      "lidoEm": "2026-12-03T15:07:49.357Z",
+      "lidoEm": "2026-12-04T12:18:00.434Z",
       "seguidores": 3821,
       "ultimoPost": "2026-09-13T18:23:12+0000"
     },
     "banda_alivepj": {
-      "lidoEm": "2026-12-03T15:07:50.007Z",
-      "seguidores": 253,
+      "lidoEm": "2026-12-04T12:18:01.038Z",
+      "seguidores": 259,
       "ultimoPost": "2026-11-24T00:55:42+0000"
     },
     "lennypradoofficial": {
-      "lidoEm": "2026-12-03T15:07:51.877Z",
-      "seguidores": 6549,
+      "lidoEm": "2026-12-04T12:18:02.638Z",
+      "seguidores": 6550,
       "ultimoPost": "2026-12-01T14:03:54+0000"
     }
   },
   "oficial": [],
   "shows": [
-    {
-      "id": "pearljamsp-2026-12-03-osasco",
-      "banda": "pearljamsp",
-      "nome": "Eddu Vedder",
-      "data": "2026-12-03",
-      "casa": "latavelharock",
-      "casaNome": "Lata Velha",
-      "cidade": "Osasco",
-      "uf": "SP",
-      "fechado": false,
-      "observacao": "Into The Wild solo",
-      "hora": "21:00",
-      "fonte": "https://www.instagram.com/p/DgYkb0Lx5tH/",
-      "formato": "vedder",
-      "nomeBanda": "Lost Dogs",
-      "artista": "Eddu Vedder",
-      "contaArtista": null
-    },
     {
       "id": "blaymorphed-2026-12-04-sao-bernardo",
       "banda": "blaymorphed",
@@ -163,7 +145,8 @@
       "fechado": false,
       "observacao": null,
       "hora": "20:00",
-      "fonte": "https://www.instagram.com/p/DgcWr8rBS-V/"
+      "fonte": "https://www.instagram.com/p/DgcWr8rBS-V/",
+      "detalhe": "https://www.instagram.com/reel/DggRqr8BR1l/"
     },
     {
       "id": "pearljamsp-2026-12-05-cotia",
@@ -273,6 +256,20 @@
       "contaArtista": null
     },
     {
+      "id": "blackcirclepj-2026-12-11-campo-grande-rj-drunks",
+      "banda": "blackcirclepj",
+      "nome": "Black Circle",
+      "data": "2026-12-11",
+      "casa": null,
+      "casaNome": null,
+      "cidade": "Campo Grande/RJ Drunks",
+      "uf": "RJ",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DggIEkasCoi/"
+    },
+    {
       "id": "blaymorphed-2026-12-11-sao-bernardo",
       "banda": "blaymorphed",
       "nome": "Blaymorphed",
@@ -314,6 +311,20 @@
       "hora": null,
       "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/",
       "detalhe": "https://www.instagram.com/reel/Dff3wf9OxQf/"
+    },
+    {
+      "id": "blackcirclepj-2026-12-12-petropolis-rj-villa-colonus",
+      "banda": "blackcirclepj",
+      "nome": "Black Circle",
+      "data": "2026-12-12",
+      "casa": null,
+      "casaNome": null,
+      "cidade": "Petrópolis/RJ Villa Colonus",
+      "uf": "RJ",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DggIEkasCoi/"
     },
     {
       "id": "blaymorphed-2026-12-12-sao-miguel-pta",
@@ -358,6 +369,20 @@
       "fonte": "https://www.instagram.com/reel/DgWRQknNM0S/"
     },
     {
+      "id": "blackcirclepj-2026-12-13-bangu-rj-bangourmet-entrada-franca",
+      "banda": "blackcirclepj",
+      "nome": "Black Circle",
+      "data": "2026-12-13",
+      "casa": null,
+      "casaNome": null,
+      "cidade": "Bangu/RJ Bangourmet (Entrada franca)",
+      "uf": "RJ",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DggIEkasCoi/"
+    },
+    {
       "id": "blaymorphed-2026-12-17-stones-bar",
       "banda": "blaymorphed",
       "nome": "Blaymorphed",
@@ -398,6 +423,20 @@
       "observacao": null,
       "hora": "23:00",
       "fonte": "https://www.instagram.com/reel/DgWRQknNM0S/"
+    },
+    {
+      "id": "blackcirclepj-2026-12-18-brasilia-df-temporaneo",
+      "banda": "blackcirclepj",
+      "nome": "Black Circle",
+      "data": "2026-12-18",
+      "casa": null,
+      "casaNome": null,
+      "cidade": "Brasília/DF Temporâneo",
+      "uf": "RJ",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DggIEkasCoi/"
     },
     {
       "id": "blaymorphed-2026-12-18-campinas",
@@ -468,6 +507,20 @@
       "observacao": null,
       "hora": "20:00",
       "fonte": "https://www.instagram.com/reel/DgWRQknNM0S/"
+    },
+    {
+      "id": "blackcirclepj-2026-12-19-goiania-go-bolshoi",
+      "banda": "blackcirclepj",
+      "nome": "Black Circle",
+      "data": "2026-12-19",
+      "casa": null,
+      "casaNome": null,
+      "cidade": "Goiânia/GO Bolshoi",
+      "uf": "RJ",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DggIEkasCoi/"
     },
     {
       "id": "blaymorphed-2026-12-19-santo-andre",
@@ -680,6 +733,24 @@
       "observacao": null,
       "hora": null,
       "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
+    },
+    {
+      "id": "pearljamsp-2027-01-30-sp-pops-symphonic",
+      "banda": "pearljamsp",
+      "nome": "Eddu Vedder",
+      "data": "2027-01-30",
+      "casa": "sp_pops_symphonic",
+      "casaNome": null,
+      "cidade": null,
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": "20:00",
+      "fonte": "https://www.instagram.com/reel/DgfoVpeN5KM/",
+      "formato": "vedder",
+      "nomeBanda": "Lost Dogs",
+      "artista": "Eddu Vedder",
+      "contaArtista": null
     },
     {
       "id": "pearljamcoverribeirao-2027-01-30-sao-paulo",
