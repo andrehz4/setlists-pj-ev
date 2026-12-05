@@ -1,110 +1,64 @@
 {
-  "atualizado": "2026-12-04T20:57:48.319Z",
+  "atualizado": "2026-12-05T12:18:26.233Z",
   "bandas": {
     "blaymorphed": {
-      "lidoEm": "2026-12-04T20:57:31.629Z",
-      "seguidores": 33500,
+      "lidoEm": "2026-12-05T12:18:01.372Z",
+      "seguidores": 33554,
       "ultimoPost": "2026-11-29T20:33:41+0000"
     },
     "blackcirclepj": {
-      "lidoEm": "2026-12-04T20:57:33.555Z",
-      "seguidores": 103419,
+      "lidoEm": "2026-12-05T12:18:04.430Z",
+      "seguidores": 103422,
       "ultimoPost": "2026-12-03T21:45:45+0000"
     },
     "singlesplayspearljam": {
-      "lidoEm": "2026-12-04T20:57:34.929Z",
-      "seguidores": 9327,
+      "lidoEm": "2026-12-05T12:18:07.021Z",
+      "seguidores": 9326,
       "ultimoPost": "2025-07-07T16:21:11+0000"
     },
     "pjnoventa": {
-      "lidoEm": "2026-12-04T20:57:36.781Z",
-      "seguidores": 74854,
+      "lidoEm": "2026-12-05T12:18:09.962Z",
+      "seguidores": 74838,
       "ultimoPost": "2026-12-04T14:48:24+0000"
     },
     "pearljamsp": {
-      "lidoEm": "2026-12-04T20:57:38.422Z",
-      "seguidores": 21703,
+      "lidoEm": "2026-12-05T12:18:12.064Z",
+      "seguidores": 21709,
       "ultimoPost": "2026-12-04T01:54:13+0000"
     },
     "pearljamcoverribeirao": {
-      "lidoEm": "2026-12-04T20:57:39.683Z",
-      "seguidores": 33814,
+      "lidoEm": "2026-12-05T12:18:13.943Z",
+      "seguidores": 33823,
       "ultimoPost": "2026-12-03T20:25:27+0000"
     },
     "thehomerpj": {
-      "lidoEm": "2026-12-04T20:57:42.195Z",
-      "seguidores": 6359,
+      "lidoEm": "2026-12-05T12:18:17.777Z",
+      "seguidores": 6355,
       "ultimoPost": "2026-11-28T14:08:16+0000"
     },
     "pearljam.bandajeremy": {
-      "lidoEm": "2026-12-04T20:57:43.669Z",
-      "seguidores": 6174,
+      "lidoEm": "2026-12-05T12:18:20.282Z",
+      "seguidores": 6180,
       "ultimoPost": "2026-12-03T23:10:46+0000"
     },
     "loveboat_tribute": {
-      "lidoEm": "2026-12-04T20:57:45.252Z",
-      "seguidores": 3824,
+      "lidoEm": "2026-12-05T12:18:22.336Z",
+      "seguidores": 3827,
       "ultimoPost": "2026-09-13T18:23:12+0000"
     },
     "banda_alivepj": {
-      "lidoEm": "2026-12-04T20:57:46.113Z",
-      "seguidores": 259,
+      "lidoEm": "2026-12-05T12:18:23.940Z",
+      "seguidores": 261,
       "ultimoPost": "2026-11-24T00:55:42+0000"
     },
     "lennypradoofficial": {
-      "lidoEm": "2026-12-04T20:57:47.978Z",
+      "lidoEm": "2026-12-05T12:18:26.070Z",
       "seguidores": 6551,
-      "ultimoPost": "2026-12-01T14:03:54+0000"
+      "ultimoPost": "2026-12-05T10:51:56+0000"
     }
   },
   "oficial": [],
   "shows": [
-    {
-      "id": "blaymorphed-2026-12-04-sao-bernardo",
-      "banda": "blaymorphed",
-      "nome": "Blaymorphed",
-      "data": "2026-12-04",
-      "casa": "goldensquareshopping",
-      "casaNome": null,
-      "cidade": "São Bernardo",
-      "uf": "SP",
-      "fechado": false,
-      "observacao": null,
-      "hora": null,
-      "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
-    },
-    {
-      "id": "pearljamsp-2026-12-04-alphaville",
-      "banda": "pearljamsp",
-      "nome": "Eddu Vedder",
-      "data": "2026-12-04",
-      "casa": "caoveioalphaville",
-      "casaNome": "Cão Véio",
-      "cidade": "Alphaville",
-      "uf": "SP",
-      "fechado": false,
-      "observacao": "Into The Wild solo",
-      "hora": "21:00",
-      "fonte": "https://www.instagram.com/p/DgYmSi1x3vF/",
-      "formato": "vedder",
-      "nomeBanda": "Lost Dogs",
-      "artista": "Eddu Vedder",
-      "contaArtista": null
-    },
-    {
-      "id": "pearljamsp-2026-12-04-sao-paulo",
-      "banda": "pearljamsp",
-      "nome": "Lost Dogs",
-      "data": "2026-12-04",
-      "casa": "fofinhorockclub",
-      "casaNome": "Fofinho Rock Club",
-      "cidade": "São Paulo",
-      "uf": "SP",
-      "fechado": false,
-      "observacao": null,
-      "hora": "23:30",
-      "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/"
-    },
     {
       "id": "banda_alivepj-2026-12-05-local",
       "banda": "banda_alivepj",
