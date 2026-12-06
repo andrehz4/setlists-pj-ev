@@ -1,163 +1,64 @@
 {
-  "atualizado": "2026-12-05T20:38:04.235Z",
+  "atualizado": "2026-12-06T12:18:15.447Z",
   "bandas": {
     "blaymorphed": {
-      "lidoEm": "2026-12-05T20:37:51.866Z",
-      "seguidores": 33563,
+      "lidoEm": "2026-12-06T12:17:55.120Z",
+      "seguidores": 33586,
       "ultimoPost": "2026-12-05T17:34:31+0000"
     },
     "blackcirclepj": {
-      "lidoEm": "2026-12-05T20:37:53.009Z",
-      "seguidores": 103433,
+      "lidoEm": "2026-12-06T12:17:57.659Z",
+      "seguidores": 103444,
       "ultimoPost": "2026-12-03T21:45:45+0000"
     },
     "singlesplayspearljam": {
-      "lidoEm": "2026-12-05T20:37:54.330Z",
-      "seguidores": 9326,
+      "lidoEm": "2026-12-06T12:18:00.109Z",
+      "seguidores": 9325,
       "ultimoPost": "2025-07-07T16:21:11+0000"
     },
     "pjnoventa": {
-      "lidoEm": "2026-12-05T20:37:55.799Z",
-      "seguidores": 74826,
+      "lidoEm": "2026-12-06T12:18:02.033Z",
+      "seguidores": 74821,
       "ultimoPost": "2026-12-04T14:48:24+0000"
     },
     "pearljamsp": {
-      "lidoEm": "2026-12-05T20:37:56.794Z",
-      "seguidores": 21713,
+      "lidoEm": "2026-12-06T12:18:03.898Z",
+      "seguidores": 21722,
       "ultimoPost": "2026-12-04T01:54:13+0000"
     },
     "pearljamcoverribeirao": {
-      "lidoEm": "2026-12-05T20:37:58.386Z",
-      "seguidores": 33833,
+      "lidoEm": "2026-12-06T12:18:05.266Z",
+      "seguidores": 33852,
       "ultimoPost": "2026-12-05T15:00:06+0000"
     },
     "thehomerpj": {
-      "lidoEm": "2026-12-05T20:38:00.136Z",
-      "seguidores": 6354,
+      "lidoEm": "2026-12-06T12:18:08.368Z",
+      "seguidores": 6353,
       "ultimoPost": "2026-11-28T14:08:16+0000"
     },
     "pearljam.bandajeremy": {
-      "lidoEm": "2026-12-05T20:38:01.299Z",
-      "seguidores": 6179,
-      "ultimoPost": "2026-12-03T23:10:46+0000"
+      "lidoEm": "2026-12-06T12:18:10.259Z",
+      "seguidores": 6178,
+      "ultimoPost": "2026-12-06T11:25:44+0000"
     },
     "loveboat_tribute": {
-      "lidoEm": "2026-12-05T20:38:02.452Z",
-      "seguidores": 3827,
+      "lidoEm": "2026-12-06T12:18:12.516Z",
+      "seguidores": 3825,
       "ultimoPost": "2026-09-13T18:23:12+0000"
     },
     "banda_alivepj": {
-      "lidoEm": "2026-12-05T20:38:02.981Z",
-      "seguidores": 260,
+      "lidoEm": "2026-12-06T12:18:13.530Z",
+      "seguidores": 268,
       "ultimoPost": "2026-11-24T00:55:42+0000"
     },
     "lennypradoofficial": {
-      "lidoEm": "2026-12-05T20:38:04.178Z",
-      "seguidores": 6552,
+      "lidoEm": "2026-12-06T12:18:15.229Z",
+      "seguidores": 6558,
       "ultimoPost": "2026-12-05T10:51:56+0000"
     }
   },
   "oficial": [],
   "shows": [
-    {
-      "id": "banda_alivepj-2026-12-05-local",
-      "banda": "banda_alivepj",
-      "nome": "Alive",
-      "data": "2026-12-05",
-      "casa": null,
-      "casaNome": null,
-      "cidade": null,
-      "uf": "RS",
-      "fechado": false,
-      "observacao": null,
-      "hora": "21:00",
-      "fonte": "https://www.instagram.com/p/DgGtrmxh8Bm/"
-    },
-    {
-      "id": "blaymorphed-2026-12-05-uberlandia",
-      "banda": "blaymorphed",
-      "nome": "Blaymorphed",
-      "data": "2026-12-05",
-      "casa": "londonpubudi",
-      "casaNome": null,
-      "cidade": "Uberlândia",
-      "uf": "MG",
-      "fechado": false,
-      "observacao": null,
-      "hora": null,
-      "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
-    },
-    {
-      "id": "pearljam.bandajeremy-2026-12-05-local",
-      "banda": "pearljam.bandajeremy",
-      "nome": "Jeremy",
-      "data": "2026-12-05",
-      "casa": null,
-      "casaNome": null,
-      "cidade": null,
-      "uf": "MG",
-      "fechado": false,
-      "observacao": null,
-      "hora": "20:00",
-      "fonte": "https://www.instagram.com/p/DgcWr8rBS-V/",
-      "detalhe": "https://www.instagram.com/reel/DggRqr8BR1l/"
-    },
-    {
-      "id": "pearljamsp-2026-12-05-cotia",
-      "banda": "pearljamsp",
-      "nome": "Lost Dogs",
-      "data": "2026-12-05",
-      "casa": "rockbarrota270",
-      "casaNome": "Rota 270",
-      "cidade": "Cotia",
-      "uf": "SP",
-      "fechado": false,
-      "observacao": null,
-      "hora": "23:00",
-      "fonte": "https://www.instagram.com/p/DgbZzitxTjw/"
-    },
-    {
-      "id": "pearljamcoverribeirao-2026-12-05-ribeirao-preto",
-      "banda": "pearljamcoverribeirao",
-      "nome": "Pearl Jam Cover Ribeirão",
-      "data": "2026-12-05",
-      "casa": "galpao20",
-      "casaNome": "galpao20 Noite de gravação",
-      "cidade": "Ribeirão Preto",
-      "uf": "SP",
-      "fechado": false,
-      "observacao": "noite de gravação",
-      "hora": null,
-      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
-    },
-    {
-      "id": "pearljamcoverribeirao-2026-12-05-paponacional-tributo",
-      "banda": "pearljamcoverribeirao",
-      "nome": "Pearl Jam Cover Ribeirão",
-      "data": "2026-12-05",
-      "casa": "paponacional.tributo",
-      "casaNome": null,
-      "cidade": null,
-      "uf": "SP",
-      "fechado": false,
-      "observacao": null,
-      "hora": null,
-      "fonte": "https://www.instagram.com/p/DgdKMFOMirZ/"
-    },
-    {
-      "id": "pjnoventa-2026-12-05-sao-paulo",
-      "banda": "pjnoventa",
-      "nome": "PJ 90",
-      "data": "2026-12-05",
-      "casa": null,
-      "casaNome": null,
-      "cidade": "São Paulo",
-      "uf": "SP",
-      "fechado": false,
-      "observacao": "Trio",
-      "hora": "22:00",
-      "fonte": "https://www.instagram.com/reel/DgWRQknNM0S/"
-    },
     {
       "id": "pearljamcoverribeirao-2026-12-06-sao-paulo",
       "banda": "pearljamcoverribeirao",
