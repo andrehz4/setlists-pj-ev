@@ -1,0 +1,13 @@
+{
+  "runAt": "2026-12-07T21:00Z",
+  "marco": "18:00 BRT",
+  "pendingTotal": 3,
+  "distribution": { "midia": 1, "pjcom-news": 1, "instagram-oficial": 1, "community-digest": 0, "community-spotlight": 0, "shop": 0 },
+  "approved": [
+    { "id": "43f51e16cd", "titulo": "Na CBS, Mike McCready fala de Cornell, Layne Staley e Farewell to Seasons", "kind": "midia" },
+    { "id": "11ef790b09", "titulo": "Sétimo dia dos Ten Days: sorteio de vinis raros num caixote de madeira", "kind": "instagram-oficial" }
+  ],
+  "skipped": [
+    { "id": "4fb924fe92", "title": "Day 7: Rare Vinyl Giveaway", "reason": "texto vazio (só aviso de newsletter); assunto coberto pelo post oficial 11ef790b09" }
+  ]
+}
