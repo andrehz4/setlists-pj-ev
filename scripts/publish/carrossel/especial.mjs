@@ -2,6 +2,7 @@
 // (pasta especiais/ do bucket, que NÃO apaga sozinha). Chamado pelo scripts/publish/reel/especial.mjs quando o
 // publicar.json traz "imagens" em vez de "videoUrl" (mesmo workflow e mesmo gatilho do TriggerAll).
 import { publishCarouselFromUrls } from "../ig/publicar.mjs";
+import { publishTaggedCarousel } from "../ig/carrossel-marcado.mjs";
 import { publishAlbumFromUrls } from "../facebook.mjs";
 import { aguardarPublico } from "../midia-r2.mjs";
 
@@ -10,6 +11,10 @@ export function validarImagens(imagens) {
   const ruim = imagens.find((u) => typeof u !== "string" || !/^https:\/\/\S+\.(jpe?g|png)(\?\S*)?$/i.test(u));
   return ruim === undefined ? null : `imagens: link inválido (${ruim})`;
 }
+
+// "marcar" no publicar.json: { "contas": ["fa"], "slides": [1, 2] } marca as contas nesses slides (1 = capa).
+export const slidesMarcados = (imagens, marcar) => imagens.map((imageUrl, i) =>
+  ({ imageUrl, contas: (marcar?.slides || [1]).includes(i + 1) ? (marcar?.contas || []).map((c) => c.replace(/^@/, "")) : [] }));
 
 // Publica no IG (carrossel) e espelha no FB (álbum) se PUBLISH_FB=1. Devolve { postId, fbPostId }.
 export async function publicarCarrossel(doc, deps = {}) {
@@ -20,7 +25,10 @@ export async function publicarCarrossel(doc, deps = {}) {
     // link quebrado = IG recusa o carrossel inteiro; melhor parar antes com o nome do slide
     if (!(await checar(url, { tentativas: 3 }))) throw new Error(`imagem fora do ar: ${url}`);
   }
-  const pub = await ig(doc.imagens, doc.legenda);
+  const marcado = deps.publishTaggedCarousel || publishTaggedCarousel;
+  const pub = doc.marcar?.contas?.length
+    ? await marcado(slidesMarcados(doc.imagens, doc.marcar), doc.legenda)
+    : await ig(doc.imagens, doc.legenda);
   let fbPostId = null;
   if (process.env.PUBLISH_FB === "1" && process.env.FB_PAGE_ID && process.env.FB_PAGE_TOKEN) {
     try {

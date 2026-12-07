@@ -78,3 +78,12 @@ test("publicar.json com imagens inválidas derruba a run", async () => {
     await assert.rejects(publicarEspecial(nome, { deps: {} }), /2 a 10/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+test("publicarCarrossel: com marcar, marca a conta só nos slides pedidos", async () => {
+  let recebido;
+  const deps = { aguardarPublico: async () => true, publishTaggedCarousel: async (s) => { recebido = s; return { postId: "IG2" }; },
+    publishCarouselFromUrls: async () => { throw new Error("não devia usar o sem marcação"); } };
+  const r = await publicarCarrossel({ imagens: imgs(4), legenda: "l", marcar: { contas: ["@fa_1"], slides: [1, 2] } }, deps);
+  assert.equal(r.postId, "IG2");
+  assert.deepEqual(recebido.map((s) => s.contas), [["fa_1"], ["fa_1"], [], []]);
+});

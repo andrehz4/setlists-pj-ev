@@ -25,7 +25,7 @@ export function montarDoc({ pasta, anterior, legenda, arquivos, quando }) {
   const imagens = [...arquivos].sort().map((a) => `${BASE}/${destino}/${a}`);
   const erro = validarImagens(imagens);
   if (erro) throw new Error(erro);
-  return { destino, doc: { agendado: quando || anterior?.agendado || "a definir", imagens, legenda: texto } };
+  return { destino, doc: { agendado: quando || anterior?.agendado || "a definir", imagens, legenda: texto, ...(anterior?.marcar ? { marcar: anterior.marcar } : {}) } };
 }
 
 // Slide carimbado (história de fã sem autorização, piloto) não vai pro ar.

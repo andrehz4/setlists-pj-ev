@@ -11,7 +11,7 @@ const vaga = `<div style="background:var(--claro);padding:12px;transform:rotate(
 const carimbo = (t) => em(72, `<div data-rascunho style="background:var(--papel);color:var(--fundo);font-weight:900;font-size:20px;letter-spacing:.06em;padding:10px 14px;">${t}</div>`, "right:64px;");
 
 const capa = ({ numero, fa, capa: c }) => capaCheia({ arq: c.foto, chapeu: `HARD TO IMAGINE #${numero}`, pos: c.pos, altura: c.altura ?? 960, tam: c.tam ?? 132,
-  credito: c.credito, titulo: `${nome(800)}<div style="height:22px"></div>${c.titulo}`,
+  credito: c.credito, titulo: c.semNome ? c.titulo : `${nome(800)}<div style="height:22px"></div>${c.titulo}`,
   apoio: mao(ASSINATURA, 40, "var(--claro)") + `<div style="margin-top:12px;">${fa}</div>` });
 
 const quemConta = ({ quem: q }, total) => slide({ n: 2, total, chapeu: "QUEM CONTA", titulo: q.titulo, fonte: q.credito,
