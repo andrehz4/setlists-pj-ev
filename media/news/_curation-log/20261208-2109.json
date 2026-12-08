@@ -1,0 +1,13 @@
+{
+  "runAt": "2026-12-08T21:00Z",
+  "marco": "18:00 BRT",
+  "pendingTotal": 3,
+  "distribution": { "midia": 0, "community-digest": 0, "community-spotlight": 0, "shop": 1, "pjcom-news": 1, "instagram-oficial": 1 },
+  "approved": [
+    { "id": "7898a3971e", "titulo": "Oitavo dia dos Ten Days: conversa sobre o livro Since Forever na Filadélfia", "kind": "instagram-oficial" }
+  ],
+  "skipped": [
+    { "id": "3d19be3a8d", "title": "Day 8: Talking Since Forever in Philly", "reason": "texto vazio (mesmo assunto coberto pelo post oficial 7898a3971e)" },
+    { "id": "f482dd9706", "title": "2027 Ten Club Member Shirt - White", "reason": "merch (já publicado: 9879132904)" }
+  ]
+}
