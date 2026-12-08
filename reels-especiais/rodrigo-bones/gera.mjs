@@ -11,7 +11,7 @@ const html = montarHistoria({
   autorizado: true, // Andre em 07/12: quem manda a história já autoriza
   capa: { foto: "capa.jpg", titulo: "A dez metros dele", credito: DELE, pos: "60% 30%", semNome: true },
   quem: { titulo: "Prazer, sou fã", nome: "Rodrigo", credito: DELE, foto: "rodrigo.jpg",
-    textos: ["Sou de São Paulo e tenho 54 anos.", "Pro show do Eddie no Ibirapuera, eu tive uma ideia."], // 53 anos, faz 54 em 16/12 (antes do post de 21/12)
+    textos: ["Sou de São Paulo e tenho 54 anos. Fui nos dois dias de show, e em 2018 também.", "Pro show do Eddie no Ibirapuera, eu tive uma ideia."], // 53 anos, faz 54 em 16/12 (antes do post de 21/12)
     caixa: ["Fiz tudo isso", "por ser fã dele."] },
   cenas: [
     { chapeu: "A IDEIA", titulo: "30 bonés", foto: "bone.jpg", credito: DELE, textos: [
@@ -30,9 +30,9 @@ const html = montarHistoria({
     { chapeu: "NA GRADE", titulo: "\"Eddie, Eddie\"", foto: "aceno.jpg", credito: "Imagem: vídeo de uma amiga do @rodrigo_napier", textos: [
       "Uma amiga gravou. No começo do vídeo, dá para ouvir a minha voz chamando \"Eddie, Eddie\".",
       "Depois ele acena para todos."] },
-    { chapeu: "NO TELÃO", titulo: "As meninas", foto: "plano.jpg", credito: DELE, textos: [
+    { chapeu: "NO TELÃO", titulo: "As meninas", foto: "telao.jpg", credito: "Imagem: vídeo de @rodrigo_napier", textos: [
       "Depois, muitas que compraram me perguntaram se eu consegui entregar. Disse que não.",
-      "Mas o mais bacana: as meninas guerreiras da grade passavam toda hora no telão, bem perto do palco, com o boné que eu criei para o evento."] },
+      "Mas o mais bacana: as meninas guerreiras da grade, como a Marcia, a Jamilie e a Thais, passavam toda hora no telão, bem perto do palco, com o boné que eu criei para o evento."] },
     { frase: "Está guardado aqui para ele em casa, o último boné.", foto: "guardado.jpg", credito: DELE, tam: 84 },
   ],
 });
