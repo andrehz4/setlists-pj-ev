@@ -1,0 +1,12 @@
+{
+  "runAt": "2026-12-09T21:05Z",
+  "marco": "18:00 BRT",
+  "pendingTotal": 2,
+  "distribution": { "midia": 0, "community-digest": 0, "community-spotlight": 0, "shop": 0, "pjcom-news": 1, "instagram-oficial": 1 },
+  "approved": [
+    { "id": "293eab0cea", "titulo": "Nono dia dos Ten Days: sorteio de Farewell to Seasons autografado por Mike", "kind": "instagram-oficial" }
+  ],
+  "skipped": [
+    { "id": "2b7a75889a", "title": "Day 9: Signed Farewell to Seasons Giveaway", "reason": "texto vazio (mesmo sorteio coberto pelo post do Instagram oficial 293eab0cea)" }
+  ]
+}
