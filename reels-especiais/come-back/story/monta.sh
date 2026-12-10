@@ -8,7 +8,7 @@ CENAS=(sobre estante off grade card cta); DUR=(7.6 5.65 3.6 7.0 3.4 6.25); X=0.4
 IN=(-ss $INI -t 3 -i "$A"); F="[0:v]crop=405:720:480:0,scale=1080:1920:flags=lanczos,fps=30,setsar=1,format=yuv420p[ab];"
 for i in "${!CENAS[@]}"; do
   L=$(echo "${DUR[$i]} + $X" | bc); IN+=(-loop 1 -framerate 30 -t $L -i "t-${CENAS[$i]}.png"); n=$((i+1)); q=$(echo "$L * 30" | bc | cut -d. -f1)
-  F+="[$n:v]scale=2160:3840,zoompan=z='1+0.06*on/$q':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,setsar=1,format=yuv420p[s$i];"
+  F+="[$n:v]scale=4320:7680:flags=lanczos,zoompan=z='1+0.06*on/$q':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,setsar=1,format=yuv420p[s$i];"
 done
 prev="s0"; off=0
 for i in 1 2 3 4 5; do off=$(echo "$off + ${DUR[$((i-1))]}" | bc); F+="[$prev][s$i]xfade=transition=fade:duration=$X:offset=$off[x$i];"; prev="x$i"; done
