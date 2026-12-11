@@ -35,7 +35,11 @@
       "cidade": "Belo Horizonte",
       "uf": "MG",
       "desde": 2000,
-      "resumo": "Tributo ao Pearl Jam de Belo Horizonte desde 2000, com versões próprias das músicas, do jeito que o Pearl Jam faz ao vivo. Lançou CD e DVD em 2015 e fez em 2025 um especial com a trilha de Into The Wild."
+      "resumo": "Tributo ao Pearl Jam de Belo Horizonte desde 2000, com versões próprias das músicas, do jeito que o Pearl Jam faz ao vivo. Lançou CD e DVD em 2015 e fez em 2025 um especial com a trilha de Into The Wild.",
+      "vedder": {
+        "nome": "Daniel Lima",
+        "conta": "daniellimalab"
+      }
     },
     {
       "conta": "pjnoventa",
@@ -113,6 +117,21 @@
       "vedder": {
         "nome": "Lenny Prado",
         "conta": "lennypradoofficial"
+      }
+    },
+    {
+      "conta": "daniellimalab",
+      "nome": "Daniel Lima",
+      "cidade": "Belo Horizonte",
+      "uf": "MG",
+      "artista": true,
+      "resumo": "Vocalista da Singles, de Belo Horizonte, faz o show solo Into the Wild, com a trilha do filme feita por Eddie Vedder e clássicos do Pearl Jam. A edição de 2025 no Whisper esgotou. Produtor, compositor e professor, tem mais de 30 anos de carreira.",
+      "apelidos": [
+        "Daniel Lima"
+      ],
+      "vedder": {
+        "nome": "Daniel Lima",
+        "conta": "daniellimalab"
       }
     }
   ]
