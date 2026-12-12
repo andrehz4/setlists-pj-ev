@@ -8,7 +8,7 @@ const { IG_USER_ID, IG_ACCESS_TOKEN } = process.env;
 if (!IG_USER_ID || !IG_ACCESS_TOKEN) throw new Error("faltam IG_USER_ID / IG_ACCESS_TOKEN");
 
 const u = new URL(`${GRAPH_IG}/${IG_USER_ID}/media`);
-u.searchParams.set("fields", "id,media_type,media_product_type,timestamp,caption,permalink");
+u.searchParams.set("fields", "id,media_type,media_product_type,timestamp,caption,permalink,media_url,thumbnail_url");
 u.searchParams.set("limit", "100");
 u.searchParams.set("access_token", IG_ACCESS_TOKEN);
 
@@ -19,7 +19,7 @@ while (prox) {
   if (j.error) throw new Error(j.error.message);
   for (const p of j.data) {
     posts.push({ id: p.id, quando: p.timestamp, tipo: p.media_product_type === "REELS" ? "REEL" : p.media_type,
-      legenda: (p.caption || "").slice(0, 400), link: p.permalink });
+      legenda: (p.caption || "").slice(0, 400), link: p.permalink, img: p.thumbnail_url || p.media_url || null });
   }
   prox = j.paging?.next || null;
 }
