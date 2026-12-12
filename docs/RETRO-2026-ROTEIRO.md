@@ -1,6 +1,6 @@
-# Retrô 2026, roteiro v3 (12/12/2026, para aprovar antes de gravar voz)
+# Retrô 2026, roteiro v4 (12/12/2026, para aprovar antes de gravar voz)
 
-Vertical 1080x1920, ~85 s, voz Ana Alice, trilha própria, clipes sempre mudos. Contagem 3, 2, 1 só antes do bloco final.
+Vertical 1080x1920, ~90 s, voz Ana Alice, trilha própria, clipes sempre mudos. Contagem 3, 2, 1 só antes do bloco final.
 
 ## Números (conferidos no Instagram pela API em 12/12, cruzando cada ID com o git)
 Fonte: workflow `ig-insights.yml` modo `inventario` (run 49008254057). 453 posts no feed de 13/05 a 12/12/2026, 1.022 seguidores.
@@ -35,8 +35,9 @@ pôr "450 posts" na tela, conferir o número que aparece no app.
 | 1 | 3 a 11 s | contador sobe até 670, capas de notícia passando | "Seiscentas e setenta notícias no site. Todas em português." |
 | 2 | 11 a 21 s | grade de cápsulas, 93, fotos de época | "Noventa e três cápsulas contando a história do Pearl Jam. As curiosidades, os bastidores, o que quase ninguém sabia." |
 | 3 | 21 a 29 s | mosaico de reels, 25 + 21 | "Vinte e cinco domingos de resumão. E vinte e um especiais." |
-| 4 | 29 a 37 s | Show da Semana, Uma IA ouviu, Top 5, Hard to Imagine | "Shows históricos, um por um. Uma IA ouvindo a música e a letra. E histórias de vocês, difíceis de imaginar." |
-| 5 | 37 a 41 s | artes do quiz já postadas | "Quiz de quarta, com as bandas daqui fazendo pergunta." |
+| 4 | 29 a 37 s | Show da Semana, Uma IA ouviu, Top 5 | "Shows históricos, um por um. Uma IA ouvindo a música e a letra. E curiosidades que quase ninguém conhece." |
+| 4b | 37 a 45 s | capas do Hard to Imagine (Natália, polaroides borradas de Eddu e Rodrigo) + "Difícil de imaginar. Mas aconteceu comigo." | "E o nosso quadro novo, o Hard to Imagine: histórias de fãs com a banda. A gente fica muito feliz com cada uma que chega. Tem uma sua? Manda pra gente." |
+| 5 | 45 a 49 s | artes do quiz já postadas | "Quiz de quarta, com as bandas daqui fazendo pergunta." |
 | 6 | 41 a 53 s | mapa e cartazes das 12 bandas (tributo ao Pearl Jam e ao Eddie) | "E as bandas que tocam Pearl Jam e Eddie Vedder por aqui. A gente valoriza cada show de vocês. Em 2027, queremos anunciar muito mais." |
 | 7 | 53 a 61 s | fotos do Ibirapuera (sem cobrir rosto) | "E aí o Eddie veio. A gente estava lá, nos dois dias." |
 | 8 | 61 a 68 s | guitarra verde no palco + Sérgio | "E a guitarra verde que ele tocou em Lukin era brasileira. Feita pelo Sérgio Vedder." |
