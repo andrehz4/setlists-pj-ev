@@ -6,6 +6,9 @@ on:
       quantos:
         description: "Quantos posts (mais novos primeiro)"
         default: "80"
+      modo:
+        description: "insights (números dos últimos posts) ou inventario (lista tudo, sem métricas)"
+        default: "insights"
 permissions:
   contents: read
 jobs:
@@ -18,8 +21,20 @@ jobs:
         with:
           node-version: '22'
       - name: Lê os números
+        if: inputs.modo != 'inventario'
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           QUANTOS: ${{ inputs.quantos }}
         run: node scripts/ig-insights/coletar.mjs "$QUANTOS"
+      - name: Inventário completo
+        if: inputs.modo == 'inventario'
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: node scripts/ig-insights/inventario.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: inputs.modo == 'inventario'
+        with:
+          name: inventario
+          path: inventario.json
