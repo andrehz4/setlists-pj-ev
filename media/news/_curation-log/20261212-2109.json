@@ -1,0 +1,12 @@
+{
+  "runAt": "2026-12-12T21:08Z",
+  "marco": "18:00 BRT",
+  "pendingTotal": 2,
+  "distribution": { "midia": 2, "community-digest": 0, "community-spotlight": 0, "shop": 0 },
+  "approved": [
+    { "id": "c2c8593141", "titulo": "Mike McCready conta ao Howard Stern a crise de Crohn antes de abrir para os Stones", "kind": "midia" }
+  ],
+  "skipped": [
+    { "id": "10bc3a1c5f", "title": "O dia em que Mike McCready ficou preso no banheiro (Terra)", "reason": "republicação de Tenho Mais Discos Que Amigos (mesmo texto, truncado)" }
+  ]
+}
