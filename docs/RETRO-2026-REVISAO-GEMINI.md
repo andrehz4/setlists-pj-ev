@@ -134,3 +134,67 @@ Abaixo, a avaliação de cada bloco original (todas as falas novas sem travessã
   * **Retrospectiva centrada na página não fura a bolha dos `1.022` seguidores:** quem não segue você ainda não se importa com "nossos quadros", mas se importa com **Eddie Vedder no Ibirapuera e a guitarra brasileira no palco**. Trazer os blocos 7 e 8 para os primeiros 10 segundos é o que faz um não-seguidor assistir até o fim.
   * **Motor gratuito de compartilhamento:** com `1.022` seguidores, seu maior pico de alcance virá de **reposts nos Stories**. Você tem o Sérgio Vedder, a Natália e **12 bandas cover** citadas no vídeo: marque/mencione na legenda para que todos repostem para públicos 100% qualificados de fãs de Pearl Jam.
   * **Divergência `552` (app) vs. `453` (API):** não coloque total de posts do feed na tela enquanto os `99` posts de diferença não forem explicados. Se o número gigante do vídeo contradisser o número no topo do perfil, você perde credibilidade à toa nos comentários. Fique nos `670` do site e `93` cápsulas.
+
+---
+# Segunda revisão (v6 -> v7), 12/12/2026
+
+### 1. A rajada da v6 resolve o pedido do Andre sem matar a retenção?
+
+Não resolve os dois lados ao mesmo tempo: ela derruba a retenção entre os segundos 26 e 38 e, paradoxalmente, não entrega o que o Andre pediu. Repare na frase dele: *"mesmo de maneira rápida, tinha que **falar** o quadro tal, pro pessoal lembrar. E valorizar."* Card mudo passando em menos de um segundo parece crédito acelerado de fim de programa, não valorização de trabalho.
+
+Os defeitos técnicos dessa rajada na v6:
+
+* **0,8 s não dá leitura real para 12 peças inéditas seguidas:** após cada corte seco, o olho leva cerca de 0,3 s só para refocar. Sobram 0,5 s para o cérebro ler o título grande do quadro e ainda reconhecer a capa real (que já tem textos próprios da arte original). A partir do quarto card, vira efeito estroboscópico: só quem criou as artes reconhece; o seguidor cansa a vista e arrasta pra cima.
+* **A voz parada por ~10 segundos cria um buraco no meio do vídeo:** até os 26 s, a Ana Alice é o fio condutor. Quando ela diz *"E teve quadro pra todo gosto"* e some por quase 10 segundos, o cérebro do usuário de Reels interpreta que o conteúdo acabou e entrou uma vinheta de saída. Além disso, 12 efeitos sonoros batendo a cada 0,8 s viram uma metralhadora que briga com a guitarra e a bateria da trilha.
+* **12 em fila é demais e a lista está inflada por repetições:**
+  * *Cobertura ao vivo (Ibirapuera)* (item 11) já abriu o vídeo em destaque no Bloco 1.
+  * *Agenda da semana* (item 7) e *Agenda Eddie Vedder Cover* (item 8) aparecem na rajada e repetem o assunto 5 segundos depois no Bloco 7 (o das 12 bandas).
+  * *Tutorial do site* (item 9) e *Stories todo dia* (item 10) não são quadros de entretenimento; são infraestrutura e presença diária (e jogar os `183 dias` de stories em 0,8 s sem número desperdiça uma marca forte de constância).
+* **A ordem esconde o ouro e tropeça na "IA":**
+  * Os *Especiais (Montana Grind, Rodman, turnê do desarmamento)* têm enorme apelo pra fã, mas ficaram em 12º lugar, quando o público já desistiu de ler.
+  * Estampar *"Uma IA ouviu"* grande no 3º card contradiz o acerto de vocês de tirar "IA" da locução e lembra o seguidor de automação no meio do Reel.
+  * *Tutorial do site* no meio de *Agenda* e *Especiais* quebra o clima emocional de fã.
+
+### 2. Como adaptar para mostrar TUDO e valorizar cada quadro mantendo o vídeo vivo
+
+A saída é **não empilhar 12 itens mudos num lugar só**. Sem cortar nenhum item do trabalho do Andre, você redistribui 5 itens para os blocos onde eles já pertencem por assunto e transforma os 7 quadros editoriais restantes em uma **Vitrine Falada em Dois Atos**, com a Ana Alice puxando cada nome no ritmo da trilha:
+
+1. **Realocação inteligente (5 itens saem da rajada e ganham mais peso nos blocos certos):**
+   * **Cobertura ao vivo (Ibirapuera):** entra na fala do **Bloco 1** (3 a 9 s), junto dos `15 especiais`.
+   * **Tutorial do site + Stories todo dia (`183 dias`):** entram no **Bloco 3** (15 a 23 s) ao lado das `670` notícias do site e do selo `281 NO FEED`. Assim você mostra o site funcionando no tutorial e valoriza os `183 dias` na voz, sem embolar `670` e `281` no ouvido.
+   * **Agenda da semana + Agenda Eddie Vedder Cover:** entram juntas no **Bloco 7** (43 a 51 s) abrindo o mapa das `12` bandas. Isso elimina a duplicidade e resolve o pedido do Andre de valorizar explicitamente os tributos tanto de **Pearl Jam** quanto de **Eddie Vedder**.
+
+2. **Vitrine Falada em Dois Atos para os 7 quadros editoriais (15 s no total, média de 2,1 s por quadro):**
+   * **Ato 1: História, pesquisa e música (28 a 37 s, 9 s para 4 quadros):** *Especiais* (3 s abrindo em leque as capas de *Montana Grind*, *Rodman* e *turnê do desarmamento*), *Show da Semana* (2 s), *Música em 4 décadas* com *Better Man* (2 s) e *Som x Letra* com a capa de *Black* na frente e *Jeremy/Daughter* ao fundo (2 s, usando o subtítulo **SOM X LETRA** na tela e **Som e Letra** na voz, zero menção a IA).
+   * **Ato 2: Os clássicos da rotina semanal (37 a 43 s, 6 s para 3 quadros):** *Quiz de Quarta* (2 s), *Top 5 da semana* (2 s) e *Resumão de domingo* (2 s).
+   * **Formato visual:** nada de card chapado nem 12 efeitos sonoros. Fixe um rótulo limpo no topo seguro da tela com o nome do quadro e faça as capas reais entrarem com zoom curto ou em leque exatamente na sílaba em que a Ana Alice cita o quadro. Use efeito sonoro apenas na entrada do Bloco 5 e na virada para o Bloco 6.
+
+3. **Ordem final e ajustes nos outros três pedidos do Andre:**
+   * **Inverter Bandas (Bloco 7) com Hard to Imagine (Bloco 8):** na v6, o bloco das bandas terminava falando *"Em 2027..."* e o bloco seguinte abria repetindo *"2027"*. Colocando as **12 Bandas** antes e o **Hard to Imagine** logo depois (51 a 58 s), você separa os dois "2027", dá um respiro afetivo ao quadro novo dizendo com calor humano que **adoram receber histórias de fãs**, e deixa essa emoção perto do convite final.
+   * **A grande chamada do Andre no Bloco 9:** mantemos exatamente a frase que ele quer (*"Quem sabe o Pearl Jam no Brasil em 2027? E se não vier, a gente noticia cada segundo"*). Para não soar boato de produtora nem anticlímax, abrimos a frase conectando com o Eddie em 2026 e colocamos na tela `2027: QUEM SABE A BANDA INTEIRA?` virando para `CADA SEGUNDO POR AQUI`. Assim o *"se não vier"* soa como jura de fidelidade diária ao fã.
+
+### 3. Duração nova: quanto muda e por quê
+
+* **Nova duração: 72 segundos** (apenas **+4 segundos** em relação aos 68 s da v6, e **+12 segundos** acima da trava de 60 s da v5).
+* **Por que vale passar dos 60 s aqui:** em 58 ou 60 segundos é fisicamente impossível manter os 15 segundos iniciais de emoção (que seguram quem ainda não segue a página) e ao mesmo tempo citar todas as frentes de trabalho numa locução natural a `1,05x/1,10x`. Esses 12 segundos extras compram voz humana sem pressa e leitura real para tudo o que foi construído desde abril.
+* **Como dobramos o tempo de cada quadro adicionando só 4 segundos à v6:** limpamos 3 repetições da rajada, levamos 2 itens para o bloco do site/stories e cortamos 3 segundos mortos que sobravam no bloco final da v6 (que tinha 8 segundos para uma frase de 4 segundos). Resultado: cada quadro salta de **0,8 s mudo** para **2,0 s a 3,0 s falados**, quase na mesma metragem.
+
+### 4. Roteiro final completo (v7)
+
+| Bloco | Tempo | Tela | Fala |
+|---|---|---|---|
+| 0 | 0 a 3 s | Cortes mudos da banda (< 1 s, com moldura) + flash rápido do Ibirapuera e da guitarra verde | "Que ano pra quem respira Pearl Jam no Brasil." |
+| 1 | 3 a 9 s | Fotos próprias do Ibirapuera em movimento + selo grande "15 ESPECIAIS" e rótulo "COBERTURA AO VIVO" | "O Eddie veio pro Ibirapuera. A gente estava lá nos dois dias, com cobertura ao vivo e quinze especiais." |
+| 2 | 9 a 15 s | Foto/corte da guitarra verde no palco + carrossel real da Brazilcaster (23/11) | "No palco, a guitarra verde de Lukin e Wishlist era brasileira: a Brazilcaster, feita pelo Sérgio Vedder." |
+| 3 | 15 a 23 s | Corte 1 (15 a 19,5 s): contador "670" + selo "281 NO FEED" + tela rápida do "TUTORIAL DO SITE". Corte 2 (19,5 a 23 s): tira vertical acelerada de stories + número grande "183 DIAS DE STORIES" | "Desde abril, seiscentas e setenta notícias em português no site, com tutorial e tudo. Nos stories, cento e oitenta e três dias no ar." |
+| 4 | 23 a 28 s | Grade viva dos carrosséis das cápsulas + número grande "93" | "Noventa e três cápsulas revirando a história e os bastidores do Pearl Jam." |
+| 5 | 28 a 37 s | Vitrine Ato 1 (nome no topo + capas reais no beat da voz): 1) "ESPECIAIS" em leque com Montana Grind, Rodman e turnê do desarmamento (3 s); 2) "SHOW DA SEMANA" com fichas reais (2 s); 3) "MÚSICA EM 4 DÉCADAS" com capa de Better Man (2 s); 4) "SOM X LETRA" com capa de Black na frente e Jeremy/Daughter atrás (2 s) | "Nos Especiais, teve Montana Grind, Rodman e a turnê do desarmamento. Rolou Show da Semana, Better Man no Música em Quatro Décadas e Black no Som e Letra." |
+| 6 | 37 a 43 s | Vitrine Ato 2 (2 s cada, sincronizado com a voz): 1) "QUIZ DE QUARTA" (artes nº 1 a 4); 2) "TOP 5 DA SEMANA" (capa mais forte); 3) "RESUMÃO DE DOMINGO" (mosaico vivo dos reels) | "Toda semana bateu ponto: Quiz de Quarta, Top Cinco da Semana e o Resumão de domingo." |
+| 7 | 43 a 51 s | Corte 1 (43 a 46 s): capas lado a lado de "AGENDA DA SEMANA" e "AGENDA EDDIE VEDDER COVER". Corte 2 (46 a 51 s): mapa e cartazes das bandas + número grande "12" | "Abrimos a Agenda da Semana pras doze bandas tributo de Pearl Jam e Eddie Vedder pelo país. Que façam muito mais shows em 2027." |
+| 8 | 51 a 58 s | Título "HARD TO IMAGINE" + capa nítida da Natália à frente e as outras duas desfocadas atrás (ou Eddu e Rodrigo nítidos se sair após 21/12) | "Nosso quadro novo é o Hard to Imagine, com histórias reais de quem cruzou o caminho da banda. A gente adora receber as histórias de vocês." |
+| 9 | 58 a 67 s | 58 a 59,5 s: contagem seca "3, 2, 1" na bateria. 59,5 a 64 s: cortes rápidos de palco + "2027: QUEM SABE A BANDA INTEIRA?". 64 a 67 s: vira para "CADA SEGUNDO POR AQUI" | "Em 2026 o Eddie veio. Quem sabe o Pearl Jam no Brasil em 2027? E se não vier, a gente noticia cada segundo." |
+| 10 | 67 a 72 s | Selo @smufdpj na área central segura + chamada curta "CONTA SUA HISTÓRIA PRA GENTE" | "De fã pra fã, obrigado. Tem uma história com a banda? Conta pra gente." |
+
+**Lembretes finais antes de gravar a voz:**
+* Mantenham as checagens pendentes da v6: validar no perfil se *"nos dois dias"* e o registro da guitarra verde no palco + Sérgio batem 100% com o que foi publicado, e continuar deixando o total geral de posts do perfil fora da tela enquanto a diferença entre `552` e `453` não for explicada.
+* Na edição da voz da Ana Alice (`1,05x` a `1,10x`), deixem um micro-respiro de `0,3 s` antes do Bloco 8 (*Hard to Imagine*) para destacar a virada emocional antes da subida final do `3, 2, 1`.
