@@ -198,3 +198,49 @@ A saída é **não empilhar 12 itens mudos num lugar só**. Sem cortar nenhum it
 **Lembretes finais antes de gravar a voz:**
 * Mantenham as checagens pendentes da v6: validar no perfil se *"nos dois dias"* e o registro da guitarra verde no palco + Sérgio batem 100% com o que foi publicado, e continuar deixando o total geral de posts do perfil fora da tela enquanto a diferença entre `552` e `453` não for explicada.
 * Na edição da voz da Ana Alice (`1,05x` a `1,10x`), deixem um micro-respiro de `0,3 s` antes do Bloco 8 (*Hard to Imagine*) para destacar a virada emocional antes da subida final do `3, 2, 1`.
+
+
+---
+
+## Terceira revisão (v8, site incluído, 12/12/2026)
+
+### Onde o site entra e ajuste de ritmo
+
+- **Estrutura:** dividir o antigo **Bloco 3** em **3A e 3B** (mantendo a numeração de 0 a 10 para não bagunçar os áudios já gravados). A emenda fica natural: os blocos 1 e 2 fecham no Ibirapuera, o **3A** abre o site com as notícias, letras e a Timeline (que desemboca justamente no Ibirapuera 2026), e o **3B** mostra o diferencial interativo (Cifras & Tabs com som, Fórum e Gerador de Setlist) fechando nos tutoriais e 183 dias de stories, que servem de ponte de volta para o feed do Instagram (blocos 4 a 8).
+- **Velocidade de voz sugerida:** **1,14x** (ou **1,15x** se as novas falas vierem mais pausadas). Como a v7 deu 81 s a 1,08x (~219 palavras faladas + 1,8 s de contagem e respiro), a v8 com **238 palavras faladas** fecha em **~83 s a 1,14x**, dentro do teto de 85 s e sem soar corrida.
+
+### Quais blocos regravar (e quais reaproveitar)
+
+- **Regravar (5 trechos):** **1** (corrige `"pro Ibirapuera"` para `"para o Ibirapuera"` e enxuga 3 palavras), **3A** (novo), **3B** (novo), **7** (enxugado) e **8** (enxugado).
+- **Reaproveitar intactos da v7 (7 blocos, só subir a velocidade na edição para 1,14x):** **0, 2, 4, 5, 6, 9 e 10**. *(No Bloco 9, os anos foram apenas escritos por extenso na tabela; a fala gravada é idêntica à da v7.)*
+
+---
+
+### Retrô 2026, Roteiro v8
+
+Vertical 1080x1920, **~83 s**, voz Ana Alice a **1,14x**, trilha própria, clipes sempre mudos. Efeito sonoro só na entrada do bloco 5 e na virada para o 6. Respiro de 0,3 s antes do bloco 8. Contagem 3, 2, 1 só na entrada do bloco 9.
+
+| Bloco | Tempo | Tela | Fala |
+|---|---|---|---|
+| **0** *(reaproveitar)* | 0 a 3 s | Cortes mudos da banda (< 1 s, com moldura) + flash rápido do Ibirapuera e da guitarra verde | "Que ano pra quem respira Pearl Jam no Brasil." |
+| **1** *(regravar)* | 3 a 8 s | Fotos próprias do Ibirapuera em movimento + selo grande "15 ESPECIAIS" e rótulo "COBERTURA AO VIVO" | "O Eddie veio para o Ibirapuera: dois dias de cobertura ao vivo e quinze especiais." |
+| **2** *(reaproveitar)* | 8 a 13,5 s | Foto/corte da guitarra verde no palco + carrossel real da Brazilcaster (23/11) | "No palco, a guitarra verde de Lukin e Wishlist era brasileira: a Brazilcaster, feita pelo Sérgio Vedder." |
+| **3A** *(regravar, novo)* | 13,5 a 24 s | **13,5 a 16,5 s:** domínio `somaisumfadepearljam.com.br` + tela real com rótulo "NOTÍCIAS" no topo + contador "670" (selo menor "281 NO FEED"). **16,5 a 20 s:** tela real da seção com rótulo "LETRAS • 227 MÚSICAS" no topo, rolando tradução e interpretação. **20 a 24 s:** gravação real do tutorial com rótulo "TIMELINE • 25 SHOWS NO BRASIL" no topo e faixa "PORTO ALEGRE 2005 → IBIRAPUERA 2026 • SETLIST COMPLETO" | "Desde abril, o site reúne seiscentas e setenta notícias em português, duzentas e vinte e sete letras traduzidas e interpretadas, e a Timeline dos vinte e cinco shows no Brasil." |
+| **3B** *(regravar, novo)* | 24 a 36,5 s | **24 a 30 s:** gravações reais dos tutoriais de Cifras e Tab com rótulo "CIFRAS & TABS" no topo, mostrando a TAB correndo, o mixer (volume, mudo e solo no baixo do Jeff) e o baterista da fase. **30 a 33 s:** cortes rápidos com telas reais e nome no topo ("FÓRUM • TÓPICOS SEMANAIS", "GERADOR DE SETLIST") + flash em grade das demais seções ("RANKING", "RARIDADES", "DEEP", "ÁLBUNS", "GALERIA", "DESTAQUES", "BANDA"). **33 a 36,5 s:** tira vertical acelerada dos tutoriais nos stories (Timeline, Cifras, Tab, Agenda) + número grande "183 DIAS DE STORIES" | "Tem Cifras e Tabs com som: dá para ouvir só o baixo do Jeff, com o baterista certo de cada fase. Tem fórum, gerador de setlist e tutorial nos cento e oitenta e três dias de stories." |
+| **4** *(reaproveitar)* | 36,5 a 40,5 s | Grade viva dos carrosséis das cápsulas + número grande "93" | "Noventa e três cápsulas revirando a história e os bastidores do Pearl Jam." |
+| **5** *(reaproveitar)* | 40,5 a 49,5 s | Vitrine Ato 1 (nome no topo + capas reais no beat da voz): 1) "ESPECIAIS" em leque com Montana Grind, Rodman e turnê do desarmamento (3 s); 2) "SHOW DA SEMANA" com fichas reais (2 s); 3) "MÚSICA EM 4 DÉCADAS" com capa de Better Man (2 s); 4) "SOM X LETRA" com capa de Black na frente e Jeremy/Daughter atrás (2 s) | "Nos Especiais, teve Montana Grind, Rodman e a turnê do desarmamento. Rolou Show da Semana, Better Man no Música em Quatro Décadas e Black no Som e Letra." |
+| **6** *(reaproveitar)* | 49,5 a 54,5 s | Vitrine Ato 2 (1,5 a 2 s cada, sincronizado com a voz): 1) "QUIZ DE QUARTA" (artes nº 1 a 4); 2) "TOP 5 DA SEMANA" (capa mais forte); 3) "RESUMÃO DE DOMINGO" (mosaico vivo dos reels) | "Toda semana bateu ponto: Quiz de Quarta, Top Cinco da Semana e o Resumão de domingo." |
+| **7** *(regravar)* | 54,5 a 60 s | **54,5 a 57 s:** capas lado a lado de "AGENDA DA SEMANA" e "AGENDA EDDIE VEDDER COVER" + corte rápido da tela real do tutorial "AGENDA" do site. **57 a 60 s:** mapa e cartazes das bandas + número grande "12" | "Teve Agenda da Semana com doze bandas tributo de Pearl Jam e Eddie Vedder pelo país." |
+| **8** *(regravar)* | 60 a 66 s | *(0,3 s de respiro na entrada)* Título "HARD TO IMAGINE" + capa nítida da Natália à frente e as outras duas desfocadas atrás (ou Eddu e Rodrigo nítidos se sair após 21/12) | "Nosso quadro novo, Hard to Imagine, traz histórias reais de quem cruzou o caminho da banda." |
+| **9** *(reaproveitar)* | 66 a 78,5 s | **66 a 67,5 s:** contagem seca "3, 2, 1" na bateria. **67,5 a 74,5 s:** cortes rápidos de palco + "2027: QUEM SABE A BANDA INTEIRA?". **74,5 a 78,5 s:** vira para "CADA SEGUNDO POR AQUI" | "Em dois mil e vinte e seis o Eddie veio. Quem sabe o Pearl Jam no Brasil em dois mil e vinte e sete? E se não vier, a gente noticia cada segundo." |
+| **10** *(reaproveitar)* | 78,5 a 83 s | Selo `@smufdpj` + endereço `somaisumfadepearljam.com.br` na área central segura + chamada curta "CONTA SUA HISTÓRIA PRA GENTE" | "De fã pra fã, obrigado. Tem uma história com a banda? Conta pra gente." |
+
+---
+
+### Resumo das mudanças (v7 → v8)
+
+1. **Bloco 3 dividido em 3A e 3B** para dar protagonismo real ao site sem virar lista: a voz destaca 670 notícias, 227 letras traduzidas e interpretadas, Timeline dos 25 shows no Brasil, Cifras e Tabs com som (isolando o baixo do Jeff e com o baterista certo de cada fase), Fórum, Gerador de Setlist e os tutoriais nos 183 dias de stories; as demais seções (Ranking, Raridades, Deep, Álbuns, Galeria, Destaques e Banda) entram em flash visual com telas reais e nome no topo.
+2. **Bloco 1 corrigido e enxugado:** trocado `"pro Ibirapuera"` por `"para o Ibirapuera"` (evitando a leitura "PRÓ") e economizadas 3 palavras mantendo cobertura ao vivo, dois dias e quinze especiais.
+3. **Blocos 7 e 8 enxugados para caber em 83 s:** removida a repetição de 2027 no Bloco 7 (já está no Bloco 9) e a repetição de "histórias" no Bloco 8 (já está no CTA do Bloco 10), sem cortar nenhum quadro. A tela do Bloco 7 ganhou um corte rápido da tela do tutorial da Agenda do site.
+4. **Bloco 10:** mantida a fala intacta, adicionando `somaisumfadepearljam.com.br` na tela junto ao `@smufdpj`.
+5. **Velocidade e padronização:** velocidade sugerida ajustada de 1,08x para **1,14x** (~83 s totais) e anos do Bloco 9 escritos por extenso na tabela.
