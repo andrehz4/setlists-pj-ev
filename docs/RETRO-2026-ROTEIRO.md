@@ -52,7 +52,7 @@ Rumor da volta com baterista NÃO entra como fato.
 
 ## Pendências antes de gravar
 - Andre aprovar a v5.
-- Trilha com guitarra e bateria marcada (nada com cara de institucional).
+- Trilha APROVADA 12/12 (opção A): trilha-hz `hz-pj-01a` "HZ PJ 01 Rapido Claro" a partir de 24 s nos blocos 0 a 9; bloco 10 só a pista de guitarra do `hz-pj-05b` "Hino Lento" (stems no SSD, entrega-setlists.json). Suno Premier, uso comercial. Voz com pausas de 0,25 s dá 106 s (bloco 10 começa em 88,4 s). Audição: reels-especiais/retro-2026/audicao/retro-trilha-A.mp3.
 - Se sair depois de 21/12, Eddu e Rodrigo já estarão postados: mostrar nítidos.
 - Contar quizzes no perfil; conferir quantos especiais subiram à mão.
 - Conferir se "nos dois dias" e o guitarra verde no palco + Sérgio batem com o que foi postado.
