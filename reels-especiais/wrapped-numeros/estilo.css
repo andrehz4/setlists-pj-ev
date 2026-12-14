@@ -1,0 +1,65 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+body { font-family: "Inter", sans-serif; font-weight: 700; -webkit-font-smoothing: antialiased; }
+body.comfoto::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.55); }
+.s { position: relative; width: 1080px; height: 1350px; text-align: center; }
+.s > * { position: absolute; left: 0; right: 0; }
+
+.topo { top: 52px; font-size: 76px; line-height: .92; letter-spacing: -.045em; }
+.topo.esq { text-align: left; left: 56px; font-size: 84px; }
+.num { top: 400px; font-size: 330px; line-height: .8; letter-spacing: -.06em; }
+.num small { font-size: 150px; letter-spacing: -.04em; margin-left: 18px; }
+.rot { top: 690px; font-size: 92px; line-height: .9; letter-spacing: -.045em; }
+.sub { top: 790px; font-size: 34px; font-weight: 600; letter-spacing: -.01em; }
+.mini { top: 330px; font-size: 34px; font-weight: 600; }
+.marca { top: auto; bottom: 46px; font-family: Georgia, serif; font-weight: 700; font-size: 38px; line-height: .95;
+  letter-spacing: -.01em; }
+
+/* dígito fatiado: a peça do meio fica, topo e base deslocam */
+.fat { position: relative; display: inline-block; }
+.fat .a { clip-path: inset(11% 0 12% 0); display: inline-block; }
+.fat .b, .fat .c { position: absolute; left: 0; top: 0; }
+.fat .b { clip-path: inset(0 0 91.5% 0); transform: translateY(-3.5%) scaleX(1.04); }
+.fat .c { clip-path: inset(90.5% 0 0 0); transform: translateY(3.5%) scaleX(1.04); }
+
+/* 1: amarelo, disco em traço, número e ano */
+.s1 .disco { left: -330px; top: 300px; right: auto; }
+.s1 .n1 { top: 200px; font-size: 640px; left: 40px; }
+.s1 .faixa { top: 815px; display: flex; align-items: center; gap: 28px; padding-left: 250px; font-size: 62px;
+  letter-spacing: -.04em; }
+.s1 .faixa i { flex: 1; height: 44px; background: #000; }
+.s1 .n1b { top: 905px; font-size: 300px; left: 20px; }
+
+/* 3: mapa e lista */
+.s3 .mapa { top: 110px; display: flex; justify-content: center; }
+.s3 .pilula { top: 720px; left: 50%; right: auto; transform: translateX(-50%); border: 4px solid #000; border-radius: 16px;
+  padding: 8px 22px 6px; font-size: 38px; white-space: nowrap; letter-spacing: -.02em; }
+.s3 .lista { top: 800px; font-size: 72px; line-height: 1.04; letter-spacing: -.04em; }
+
+/* 4: quatro fotos nos cantos */
+.q { position: absolute; width: 300px; height: 300px; background-size: cover; background-position: center; }
+.q1 { left: 110px; top: 230px; } .q2 { right: 110px; left: auto; top: 230px; }
+.q3 { left: 110px; top: 900px; } .q4 { right: 110px; left: auto; top: 900px; }
+.s4 .num { top: 470px; font-size: 380px; }
+.s4 .rot { top: 790px; font-size: 96px; }
+
+/* 5: ícone em cima, número embaixo */
+.s5 .icone { top: 210px; }
+.s5 .num { top: 560px; font-size: 270px; }
+.s5 .rot { top: 820px; font-size: 110px; }
+.s5 .sub { top: 935px; }
+
+/* 6 */
+.s6 .num { top: 330px; font-size: 360px; }
+.s6 .rot { top: 700px; }
+.s6 .icone { top: 920px; }
+
+/* 7: número gigante vazando, texto sobre ele */
+.s7 .gigante { top: 430px; font-size: 560px; left: -20px; right: -20px; letter-spacing: -.04em; }
+.s7 .sobre { top: 650px; height: 112px; padding-top: 10px; font-size: 92px; letter-spacing: -.045em; background: #E040A0; }
+.s7 .m2 { top: 960px; }
+
+/* 8: faixa de foto, número embaixo */
+.faixafoto { top: 250px; height: 520px; background-size: cover; background-position: center 35%; }
+.s8 .n8 { top: 790px; font-size: 290px; }
+.s8 .r8 { top: 1050px; font-size: 60px; }
