@@ -7,6 +7,9 @@
 //   cidade e UF do cadastro da casa (a menção na legenda pode ser o artista da abertura);
 //   arte do post (post.arte, lida pelo curador, ver scripts/agenda/arte/): por último, só COMPLETA a legenda:
 //   show que a legenda já tem ganha o que faltou (hora, casa, cidade); data que ela não tem vira show novo.
+// Banda com `soAgenda: true` (bandas.json, ex. Blaymorphed, que posta a agenda do mês certinha): só o post de agenda
+//   cria show, e a agenda mais nova manda no MÊS inteiro (data que saiu dela some). Aviso solto, post de casa e arte
+//   só completam. Bug 14/12/2026: "dia 17/12 tem mais stones_bar" (post de 13/11) virou show que não existia.
 import { showsDoPostDeAgenda, detalhesDoPostDoDia } from "./extrair.mjs";
 import { showsEmBlocos } from "./extrair-blocos.mjs";
 import { showDoAvisoSolto } from "./extrair-solto.mjs";
@@ -52,6 +55,10 @@ export function montarAgenda(banda, posts, hoje) {
     const novos = new Map();
     for (const s of shows) (novos.get(s.data) || novos.set(s.data, []).get(s.data)).push({ ...s, hora: s.hora || null, fonte: p.link });
     const completa = shows.length >= 2; // agenda de verdade: o post mais novo manda no dia inteiro
+    if (banda.soAgenda && completa) { // agenda do mês: apaga o que havia nos meses que ela cobre
+      const meses = new Set(shows.map((s) => s.data.slice(0, 7)));
+      for (const d of [...porData.keys()]) if (meses.has(d.slice(0, 7))) porData.delete(d);
+    }
     for (const [data, lista] of novos) {
       const antes = porData.get(data) || [];
       if (completa) {
@@ -83,6 +90,7 @@ export function montarAgenda(banda, posts, hoje) {
       continue;
     }
     if (conhecidos && !d.casa) continue;
+    if (banda.soAgenda) continue; // só o post de agenda cria show
     const solto = showDoAvisoSolto(p.legenda, p.data, banda);
     if (!solto) continue;
     if (p.casaDona) Object.assign(solto, { casa: p.casaDona.conta, casaNome: p.casaDona.nome || null,
@@ -95,7 +103,7 @@ export function montarAgenda(banda, posts, hoje) {
     }
     porData.set(solto.data, [...ja, { ...solto, fonte: p.link }]);
   }
-  for (const p of ordenados) for (const a of p.arte || []) completarComArte(porData, a, p.link);
+  for (const p of ordenados) for (const a of p.arte || []) if (!banda.soAgenda || porData.has(a.data)) completarComArte(porData, a, p.link);
   return [...porData.values()].flat()
     .filter((s) => s.data >= hoje && dataExiste(s.data))
     .sort((a, b) => a.data.localeCompare(b.data) || String(a.hora || "").localeCompare(String(b.hora || "")))
