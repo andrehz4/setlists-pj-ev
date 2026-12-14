@@ -2,6 +2,7 @@
 //   Post de agenda do mês, uma linha por show:
 //     Blaymorphed:  "Sex 09 - barrockclub_ - São Bernardo - SP"  (dia, casa, cidade, UF)
 //     Black Circle: "📍 10/10 // Rio de Janeiro/RJ"               (dia/mês, cidade/UF; casa vem no post do dia)
+//                   "📍 18/12 // Brasília/DF Temporâneo"          (dia/mês, cidade/UF e a casa colada)
 //     PJ Ribeirão:  "08/10 • Araxá/MG — oktobeeraraxa"           (dia/mês, cidade/UF, casa)
 //   Post do dia: "HOJE 10/09 ... stones_bar" -> completa a casa e o horário de um show já conhecido.
 const MESES = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -33,12 +34,15 @@ function local(partes) {
     if (/evento fechado/i.test(p)) { out.fechado = true; continue; }
     const cuf = p.match(/^(.+?)\s*[/-]\s*([A-Z]{2})$/);
     if (cuf) { out.cidade = cuf[1].trim(); out.uf = cuf[2]; continue; }
+    // "Brasília/DF Temporâneo" (Black Circle, 12/2026): cidade/UF e a casa depois, sem separador
+    const cufCasa = p.match(/^(.+?)\s*\/\s*([A-Z]{2})\s+(.+)$/);
+    if (cufCasa) { out.cidade = cufCasa[1].trim(); out.uf = cufCasa[2]; out.casaNome = cufCasa[3].trim(); continue; }
     if (/^[A-Z]{2}$/.test(p)) { out.uf = p; continue; }
     if (!out.casa && ehHandle(p)) { out.casa = p; continue; }
     soltos.push(p);
   }
   // texto solto: com cidade/UF já achada é o nome da casa ("Teatro Ademir Rosa"); sem ela, é a cidade
-  if (out.uf && out.cidade) out.casaNome = soltos[0] || null;
+  if (out.uf && out.cidade) out.casaNome ||= soltos[0] || null;
   else if (soltos.length) [out.cidade, out.casaNome] = [soltos.at(-1), soltos.length > 1 ? soltos[0] : null];
   return out;
 }
