@@ -23,3 +23,4 @@ a regra antiga reproduzindo o erro e o código atual fazendo o certo. Roda junto
 | `tab-mudo-solo.test.mjs` | M e S da mesa da TAB só mexiam na partitura, o som continuava | 02/12/2026 |
 | `tab-baterista.test.mjs` | TAB mostrava Matt Cameron em toda bateria e o card não reconhecia o Dave Abbruzzese | 02/12/2026 |
 | `tab-braco-baixo.test.mjs` | braço da TAB com as cordas de cabeça pra baixo, nota do topo cortada e TAMANHO sem efeito no celular | 02/12/2026 |
+| `reel-segunda-nao-posta.test.mjs` | dois resumões semanais: cron de reserva atrasado rodou segunda 00:43 BRT e postou a W51 (trava de domingo dependia de variável que não existia) | 14/12/2026 |

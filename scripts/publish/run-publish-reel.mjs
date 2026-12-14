@@ -19,7 +19,7 @@ import { thumbOffsetMsFor } from "./reel-video.mjs";
 import { montarReel } from "./reel/montar-reel.mjs";
 import { readLog, writeLog, espelharNoFacebook, avisarReel, avisarFalha } from "./reel/registro.mjs";
 import { publishReelComFallback } from "./reel/fallback.mjs";
-import { entradaFalha, foraDaJanela } from "./reel/pendente.mjs";
+import { entradaFalha, pularForaDoDomingo } from "./reel/pendente.mjs";
 import { retomarPendente } from "./reel/retomar.mjs";
 import { readQueue } from "./queue.mjs";
 import { buildReelCaption } from "./instagram.mjs";
@@ -56,9 +56,9 @@ async function main() {
     console.log(`[reel] ja postado na semana ${weekKey} (postId=${already.postId}), skip. use --force pra republicar.`);
     return;
   }
-  // Rodada de reserva atrasada que caísse na segunda publicaria a semana seguinte (só vale pro cron; ver workflow).
-  if (process.env.REEL_SO_DOMINGO === "1" && foraDaJanela(brt)) {
-    console.log("[reel] fora do domingo (BRT), skip");
+  // Rodada atrasada que caísse na segunda publicaria a semana seguinte (pendente.mjs). Fora do domingo, só com --force.
+  if (pularForaDoDomingo({ brt, force: FORCE, dry: DRY })) {
+    console.log("[reel] fora do domingo (BRT), skip. use --force pra publicar mesmo assim.");
     return;
   }
   // Reel que ficou preso no IG numa rodada anterior: se o container terminou, só publica (sem renderizar).

@@ -6,6 +6,7 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 
 ## Estado agora
 
+- **14/12, DOIS RESUMÕES SEMANAIS NO AR (W50 dom 13/12 9h + W51 seg 14/12 00h43). CORRIGIDO.** O cron de reserva do GitHub (domingo 9h07) atrasou mais de 15 h e rodou já na segunda, quando a semana ISO virou W51; o log não tinha W51 e a trava "só domingo" dependia da variável `REEL_SO_DOMINGO`, que nunca foi posta no workflow. Agora a trava vale sempre (`pularForaDoDomingo` em `scripts/publish/reel/pendente.mjs`; só `--force` ou `--dry-run` passam) + teste `scripts/regressao/reel-segunda-nao-posta.test.mjs`. O 2o reel (IG 18106466678386521, FB 122131431825322237) NÃO foi apagado, a pedido do Andre. Mock fora do domingo: `node mock-ig/run.mjs reel --force`.
 - **13/12, BANDA TCHOPU NA AGENDA** (@tchopu, Rio de Janeiro, 12,6 mil seguidores, legendas legíveis no agenda-poc). Entrou em `media/agenda/bandas.json` (commit 1c8121b24) e o agenda-voz.yml foi disparado (run 49116131433). O último show do ano deles foi 12/12 no Bar do Chico (Bangu), então eles só aparecem nos posts quando anunciarem data nova de 2027. Casas deles (Bar do Chico, Macaco Caolho, Bulldog Rock Bar) ainda não estão em `casas.json`. Falas do story gravadas (46, Bella e Chris; pronúncia de "Tchopu" não conferida pelo Andre). Vídeos: 17 reels baixados (yt-dlp) em `/Volumes/SSD Terra Gentil/setlists-pj-ev/media/bandas/tchopu/`; palco ao vivo aproveitável só nos vídeos 20261111-DfnfhrDvw-Z e 20261113-DfsrD1Mv0pv (mesmo vídeo, segunda metade), mais trechos curtos em 20261027 e 20261110; usar sempre mudo. Andre achou suficiente.
 - **12/12 16h38, RETRÔ 2026 POSTADA (reel IG 18083971433467299 + FB 122131287573322237, 111 s).** Andre aprovou a prévia 2 ("sensacional"). Vídeo no R2 `especiais/retro-2026-v1.mp4`, legenda em `reels-especiais/retro-2026/publicar.json` (marca @sergiovedder, @naah_dmoura_ e as 12 bandas tributo). Montagem HyperFrames em `reels-especiais/retro-2026/hf/` (README lá; `ferramentas/render.sh <rótulo>`). Eddu e Rodrigo aparecem no final antes dos posts deles (14/12 e 21/12), com OK do Andre. Próximo: acompanhar comentários e alcance; responder quem comentar.
 - **09/12 22h, HARD TO IMAGINE AGORA É TODA SEGUNDA 17h.** Story-chamada POSTADO 09/12 22h04 (IG 18061366007571644, só IG, 35,5 s, R2 `especiais/hti-chamada-story-20261209.mp4`): chegaram mais 2 histórias (polaroides borradas seg 14/12 e 21/12 = Eddu e Rodrigo), quadro toda segunda 17h, pede histórias por DM. Montagem em `reels-especiais/hti-chamada/story/` (`voz.mjs`, `telas.mjs`, `monta.sh`). Tremido do zoom corrigido (imagem 4x antes do zoompan) também no story da Patricia (remontado).
@@ -294,14 +295,3 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
   aprova -> publicar. Série: seg ranking, ter Japão, qua Brasil, qui
   setlist provável. Chave da API do setlist.fm só no GitHub; Andre pode salvar em `/Users/andrehz/.setlistfm-key`.
 
-- **Story por banda (14/11 noite):** rodízio com 25 layouts (A a Z), D/E/F do Claude Design portados e LIGADOS.
-  23 aberturas por banda e 38 finais nas 2 vozes, roleta de chaves no reel e no story diário. Lapidar G a Z
-  pela régua do Design foi DESCARTADO (14/11): piloto no O tirou a personalidade, Andre preferiu o antes. PRÓXIMO: conferir
-  saldo da chave nova (reserva2/.elevenlabs-key-reserva6) depois de 15/12; fala da data curta só pra agenda (não cabe hoje, 1,2x) ainda sem resposta.
-- **Agenda lê as casas de show (13/11):** post de colaboração (casa + banda) só aparece no feed da casa, e o show da
-  Love Boat de 14/11 no Studio Rock Café escapou. Agora a coleta lê `media/agenda/casas.json` (25 casas) e entende
-  "Sábado tem" sem data (`scripts/agenda/casas/`, flag `AGENDA_CASAS=0` desliga). CONFERIR sáb 14/11 10:37 o story da
-  Love Boat. Vozes: `agenda-voz.yml` é MANUAL e quebrava sem ffmpeg (Jeremy nunca tinha voz); consertado e gravado.
-  "pro" a voz lê PRÓ: frases trocadas, regra no teste de pronúncia.
-- **Banda nova na agenda (13/11):** Love Boat Tribute (@loveboat_tribute, Santos/SP) cadastrada e no ar em `/agenda/`. Andre mandou DM pedindo ano de início, foto e história: quando responderem, completar
-  `desde` e `resumo` em `media/agenda/bandas.json` e salvar a foto como `media/agenda/fotos/loveboat_tribute-manual.jpg`.

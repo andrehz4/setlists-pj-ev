@@ -6,6 +6,10 @@ export const VALIDADE_MS = 20 * 3600e3; // container do IG expira em 24 h; folga
 // domingo: uma rodada atrasada que caísse na segunda publicaria o resumo da SEMANA SEGUINTE.
 export const foraDaJanela = (brt) => brt.getUTCDay() !== 0;
 
+// Trava SEMPRE ligada (bug 14/12/2026: o cron de reserva atrasou pra segunda 00:43 BRT e postou o resumo da W51, com
+// a W50 já no ar; a trava dependia de REEL_SO_DOMINGO, que nunca foi posta no workflow). Só --force ou --dry-run passam.
+export const pularForaDoDomingo = ({ brt, force = false, dry = false }) => !force && !dry && foraDaJanela(brt);
+
 export function entradaFalha({ now, weekKey, items, track, accent, rangeLabel, videoUrl, caption, thumbOffsetMs, erro }) {
   return {
     weekKey, runAt: now.toISOString(), items: items.map((it) => it.id),

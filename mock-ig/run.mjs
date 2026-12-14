@@ -3,7 +3,7 @@
 // (nao depende de cross-env). Uso:
 //   node mock-ig/run.mjs feed    -> run-publish.mjs (carrossel/single)
 //   node mock-ig/run.mjs story   -> run-publish-story.mjs
-//   node mock-ig/run.mjs reel    -> run-publish-reel.mjs
+//   node mock-ig/run.mjs reel    -> run-publish-reel.mjs (fora do domingo BRT, acrescentar --force)
 //   node mock-ig/run.mjs show-da-semana [--force] -> show-da-semana/publicar.mjs (slides do R2, fila não é gravada)
 //
 // Pressupoe o mock server rodando (npm run mock:server) na MOCK_IG_PORT.
