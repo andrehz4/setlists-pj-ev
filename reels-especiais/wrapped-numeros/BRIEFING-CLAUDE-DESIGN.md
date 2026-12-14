@@ -1,5 +1,7 @@
 # Briefing pro Claude Design: molde "em números" (@smufdpj)
 
+> Virou estilo compartilhado em 14/12/2026: /Users/andrehz/Documents/Githubhz/design/estilos/numeros-wrapped (spec completa, molde por JSON, exemplo). Use de lá; esta pasta é só o primeiro teste.
+
 ## O que é
 Um molde de carrossel do Instagram (1080x1350, 4:5) pra posts especiais com números: balanço do ano, marco de
 seguidores, números de turnê, agenda das bandas tributo. Cada slide traz um número grande. Página fan-to-fan de
