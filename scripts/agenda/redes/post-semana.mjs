@@ -25,6 +25,7 @@ const NO_GIT = args.includes("--no-git");
 const PUBLICAR = process.env.AGENDA_PUBLICAR === "1" && !DRY;
 // Carrossel (capa + 1 slide por banda + chamada, scripts/agenda/redes/carrossel/). Sem a variável: arte única antiga.
 const CARROSSEL = process.env.AGENDA_CARROSSEL === "1";
+const FORCE = args.includes("--force"); // republicar a semana (post errado apagado à mão no app; bug 14/12/2026)
 const LOG = naRaiz("media/agenda/_semana-log.json");
 const PASTA = naRaiz("media/agenda/stories");
 const REPO = process.env.REPO_PUBLIC_BASE || "https://raw.githubusercontent.com/andrehz4/setlists-pj-ev/main";
@@ -61,7 +62,7 @@ async function main() {
   const fim = somaDias(inicio, 6);
   const semana = isoWeekKey(new Date(`${inicio}T12:00:00Z`));
   const log = await lerEstado(LOG, { entradas: [] });
-  if (log.entradas.some((e) => e.semana === semana && e.postId)) return console.log(`[agenda-semana] ${semana} já publicada`);
+  if (!FORCE && log.entradas.some((e) => e.semana === semana && e.postId)) return console.log(`[agenda-semana] ${semana} já publicada`);
   const { shows } = await lerEstado(naRaiz("media/agenda/shows.json"), { shows: [] });
   const lista = showsDaSemana(shows, inicio);
   console.log(`[agenda-semana] ${semana} (${inicio} a ${fim}): ${lista.length} show(s) | publicar=${PUBLICAR}`);
