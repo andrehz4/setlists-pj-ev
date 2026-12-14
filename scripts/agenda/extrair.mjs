@@ -49,8 +49,8 @@ function local(partes) {
 
 // Uma linha de agenda -> lista de shows (pode ter 2 dias: "Sex 16 e Sáb 17").
 export function linhaParaShows(linha, mes, ano) {
-  // "—", "–" e "•" separam campos ("08/10 • Araxá/MG — oktobeeraraxa"): viram " - " antes da limpeza
-  const limpa = linha.replace(/\s*[—–•]\s*/g, " - ").replace(/[^\p{L}\p{N}\s/.,:_()=-]/gu, " ").replace(/\s+/g, " ").trim();
+  // "—", "–", "•" e "|" separam campos ("08/10 • Araxá/MG — oktobeeraraxa"): viram " - " antes da limpeza
+  const limpa = linha.replace(/\s*[—–•|]\s*/g, " - ").replace(/[^\p{L}\p{N}\s/.,:_()=-]/gu, " ").replace(/\s+/g, " ").trim();
   const m = limpa.match(/^((?:(?:[A-Za-zÀ-ú]+\.?\s+)?\d{1,2}(?:\/\d{1,2}(?:\/\d{2,4})?)?\s*(?:e\s+)?)+)(.*)$/);
   if (!m) return [];
   const palavras = m[1].replace(/\d.*$/, "").trim().split(/\s+/).filter(Boolean);
