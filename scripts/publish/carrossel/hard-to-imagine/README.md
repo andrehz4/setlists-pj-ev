@@ -9,7 +9,7 @@ Padrão aprovado pelo Andre em 03/12/2026: 7 slides, paleta `verde-forte`, nome 
    **Áudio, print e conversa nunca entram no git** (repo público).
 2. `npm run historia:nova -- <pasta> <numero> <@fa>` cria `reels-especiais/<pasta>/` com o `gera.mjs` pronto pra preencher.
 3. Preencher com as palavras da pessoa: pode cortar, não pode inventar nem enfeitar. `frase` é citação exata. Conferir data,
-   local e música; o que só a pessoa viu fica como relato dela. Quem mais aparece na foto precisa topar.
+   local e música; o que só a pessoa viu fica como relato dela. Outras pessoas na foto não precisam de aprovação (quadro não comercial, decisão do Andre 15/12).
 4. `npm run carrossel:ver -- <pasta> verde-forte`. O Andre aprova, depois a pessoa aprova.
 5. Com o "pode publicar" por escrito (história, fotos, nome e @): `autorizado: true` e `carrossel:ver` de novo.
    Sem isso os slides saem carimbados e o `carrossel:subir` recusa.
