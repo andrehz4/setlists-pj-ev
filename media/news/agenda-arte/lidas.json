@@ -778,5 +778,28 @@
     "lidoEm": "2026-12-06T21:09:26.329Z",
     "shows": [],
     "nota": "Enquete pedindo sugestão de cidades pra agenda de 2027, sem datas na arte."
+  },
+  "https://www.instagram.com/p/Dg73FWUR2TX/": {
+    "lidoEm": "2026-12-15T15:09:15Z",
+    "shows": [
+      {
+        "dia": 18,
+        "mes": 12,
+        "hora": "23h30",
+        "casa": "viladionisioriopreto",
+        "cidade": "São José do Rio Preto",
+        "uf": "SP",
+        "observacao": ""
+      },
+      {
+        "dia": 19,
+        "mes": 12,
+        "hora": "23h30",
+        "casa": "viladionisioribeirao",
+        "cidade": "Ribeirão Preto",
+        "uf": "SP",
+        "observacao": ""
+      }
+    ]
   }
 }
