@@ -13,8 +13,22 @@ async function criar(igUserId, form, quem) {
 export const createSlideContainer = ({ igUserId, accessToken, imageUrl }) =>
   criar(igUserId, { media_type: "IMAGE", image_url: imageUrl, is_carousel_item: "true", access_token: accessToken }, "createSlideContainer");
 
-export const createCarouselContainer = ({ igUserId, accessToken, childrenIds, caption }) =>
-  criar(igUserId, { media_type: "CAROUSEL", children: childrenIds.join(","), caption, access_token: accessToken }, "createCarouselContainer");
+// colaboradores (opcional, contas sem @, até 3): convite de colaboração, o post aparece no perfil delas
+// quando aceitam. Se a API recusar o convite, cria o carrossel sem ele (a legenda já leva o @).
+export const nomesColaboradores = (lista) => (lista || []).map((c) => String(c).replace(/^@/, "").trim()).filter(Boolean).slice(0, 3);
+
+export async function createCarouselContainer({ igUserId, accessToken, childrenIds, caption, colaboradores }) {
+  const form = { media_type: "CAROUSEL", children: childrenIds.join(","), caption, access_token: accessToken };
+  const nomes = nomesColaboradores(colaboradores);
+  if (!nomes.length) return criar(igUserId, form, "createCarouselContainer");
+  try {
+    return await criar(igUserId, { ...form, collaborators: JSON.stringify(nomes) }, "createCarouselContainer");
+  } catch (e) {
+    if (!/collab/i.test(e.message)) throw e;
+    console.warn(`[ig] colaborador recusado (${e.message}); carrossel sem convite`);
+    return criar(igUserId, form, "createCarouselContainer");
+  }
+}
 
 export const createSingleImageContainer = ({ igUserId, accessToken, imageUrl, caption }) =>
   criar(igUserId, { media_type: "IMAGE", image_url: imageUrl, caption, access_token: accessToken }, "createSingleImageContainer");

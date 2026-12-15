@@ -26,9 +26,11 @@ export async function publicarCarrossel(doc, deps = {}) {
     if (!(await checar(url, { tentativas: 3 }))) throw new Error(`imagem fora do ar: ${url}`);
   }
   const marcado = deps.publishTaggedCarousel || publishTaggedCarousel;
+  // "colaboradores" no publicar.json: ["fa"] convida a pessoa como colaboradora (até 3).
+  const opcoes = doc.colaboradores?.length ? { colaboradores: doc.colaboradores } : {};
   const pub = doc.marcar?.contas?.length
-    ? await marcado(slidesMarcados(doc.imagens, doc.marcar), doc.legenda)
-    : await ig(doc.imagens, doc.legenda);
+    ? await marcado(slidesMarcados(doc.imagens, doc.marcar), doc.legenda, opcoes)
+    : await ig(doc.imagens, doc.legenda, opcoes);
   let fbPostId = null;
   if (process.env.PUBLISH_FB === "1" && process.env.FB_PAGE_ID && process.env.FB_PAGE_TOKEN) {
     try {

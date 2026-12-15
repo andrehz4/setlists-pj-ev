@@ -13,6 +13,8 @@ Padrão aprovado pelo Andre em 03/12/2026: 7 slides, paleta `verde-forte`, nome 
 4. `npm run carrossel:ver -- <pasta> verde-forte`. O Andre aprova, depois a pessoa aprova.
 5. Com o "pode publicar" por escrito (história, fotos, nome e @): `autorizado: true` e `carrossel:ver` de novo.
    Sem isso os slides saem carimbados e o `carrossel:subir` recusa.
+6. Colaboradora: `"colaboradores": ["fa"]` no `publicar.json` (convite de colaboração pela API; rendeu
+   muito mais com a @pearljamsp). Se a API recusar, o post sai sem convite e o Andre convida pelo app.
 6. Legenda com o @ da pessoa, créditos e a mesma pergunta do último slide. Daí em diante, passos 8 a 11 do README de cima.
 
 Cenas: padrão de 4 (começo, susto, frase, virada); mudar chapéu e quantidade conforme a história, até 7 cenas.

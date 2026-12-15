@@ -87,3 +87,18 @@ test("publicarCarrossel: com marcar, marca a conta só nos slides pedidos", asyn
   assert.equal(r.postId, "IG2");
   assert.deepEqual(recebido.map((s) => s.contas), [["fa_1"], ["fa_1"], [], []]);
 });
+
+test("colaboradores do publicar.json chegam ao IG, com e sem marcação (Andre 15/12)", async () => {
+  const log = [];
+  const deps = {
+    aguardarPublico: async () => true,
+    publishCarouselFromUrls: async (u, l, o) => { log.push(["url", o]); return { postId: "A" }; },
+    publishTaggedCarousel: async (s, l, o) => { log.push(["marcado", o]); return { postId: "B" }; },
+  };
+  await publicarCarrossel({ imagens: imgs(2), legenda: "x", colaboradores: ["@rahyran"] }, deps);
+  await publicarCarrossel({ imagens: imgs(2), legenda: "x", colaboradores: ["rahyran"],
+    marcar: { contas: ["rahyran"] } }, deps);
+  await publicarCarrossel({ imagens: imgs(2), legenda: "x" }, deps);
+  assert.deepEqual(log, [["url", { colaboradores: ["@rahyran"] }],
+    ["marcado", { colaboradores: ["rahyran"] }], ["url", {}]]);
+});

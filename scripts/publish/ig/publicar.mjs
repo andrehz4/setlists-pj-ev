@@ -7,13 +7,13 @@ import { buildSingleCaption, buildCarouselCaption } from "./legendas.mjs";
 
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function carrossel(c, imageUrls, caption, sinceMs) {
+async function carrossel(c, imageUrls, caption, sinceMs, colaboradores) {
   const childrenIds = [];
   for (const imageUrl of imageUrls) {
     childrenIds.push(await createSlideContainer({ ...c, imageUrl }));
     await espera(500);
   }
-  const carouselId = await createCarouselContainer({ ...c, childrenIds, caption });
+  const carouselId = await createCarouselContainer({ ...c, childrenIds, caption, colaboradores });
   await espera(6000); // o IG processa as imagens antes do publish
   return publicarComRecuperacao({ ...c, creationId: carouselId, caption, sinceMs, rotulo: "carrossel" });
 }
@@ -40,11 +40,11 @@ export async function publishItems(items, { igUserId, accessToken, coverImageUrl
 }
 
 // Carrossel de URLs prontas (cápsulas do YouTube). Retorna { postId, count }.
-export async function publishCarouselFromUrls(imageUrls, caption, { igUserId, accessToken } = {}) {
+export async function publishCarouselFromUrls(imageUrls, caption, { igUserId, accessToken, colaboradores } = {}) {
   const c = credenciais({ igUserId, accessToken }, "publishCarouselFromUrls");
   if (!imageUrls || imageUrls.length < 2) throw new Error("publishCarouselFromUrls: carrossel precisa de >=2 imagens");
   if (imageUrls.length > 10) throw new Error(`publishCarouselFromUrls: max 10 slides, recebido ${imageUrls.length}`);
-  const r = await carrossel(c, imageUrls, caption, Date.now());
+  const r = await carrossel(c, imageUrls, caption, Date.now(), colaboradores);
   return { ...r, count: imageUrls.length, captionLen: caption.length };
 }
 

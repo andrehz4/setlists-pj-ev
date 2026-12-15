@@ -28,7 +28,7 @@ async function filhos(c, slides, marcar) {
 }
 
 // slides: [{ imageUrl, contas }] (2 a 10). Devolve { postId, ..., marcou }.
-export async function publishTaggedCarousel(slides, caption, { igUserId, accessToken } = {}) {
+export async function publishTaggedCarousel(slides, caption, { igUserId, accessToken, colaboradores } = {}) {
   const c = credenciais({ igUserId, accessToken }, "publishTaggedCarousel");
   if (!slides || slides.length < 2 || slides.length > 10) throw new Error(`publishTaggedCarousel: 2 a 10 slides, recebido ${slides?.length}`);
   const sinceMs = Date.now();
@@ -42,7 +42,7 @@ export async function publishTaggedCarousel(slides, caption, { igUserId, accessT
     marcou = false;
     childrenIds = await filhos(c, slides, false);
   }
-  const carouselId = await createCarouselContainer({ ...c, childrenIds, caption });
+  const carouselId = await createCarouselContainer({ ...c, childrenIds, caption, colaboradores });
   await espera(6000);
   const r = await publicarComRecuperacao({ ...c, creationId: carouselId, caption, sinceMs, rotulo: "carrossel" });
   return { ...r, count: slides.length, marcou };
