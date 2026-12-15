@@ -4,6 +4,8 @@ Um carrossel por história, contada em primeira pessoa por quem viveu. Assinatur
 Padrão aprovado pelo Andre em 03/12/2026: 7 slides, paleta `verde-forte`, nome na letra dos setlists, chamada no último slide.
 
 1. O Andre comenta no post da pessoa, manda a DM e traz o briefing (áudio, prints, fotos, quem tirou cada foto).
+   Ao pedir fotos, explicar o porquê: é carrossel, quanto mais fotos ilustrando cada passagem, mais
+   gente arrasta e lê até o fim.
    **Áudio, print e conversa nunca entram no git** (repo público).
 2. `npm run historia:nova -- <pasta> <numero> <@fa>` cria `reels-especiais/<pasta>/` com o `gera.mjs` pronto pra preencher.
 3. Preencher com as palavras da pessoa: pode cortar, não pode inventar nem enfeitar. `frase` é citação exata. Conferir data,
