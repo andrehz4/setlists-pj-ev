@@ -47,8 +47,9 @@ Liga com `STORY_NARRACAO: '1'` no `publish-story.yml`.
 
 - Tudo gravado em `media/news/instagram-stories/narracao/` (`datas/<voz>-<MM-DD>-<hash>.mp3`, `finais/`). A data
   leva só dia e mês: em 2027 o mesmo dia já está gravado, custo zero.
-- 30/09 a 30/11/2026 já gravados (2026-09-30). Todo **dia 1** o robô grava os 31 dias seguintes, só se sobrarem
-  mais de 5 mil créditos (folga pro reel). Data que faltar é gravada na hora.
+- **O ano inteiro já está gravado** (365 datas; 18/12/2026, eleven_v4 pelo MCP do ElevenLabs com 50% de desconto,
+  lotes de 25 frases cortados pelas pausas e conferidos pelo Whisper). Todo **dia 1** o robô ainda confere os 31 dias
+  seguintes, mas não grava nada (já existe). Só 29/02 (ano bissexto) e frase ou voz nova gastam crédito, na hora.
 - Abertura e final duram o tempo da fala (`buildStoryVideo({ introDur, outroDur })`); a música abaixa com a voz.
 - Gravar à mão: `node --input-type=module -e 'import {gravarDias} from "./scripts/publish/narracao/story.mjs"; ...'`
   (ver `gravarDias(desde, dias, { apiKey })`).
