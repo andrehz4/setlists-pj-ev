@@ -12,6 +12,8 @@ import { falasDasCenas, ABERTURAS, FINAIS } from "./fala.mjs";
 import { sintetizar, vozDaSemana, saldo } from "./elevenlabs.mjs";
 import { chavesEmOrdem, erroDeConta } from "./chaves.mjs";
 import { naRaiz } from "../../config.mjs";
+import { arquivoPronto } from "./prontas.mjs";
+export { arquivoPronto };
 
 // Abertura e encerramento são sempre iguais: gerados 1x por voz e guardados no
 // repo (vão no mesmo commit do reel). Nome leva hash do texto: mudou a frase,
@@ -22,13 +24,6 @@ export function arquivoFixo(texto, voz, dir = DIR_FIXAS) {
   if (!tipo) return null;
   const h = createHash("sha1").update(`${voz.id}|${texto}`).digest("hex").slice(0, 8);
   return path.join(dir, `${voz.nome.toLowerCase()}-${tipo}-${h}.mp3`);
-}
-
-// Manchete gravada antes, à mão (ex.: pelo MCP do ElevenLabs com desconto): mesmo nome por voz e texto em
-// narracao/prontas/. Só é lida, nunca gravada pelo robô (não enche o git toda semana).
-export function arquivoPronto(texto, voz, dir = DIR_FIXAS) {
-  const h = createHash("sha1").update(`${voz.id}|${texto}`).digest("hex").slice(0, 8);
-  return path.join(dir, "prontas", `${voz.nome.toLowerCase()}-${h}.mp3`);
 }
 
 // Folga depois da fala (a manchete fica um instante na tela) e limites.
