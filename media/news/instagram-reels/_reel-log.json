@@ -687,6 +687,29 @@
       "containerIds": [],
       "error": "tentativa 1/2: IG API /17841414148425536/media: The caption was too long. | tentativa 2/2: IG API /17841414148425536/media: The caption was too long.",
       "semRetomar": false
+    },
+    {
+      "weekKey": "2026-W51",
+      "runAt": "2026-12-20T15:52:51.920Z",
+      "items": [
+        "67f01f9f7d",
+        "cap-wTy2ztPd",
+        "1c0f8da075",
+        "cap-QxhCQuqb",
+        "71a111aa83",
+        "cap-VCjoMvL",
+        "cap-vxLpLyRb",
+        "cap-RIlnTaKb"
+      ],
+      "track": "hz-pj-05b HZ PJ 05 Hino Lento",
+      "accent": "#E10600",
+      "postId": "18136066237701879",
+      "containerId": "18162544567471615",
+      "videoUrl": "https://midia.somaisumfadepearljam.com.br/reels/2026-W51-1797782429250-2e9854885dad.mp4",
+      "fbPostId": "122132300877322237",
+      "clipsUsed": [
+        "abertura-clipe.mp4"
+      ]
     }
   ]
 }
