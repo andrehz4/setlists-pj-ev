@@ -13,6 +13,10 @@ on:
         description: 'Republica mesmo se ja postou na semana (ignora _reel-log)'
         type: boolean
         default: false
+      voz:
+        description: 'Voz so nesta rodada (vazio = Jessica/Liam; ana-alice usa a conta paga)'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -65,6 +69,8 @@ jobs:
           ELEVENLABS_API_KEY_RESERVA7: ${{ secrets.ELEVENLABS_API_KEY_RESERVA7 }}
           ELEVENLABS_API_KEY_AGENDA: ${{ secrets.ELEVENLABS_API_KEY_AGENDA }}
           ELEVENLABS_CHAVE: ${{ vars.ELEVENLABS_CHAVE }}
+          ELEVENLABS_API_KEY_PAGA: ${{ secrets.ELEVENLABS_API_KEY_PAGA }}
+          REEL_VOZ: ${{ inputs.voz }}
           # transições e abertura com clipe (scripts/publish/reel/transicoes.mjs): trechos baixados do R2 (acervo/);
           # falha ou acervo vazio = reel sai sem transição
           REEL_TRANSICOES: '1'

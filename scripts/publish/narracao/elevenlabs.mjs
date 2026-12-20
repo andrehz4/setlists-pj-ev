@@ -14,8 +14,13 @@ export const VOZES = [
   { nome: "Liam", id: "TX3LPaxmHKxFdv7VOQHJ" },
 ];
 
-// "2026-W40" -> semana par = Jessica, ímpar = Liam.
-export function vozDaSemana(weekKey) {
+// Vozes da biblioteca (brasileiras): só a conta paga usa pela API. Escolha manual por rodada: REEL_VOZ=ana-alice.
+export const VOZES_PAGAS = { "ana-alice": { nome: "AnaAlice", id: "ORgG8rwdAiMYRug8RJwR" } };
+
+// "2026-W40" -> semana par = Jessica, ímpar = Liam. REEL_VOZ escolhe outra voz só nesta rodada.
+export function vozDaSemana(weekKey, env = {}) {
+  const extra = VOZES_PAGAS[String(env.REEL_VOZ || "").trim().toLowerCase()];
+  if (extra) return extra;
   const n = Number(String(weekKey).split("-W")[1]) || 0;
   return VOZES[n % VOZES.length];
 }

@@ -62,7 +62,7 @@ export function duracoesSincronizadas(scenes, durFala) {
 export async function prepararNarracao(scenes, { weekKey, tmpDir, env = process.env, sintetizarImpl = sintetizar,
   duracaoImpl = duracaoAudio, dirFixas = DIR_FIXAS, saldoImpl = saldo }) {
   if (!narracaoLigada(env)) return null;
-  const voz = vozDaSemana(weekKey);
+  const voz = vozDaSemana(weekKey, env);
   try {
     const dir = path.join(tmpDir, "narracao");
     await fs.mkdir(dir, { recursive: true });
