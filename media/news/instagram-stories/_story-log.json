@@ -1,19 +1,6 @@
 {
   "entries": [
     {
-      "dateKey": "2026-10-19",
-      "runAt": "2026-10-19T16:01:04.888Z",
-      "items": [
-        "cap-FAi1sRL"
-      ],
-      "track": "05-alexgrohl-no-filter-garage.mp3",
-      "tarjaColor": "#E10600",
-      "postId": "18131256955810533",
-      "containerId": "18156312124471615",
-      "videoUrl": "https://midia.somaisumfadepearljam.com.br/stories/2026-10-19-1792425738893.mp4",
-      "fbPostId": "2647885352311704"
-    },
-    {
       "dateKey": "2026-10-20",
       "runAt": "2026-10-20T16:00:57.593Z",
       "items": [
@@ -867,6 +854,20 @@
       "track": "hz-pj-03a HZ PJ 03 Groove Medio",
       "tarjaColor": "#E10600",
       "error": "container 18162307714471615 nao ficou pronto em 180000ms (ultimo status: IN_PROGRESS)"
+    },
+    {
+      "dateKey": "2026-12-20",
+      "runAt": "2026-12-20T16:00:54.510Z",
+      "items": [
+        "1c0f8da075",
+        "cap-wTy2ztPd"
+      ],
+      "track": "hz-pj-04a HZ PJ 04 Pulso Novo",
+      "tarjaColor": "#E10600",
+      "postId": "17919462564472875",
+      "containerId": "18162544768471615",
+      "videoUrl": "https://midia.somaisumfadepearljam.com.br/stories/2026-12-20-1797782595164-39eef0b5ce5d.mp4",
+      "fbPostId": "2259050294963211"
     }
   ]
 }
