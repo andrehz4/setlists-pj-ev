@@ -24,6 +24,13 @@ export function arquivoFixo(texto, voz, dir = DIR_FIXAS) {
   return path.join(dir, `${voz.nome.toLowerCase()}-${tipo}-${h}.mp3`);
 }
 
+// Manchete gravada antes, à mão (ex.: pelo MCP do ElevenLabs com desconto): mesmo nome por voz e texto em
+// narracao/prontas/. Só é lida, nunca gravada pelo robô (não enche o git toda semana).
+export function arquivoPronto(texto, voz, dir = DIR_FIXAS) {
+  const h = createHash("sha1").update(`${voz.id}|${texto}`).digest("hex").slice(0, 8);
+  return path.join(dir, "prontas", `${voz.nome.toLowerCase()}-${h}.mp3`);
+}
+
 // Folga depois da fala (a manchete fica um instante na tela) e limites.
 const FOLGA = { coldopen: 0.5, outro: 0.6, bloco: 0.8 };
 const MIN = { coldopen: 3.0, outro: 2.5, bloco: 3.5 };
@@ -69,8 +76,11 @@ export async function prepararNarracao(scenes, { weekKey, tmpDir, env = process.
     const plano = [];
     for (const f of falasDasCenas(scenes, weekKey)) {
       const fixo = arquivoFixo(f.texto, voz, dirFixas);
-      const arquivo = fixo || path.join(dir, `fala_${String(f.sceneIndex).padStart(2, "0")}.mp3`);
-      const pronta = Boolean(fixo) && await fs.stat(fixo).then(() => true, () => false);
+      const existe = (p) => fs.stat(p).then(() => true, () => false);
+      const antes = fixo ? null : arquivoPronto(f.texto, voz, dirFixas);
+      const temAntes = Boolean(antes) && await existe(antes);
+      const arquivo = fixo || (temAntes ? antes : path.join(dir, `fala_${String(f.sceneIndex).padStart(2, "0")}.mp3`));
+      const pronta = fixo ? await existe(fixo) : temAntes;
       plano.push({ ...f, fixo, arquivo, pronta });
     }
     // Saldo checado ANTES de gastar (ou narra a semana inteira, ou nada), conta por conta: a principal sem saldo
