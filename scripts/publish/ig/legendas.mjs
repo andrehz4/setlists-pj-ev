@@ -2,6 +2,7 @@
 // A fonte original NÃO entra na legenda: fica no site, quando o leitor abre o link.
 import { SITE_DOMINIO } from "../../config.mjs";
 
+export const IG_MAX_HASHTAGS = 30;
 const HASHTAGS_FIXED = ["pearljam", "eddievedder", "pjbrasil", "grunge", "smufdpj"];
 const IG_CAPTION_MAX = 2200;
 // Assinatura de redes no rodapé: viaja junto quando o post é repostado em grupos de fã.
@@ -43,8 +44,9 @@ function dedupeTags(list) {
 
 // Rodapé comum: CTA pro site, redes e hashtags (fixas + tags dos itens).
 function rodape(items) {
+  // IG recusa mais de 30 hashtags com "The caption was too long" (reel W51 caiu com 31, 20/12/2026).
   const hashtags = dedupeTags([...HASHTAGS_FIXED, ...items.flatMap((it) => (Array.isArray(it.tags) ? it.tags : []))])
-    .map((t) => `#${t}`).join(" ");
+    .slice(0, IG_MAX_HASHTAGS).map((t) => `#${t}`).join(" ");
   return `\n\nleia completo em ${SITE_DOMINIO}\n${SOCIAL_LINE}\n\n${hashtags}`;
 }
 
