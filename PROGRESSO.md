@@ -6,6 +6,7 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 
 ## Estado agora
 
+- **20/12 madrugada, META DERRUBOU AS 3 CHAVES (19/12 ~10h30 BRT, "session has been invalidated"). RESOLVIDO.** Caíram cápsula, story da agenda (2x) e Instagram oficial na coleta; feed/story só passavam por não ter o que postar. Andre gerou chave nova: `IG_ACCESS_TOKEN` (183, painel do app > API com login do Instagram > Gerar token na smufdpj) e `IG_LEITURA_TOKEN` (213) + `FB_PAGE_TOKEN` (221) pelo script novo `scripts/publish/ig/renovar-chaves-fb.sh`. Conferido: cápsula republicada (IG 18129237320005839, FB falhou antes da troca) e coleta lendo a @pearljam de novo. `IG_LEITURA_TOKEN` agora EXPIRA 18/02/2027 (antes não expirava): renovar antes ou trocar pela chave da Página. Falta: ver o story da agenda de 20/12 passar com IG+FB; canalterragentil (mesmo app) provavelmente caiu junto. Áudio pra ouvir: `/Users/andrehz/Desktop/suspeitas-agosto.mp3` (aberturas de agosto, "abosto"?).
 - **14/12 noite, ESTILO "NUMEROS-WRAPPED" APROVADO e BIBLIOTECA DE DESIGN CRIADA:** linguagem do Rock Hall 2026 Wrapped (número gigante, título = música do PJ, cor chapada, dígitos fatiados). Módulo compartilhado `/Users/andrehz/Documents/Githubhz/design` (git só local, sem remoto ainda): `estilos/numeros-wrapped/` com ESTILO.md, molde por JSON (11 tipos de slide) e exemplo FICTÍCIO. HTI: história do Rahyran Chama (@rahyran, elevador em 2005 + filho) chegou 14/12; resposta com perguntas no clipboard do Andre; o "show de 2012" deve ser Morumbi 2011; vaga seg 04/01.
 - **14/12, AGENDA: BLAYMORPHED 17/12 NO STONES BAR ERA SHOW DESMARCADO** (a banda avisou). Fonte: post da própria @blaymorphed de 13/11 ("dia 17/12 tem mais stones_bar"), sem cidade nem hora e sem post depois. Tirado do site com `cancelado: true` no `media/agenda/correcoes.json` (campo novo) + teste `agenda-show-cancelado`. Já tinha saído no carrossel da semana de hoje 10h07. Depois, a pedido do Andre: flag `soAgenda` na Blaymorphed (só o post "Agenda de MÊS" cria show; a agenda mais nova manda no mês; teste `agenda-blay-so-agenda`), Black Circle 18 e 19/12 corrigidas no correcoes.json (saíam "Brasília/DF Temporâneo/RJ"; extrator CORRIGIDO no mesmo dia (`extrair.mjs`, teste `agenda-black-circle-cidade-casa`; correções manuais retiradas; releitura real CONFERIDA 14/12 na run 49322237725: legenda usa "📍 18/12 | Brasília/DF | Temporâneo", "|" virou separador)), e o carrossel da semana REPUBLICADO (Andre apagou o das 10h07; novo IG 18103195238401456, `--force` novo no agenda-semana.yml). LENNY PRADO: @lennypradoofficial dá "Invalid user id" em toda coleta desde 14/12 (trocou o @ ou o tipo da conta); Andre decidiu SÓ MONITORAR, a agenda mantém os shows antigos dele. Proposta em aberto: show de menção única, sem hora, sem cidade e anunciado com mais de 3 semanas de antecedência entra como "a confirmar" ou fica segurado.
 - **14/12, DOIS RESUMÕES SEMANAIS NO AR (W50 dom 13/12 9h + W51 seg 14/12 00h43). CORRIGIDO.** O cron de reserva do GitHub (domingo 9h07) atrasou mais de 15 h e rodou já na segunda, quando a semana ISO virou W51; o log não tinha W51 e a trava "só domingo" dependia da variável `REEL_SO_DOMINGO`, que nunca foi posta no workflow. Agora a trava vale sempre (`pularForaDoDomingo` em `scripts/publish/reel/pendente.mjs`; só `--force` ou `--dry-run` passam) + teste `scripts/regressao/reel-segunda-nao-posta.test.mjs`. O 2o reel (IG 18106466678386521, FB 122131431825322237) NÃO foi apagado, a pedido do Andre. Mock fora do domingo: `node mock-ig/run.mjs reel --force`.
@@ -268,32 +269,3 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
   de R B K W (ks em `ferramentas/seg/segmentos.json`: R #24 #99 #119, B #73 #137 #140, K #56 #141 #155, W #47 #55 #88);
   tabela de abreviações; parênteses (#142) e barra (#138); riscado/seta/til desenhados; coluna "dançando" 10-30 px;
   ruído na borda. Q e Z não existem. Depois: usar no carrossel/posts dos shows de SP (Ibirapuera 20 e 22/11).
-- **Reel especial Eddie no Ibirapuera v7: AGENDADO seg 16/11 17:30 BRT (16/11 madrugada).** TriggerAll #017
-  dispara `publish-reel-especial.yml` com `{"pasta":"eddie-ibirapuera"}` (testado de ponta a ponta com pasta falsa,
-  sem publicar). Vídeo no R2 `especiais/eddie-ibirapuera-v7.mp4?v=2` (o `?v=2` fura o cache de 4 h do Cloudflare),
-  legenda e capa em `reels-especiais/eddie-ibirapuera/publicar.json` (script `scripts/publish/reel/especial.mjs`,
-  idempotente, com testes). Montagem: `hf/cenas.mjs` + `hf/montar.mjs` (array CLIPES; rosto centralizado pelo foco do
-  acervo), polaroide do Eddie (Commons, Raph_PH CC BY 2.0) na capa, fala 1 regravada (versão C), trilha hz-pj-01a,
-  efeitos liberados no ACR (pancadas golpe-1/5/7/9 + coração do Terra Gentil, `efeitos.mjs`, lê do SSD). 11 trechos
-  novos no acervo (Bridge School 2011, Water on the Road). Receita de agendar ficou em
-  `/Users/andrehz/Documents/Githubhz/fabrica-quiz/docs/AGENDAR-PUBLICACAO.md`.
-  CONFERIR seg 17:30 no Telegram/IG. Volume do reel em -19,7 LUFS (pode subir pra -14 nos próximos). PRÓXIMO da série:
-  ter ranking completo (o CTA promete "amanhã"), qua Japão, qui Brasil, sex setlist provável.
-- **Reel especial Eddie no Ibirapuera (15/11, histórico da montagem):** série de reels até o show (sex 20 e dom 22/11, Best of
-  Blues and Rock). Pasta `reels-especiais/eddie-ibirapuera/`: `ficha.json` (estudo NOSSO no setlist.fm: 17 shows solo,
-  seção `estudo_formato`; Ibirapuera é solo segundo a imprensa), `roteiro.json`/`.md` (roteirista Fable, v6 "As 5
-  músicas certas" + "Mas e a Black? não tocou nos últimos 8 shows solo"; v1 a v5 arquivadas em subpastas), `clips/`
-  (16 trechos mudos do R2), `gerar-voz.mjs` (ElevenLabs v4, chave reserva5, corta silêncio e acelera até 195 ppm,
-  máx 1,2x, confere no mlx_whisper), `mixar.mjs` (trilha própria + sidechain; ajustar os golpes pros ids da v7), `hf/`
-  (projeto HyperFrames começado, reaproveitar). REGRA DO ANDRE: não gravar voz sem ele dar ok no texto.
-  FEITO 15/11 noite: roteiro v7 APROVADO (13 falas: "As cinco músicas que o Eddie Vedder sempre toca", contagem 5 a 1
-  intercalada com pedidos negados Sirens/Invincible/Better Days/Black, critério "desde 2023", CTA "manda para quem vai
-  com você"); vozes GRAVADAS em `voz/c1..c13.wav` (54 s, prévia `voz/previa-narracao.mp3`; whisper não confirma nomes
-  em inglês, Andre ouve; c13 conferir se "para o show" saiu "pro show"). Fotos Commons do Eddie em `fotos/` (CC BY,
-  créditos em `fotos/_creditos.json`, citar na legenda). 2 vídeos do YouTube pedidos pelo Andre (p3yPYHq2N1Y e
-  pXwLF3QAi5o) rodando no `acervo-auto.mjs` (folhas em `.momentos/<nome>/`, escolher e `--importar`).
-  PRÓXIMO: agente HyperFrames monta o v7 (MEGA dopamínico: fotos + clipes mudos + 9 bolinhas desde 2023 + contadores
-  + carimbos ESQUECE/NÃO VAI/TALVEZ/DIFÍCIL, mapa Tempe -> Ibirapuera) -> golpes do `mixar.mjs` (c3 e c12) -> Andre
-  aprova -> publicar. Série: seg ranking, ter Japão, qua Brasil, qui
-  setlist provável. Chave da API do setlist.fm só no GitHub; Andre pode salvar em `/Users/andrehz/.setlistfm-key`.
-
