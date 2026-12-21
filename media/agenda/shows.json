@@ -1,53 +1,53 @@
 {
-  "atualizado": "2026-12-20T17:23:44.681Z",
+  "atualizado": "2026-12-21T12:18:22.531Z",
   "bandas": {
     "blaymorphed": {
-      "lidoEm": "2026-12-20T17:23:21.642Z",
-      "seguidores": 33677,
+      "lidoEm": "2026-12-21T12:18:04.448Z",
+      "seguidores": 33695,
       "ultimoPost": "2026-12-14T11:02:19+0000"
     },
     "blackcirclepj": {
-      "lidoEm": "2026-12-20T17:23:23.837Z",
-      "seguidores": 103941,
+      "lidoEm": "2026-12-21T12:18:05.977Z",
+      "seguidores": 103952,
       "ultimoPost": "2026-12-18T23:18:24+0000"
     },
     "singlesplayspearljam": {
-      "lidoEm": "2026-12-20T17:23:26.729Z",
+      "lidoEm": "2026-12-21T12:18:07.817Z",
       "seguidores": 9311,
       "ultimoPost": "2025-07-07T16:21:11+0000"
     },
     "pjnoventa": {
-      "lidoEm": "2026-12-20T17:23:29.168Z",
+      "lidoEm": "2026-12-21T12:18:11.551Z",
       "seguidores": 75237,
-      "ultimoPost": "2026-12-19T14:08:34+0000"
+      "ultimoPost": "2026-12-21T00:06:43+0000"
     },
     "pearljamsp": {
-      "lidoEm": "2026-12-20T17:23:30.869Z",
+      "lidoEm": "2026-12-21T12:18:13.017Z",
       "seguidores": 21869,
-      "ultimoPost": "2026-12-14T16:15:52+0000"
+      "ultimoPost": "2026-12-21T00:32:44+0000"
     },
     "pearljamcoverribeirao": {
-      "lidoEm": "2026-12-20T17:23:32.510Z",
-      "seguidores": 34199,
+      "lidoEm": "2026-12-21T12:18:14.021Z",
+      "seguidores": 34224,
       "ultimoPost": "2026-12-20T17:00:03+0000"
     },
     "thehomerpj": {
-      "lidoEm": "2026-12-20T17:23:35.236Z",
-      "seguidores": 6390,
+      "lidoEm": "2026-12-21T12:18:15.819Z",
+      "seguidores": 6392,
       "ultimoPost": "2026-12-18T22:07:27+0000"
     },
     "pearljam.bandajeremy": {
-      "lidoEm": "2026-12-20T17:23:37.128Z",
+      "lidoEm": "2026-12-21T12:18:17.452Z",
       "seguidores": 6192,
       "ultimoPost": "2026-12-06T13:32:14+0000"
     },
     "loveboat_tribute": {
-      "lidoEm": "2026-12-20T17:23:38.986Z",
+      "lidoEm": "2026-12-21T12:18:18.747Z",
       "seguidores": 3823,
       "ultimoPost": "2026-09-13T18:23:12+0000"
     },
     "banda_alivepj": {
-      "lidoEm": "2026-12-20T17:23:40.210Z",
+      "lidoEm": "2026-12-21T12:18:19.567Z",
       "seguidores": 273,
       "ultimoPost": "2026-11-24T00:55:42+0000"
     },
@@ -57,32 +57,18 @@
       "ultimoPost": "2026-12-09T21:07:30+0000"
     },
     "daniellimalab": {
-      "lidoEm": "2026-12-20T17:23:44.620Z",
-      "seguidores": 20843,
+      "lidoEm": "2026-12-21T12:18:22.453Z",
+      "seguidores": 20844,
       "ultimoPost": "2026-12-11T22:43:59+0000"
     },
     "tchopu": {
-      "lidoEm": "2026-12-20T17:23:42.014Z",
-      "seguidores": 12663,
+      "lidoEm": "2026-12-21T12:18:20.692Z",
+      "seguidores": 12664,
       "ultimoPost": "2026-12-15T14:33:50+0000"
     }
   },
   "oficial": [],
   "shows": [
-    {
-      "id": "blaymorphed-2026-12-20-sao-bernardo",
-      "banda": "blaymorphed",
-      "nome": "Blaymorphed",
-      "data": "2026-12-20",
-      "casa": "choppdovelosooficial",
-      "casaNome": null,
-      "cidade": "São Bernardo",
-      "uf": "SP",
-      "fechado": false,
-      "observacao": null,
-      "hora": null,
-      "fonte": "https://www.instagram.com/p/DgVsqYGSr6c/"
-    },
     {
       "id": "blaymorphed-2026-12-23-guarulhos",
       "banda": "blaymorphed",
@@ -128,6 +114,20 @@
       "observacao": "aniversário do Eddie",
       "hora": "19:00",
       "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/"
+    },
+    {
+      "id": "pearljamsp-2026-12-23-rockeribscontinental",
+      "banda": "pearljamsp",
+      "nome": "Lost Dogs",
+      "data": "2026-12-23",
+      "casa": "rockeribscontinental",
+      "casaNome": null,
+      "cidade": null,
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": "19:30",
+      "fonte": "https://www.instagram.com/reel/DhMMRFZRe30/"
     },
     {
       "id": "pearljamcoverribeirao-2026-12-23-bauru",
