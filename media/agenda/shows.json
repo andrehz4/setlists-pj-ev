@@ -1,54 +1,54 @@
 {
-  "atualizado": "2026-12-21T12:18:22.531Z",
+  "atualizado": "2026-12-21T21:08:40.567Z",
   "bandas": {
     "blaymorphed": {
-      "lidoEm": "2026-12-21T12:18:04.448Z",
-      "seguidores": 33695,
-      "ultimoPost": "2026-12-14T11:02:19+0000"
+      "lidoEm": "2026-12-21T21:08:21.699Z",
+      "seguidores": 33700,
+      "ultimoPost": "2026-12-21T20:22:08+0000"
     },
     "blackcirclepj": {
-      "lidoEm": "2026-12-21T12:18:05.977Z",
-      "seguidores": 103952,
+      "lidoEm": "2026-12-21T21:08:22.962Z",
+      "seguidores": 103942,
       "ultimoPost": "2026-12-18T23:18:24+0000"
     },
     "singlesplayspearljam": {
-      "lidoEm": "2026-12-21T12:18:07.817Z",
-      "seguidores": 9311,
+      "lidoEm": "2026-12-21T21:08:24.964Z",
+      "seguidores": 9312,
       "ultimoPost": "2025-07-07T16:21:11+0000"
     },
     "pjnoventa": {
-      "lidoEm": "2026-12-21T12:18:11.551Z",
-      "seguidores": 75237,
+      "lidoEm": "2026-12-21T21:08:26.779Z",
+      "seguidores": 75229,
       "ultimoPost": "2026-12-21T00:06:43+0000"
     },
     "pearljamsp": {
-      "lidoEm": "2026-12-21T12:18:13.017Z",
-      "seguidores": 21869,
+      "lidoEm": "2026-12-21T21:08:29.633Z",
+      "seguidores": 21871,
       "ultimoPost": "2026-12-21T00:32:44+0000"
     },
     "pearljamcoverribeirao": {
-      "lidoEm": "2026-12-21T12:18:14.021Z",
-      "seguidores": 34224,
-      "ultimoPost": "2026-12-20T17:00:03+0000"
+      "lidoEm": "2026-12-21T21:08:30.698Z",
+      "seguidores": 34236,
+      "ultimoPost": "2026-12-21T19:46:22+0000"
     },
     "thehomerpj": {
-      "lidoEm": "2026-12-21T12:18:15.819Z",
-      "seguidores": 6392,
+      "lidoEm": "2026-12-21T21:08:32.898Z",
+      "seguidores": 6395,
       "ultimoPost": "2026-12-18T22:07:27+0000"
     },
     "pearljam.bandajeremy": {
-      "lidoEm": "2026-12-21T12:18:17.452Z",
-      "seguidores": 6192,
+      "lidoEm": "2026-12-21T21:08:34.304Z",
+      "seguidores": 6193,
       "ultimoPost": "2026-12-06T13:32:14+0000"
     },
     "loveboat_tribute": {
-      "lidoEm": "2026-12-21T12:18:18.747Z",
+      "lidoEm": "2026-12-21T21:08:35.783Z",
       "seguidores": 3823,
       "ultimoPost": "2026-09-13T18:23:12+0000"
     },
     "banda_alivepj": {
-      "lidoEm": "2026-12-21T12:18:19.567Z",
-      "seguidores": 273,
+      "lidoEm": "2026-12-21T21:08:36.694Z",
+      "seguidores": 272,
       "ultimoPost": "2026-11-24T00:55:42+0000"
     },
     "lennypradoofficial": {
@@ -57,13 +57,13 @@
       "ultimoPost": "2026-12-09T21:07:30+0000"
     },
     "daniellimalab": {
-      "lidoEm": "2026-12-21T12:18:22.453Z",
-      "seguidores": 20844,
+      "lidoEm": "2026-12-21T21:08:40.237Z",
+      "seguidores": 20842,
       "ultimoPost": "2026-12-11T22:43:59+0000"
     },
     "tchopu": {
-      "lidoEm": "2026-12-21T12:18:20.692Z",
-      "seguidores": 12664,
+      "lidoEm": "2026-12-21T21:08:37.900Z",
+      "seguidores": 12668,
       "ultimoPost": "2026-12-15T14:33:50+0000"
     }
   },
@@ -216,6 +216,48 @@
       "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
     },
     {
+      "id": "pjnoventa-2027-01-09-sao-joao-batista-do-gloria",
+      "banda": "pjnoventa",
+      "nome": "PJ 90",
+      "data": "2027-01-09",
+      "casa": "chaledorockpub",
+      "casaNome": null,
+      "cidade": "São João Batista do Glória",
+      "uf": "MG",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DhMJviPm6SK/"
+    },
+    {
+      "id": "pjnoventa-2027-01-15-guarulhos",
+      "banda": "pjnoventa",
+      "nome": "PJ 90",
+      "data": "2027-01-15",
+      "casa": "weissbiercervejaria",
+      "casaNome": null,
+      "cidade": "Guarulhos",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": "trio",
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DhMJviPm6SK/"
+    },
+    {
+      "id": "pjnoventa-2027-01-16-itapira",
+      "banda": "pjnoventa",
+      "nome": "PJ 90",
+      "data": "2027-01-16",
+      "casa": "bangalogastrobar",
+      "casaNome": null,
+      "cidade": "Itapira",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DhMJviPm6SK/"
+    },
+    {
       "id": "pearljamcoverribeirao-2027-01-22-franca",
       "banda": "pearljamcoverribeirao",
       "nome": "Pearl Jam Cover Ribeirão",
@@ -229,6 +271,20 @@
       "hora": null,
       "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/",
       "detalhe": "https://www.instagram.com/p/Dgvc3AbzM8J/"
+    },
+    {
+      "id": "pjnoventa-2027-01-22-sao-paulo",
+      "banda": "pjnoventa",
+      "nome": "PJ 90",
+      "data": "2027-01-22",
+      "casa": "manifestobar",
+      "casaNome": null,
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DhMJviPm6SK/"
     },
     {
       "id": "pearljamcoverribeirao-2027-01-23-jau",
@@ -246,6 +302,20 @@
       "detalhe": "https://www.instagram.com/p/DgqdPrKPl70/"
     },
     {
+      "id": "pjnoventa-2027-01-23-sao-paulo",
+      "banda": "pjnoventa",
+      "nome": "PJ 90",
+      "data": "2027-01-23",
+      "casa": "refugiorockbar",
+      "casaNome": null,
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DhMJviPm6SK/"
+    },
+    {
       "id": "tchopu-2027-01-23-precinho",
       "banda": "tchopu",
       "nome": "Tchopu",
@@ -260,6 +330,34 @@
       "fonte": "https://www.instagram.com/p/Dg-PvtdxAJG/"
     },
     {
+      "id": "pjnoventa-2027-01-24-sao-paulo",
+      "banda": "pjnoventa",
+      "nome": "PJ 90",
+      "data": "2027-01-24",
+      "casa": "gazstationbar",
+      "casaNome": null,
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DhMJviPm6SK/"
+    },
+    {
+      "id": "pjnoventa-2027-01-25-sao-paulo",
+      "banda": "pjnoventa",
+      "nome": "PJ 90",
+      "data": "2027-01-25",
+      "casa": "estacaogastronomicaradial",
+      "casaNome": null,
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": "trio",
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DhMJviPm6SK/"
+    },
+    {
       "id": "pearljamcoverribeirao-2027-01-29-curitiba",
       "banda": "pearljamcoverribeirao",
       "nome": "Pearl Jam Cover Ribeirão",
@@ -272,6 +370,20 @@
       "observacao": null,
       "hora": null,
       "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
+    },
+    {
+      "id": "pjnoventa-2027-01-29-carapicuiba",
+      "banda": "pjnoventa",
+      "nome": "PJ 90",
+      "data": "2027-01-29",
+      "casa": "vitaorockbaroficial",
+      "casaNome": null,
+      "cidade": "Carapicuíba",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DhMJviPm6SK/"
     },
     {
       "id": "pearljamsp-2027-01-30-sp-pops-symphonic",
@@ -304,6 +416,20 @@
       "observacao": null,
       "hora": null,
       "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
+    },
+    {
+      "id": "pjnoventa-2027-01-30-guarulhos",
+      "banda": "pjnoventa",
+      "nome": "PJ 90",
+      "data": "2027-01-30",
+      "casa": "strongwash",
+      "casaNome": null,
+      "cidade": "Guarulhos",
+      "uf": "SP",
+      "fechado": false,
+      "observacao": null,
+      "hora": null,
+      "fonte": "https://www.instagram.com/p/DhMJviPm6SK/"
     },
     {
       "id": "thehomerpj-2027-02-19-local",
