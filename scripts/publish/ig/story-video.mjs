@@ -2,7 +2,7 @@
 // recusar a marcação em story de vídeo, cria de novo sem ela (o @ já vai escrito no vídeo).
 import { credenciais, postIG } from "./http.mjs";
 import { publishContainer, waitContainerReady } from "./containers.mjs";
-import { IGAPIError } from "./erros.mjs";
+import { IGAPIError, contaRecusada } from "./erros.mjs";
 
 async function criarStory(c, videoUrl, contas) {
   const form = { media_type: "STORIES", video_url: videoUrl, access_token: c.accessToken };
@@ -21,7 +21,7 @@ export async function publishVideoStory({ videoUrl, contas = [], igUserId, acces
   try {
     containerId = await criarStory(c, videoUrl, contas);
   } catch (e) {
-    if (!contas.length || !/user_?tags|tag/i.test(e.message)) throw e;
+    if (!contas.length || !contaRecusada(e)) throw e;
     console.warn(`[ig] story de vídeo recusou marcação (${e.message}); publicando sem marcar`);
     containerId = await criarStory(c, videoUrl, []);
     marcou = false;

@@ -2,7 +2,7 @@
 // recusar a marcação em story, publica de novo sem ela (o @ já vai escrito na arte).
 import { credenciais, postIG } from "./http.mjs";
 import { publishContainer } from "./containers.mjs";
-import { IGAPIError } from "./erros.mjs";
+import { IGAPIError, contaRecusada } from "./erros.mjs";
 
 async function criarStory(c, imageUrl, contas) {
   const form = { media_type: "STORIES", image_url: imageUrl, access_token: c.accessToken };
@@ -21,7 +21,7 @@ export async function publishImageStory({ imageUrl, contas = [], igUserId, acces
   try {
     containerId = await criarStory(c, imageUrl, contas);
   } catch (e) {
-    if (!contas.length || !/user_?tags|tag/i.test(e.message)) throw e;
+    if (!contas.length || !contaRecusada(e)) throw e;
     console.warn(`[ig] story recusou marcação (${e.message}); publicando sem marcar`);
     containerId = await criarStory(c, imageUrl, []);
     marcou = false;

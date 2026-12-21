@@ -5,10 +5,10 @@ import { MODELO } from "../../../scripts/publish/narracao/elevenlabs.mjs";
 
 const VOZ = "ORgG8rwdAiMYRug8RJwR";
 const CHAVE = "/Users/andrehz/.elevenlabs-key-reserva3";
-export const FALA = "Amanhã tem mais um Hard to Imagine. E a história dessa vez é a do Rodrigo. "
+export const FALA = "Hoje tem mais um Hard to Imagine. E a história dessa vez é a do Rodrigo. "
   + "Para o show do Eddie no Ibirapuera, ele mandou fazer trinta bonés para uma turma de fãs, e guardou um para entregar ao próprio Eddie. "
   + "Na chuva, em Long Way, o Eddie chegou a dez metros dele. "
-  + "A história completa sai amanhã, às cinco da tarde. "
+  + "A história completa sai hoje, às cinco da tarde. "
   + "E se você também tem uma história única, manda para a gente por mensagem. "
   + "A gente vai olhar com carinho e trazer aqui, para toda a comunidade, esse momento único que você viveu.";
 

@@ -4,10 +4,9 @@
 import { credenciais, postIG } from "./http.mjs";
 import { createCarouselContainer } from "./containers.mjs";
 import { publicarComRecuperacao } from "./recuperar.mjs";
-import { IGAPIError } from "./erros.mjs";
+import { IGAPIError, contaRecusada } from "./erros.mjs";
 
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
-const ERRO_DE_MARCACAO = /user_?tags|tag|username/i;
 
 // Marcações espalhadas pela imagem (a API exige x,y entre 0 e 1; até 20 por item).
 export const userTags = (contas) => JSON.stringify(contas.slice(0, 20).map((username, i) => ({ username, x: 0.1 + (i % 5) * 0.2, y: 0.2 + Math.floor(i / 5) * 0.2 })));
@@ -37,7 +36,7 @@ export async function publishTaggedCarousel(slides, caption, { igUserId, accessT
   try {
     childrenIds = await filhos(c, slides, marcou);
   } catch (e) {
-    if (!marcou || !ERRO_DE_MARCACAO.test(e.message)) throw e;
+    if (!marcou || !contaRecusada(e)) throw e;
     console.warn(`[ig] carrossel recusou marcação (${e.message}); refazendo sem marcar`);
     marcou = false;
     childrenIds = await filhos(c, slides, false);

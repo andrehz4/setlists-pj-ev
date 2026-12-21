@@ -54,4 +54,8 @@ export function classifyIGError({ path, statusCode, body }) {
   return isRL ? new IGRateLimitError(opts) : new IGAPIError(opts);
 }
 
+// A API recusou uma CONTA (marcação ou convite de colaborador), não a mídia: dá pra refazer sem ela.
+// "Invalid user id" (21/12/2026): conta privada, que não aceita marcação, ou @ que mudou.
+export const contaRecusada = (e) => !e?.isRateLimit && /user_?tags|tag|username|collab|invalid user id/i.test(e?.message || "");
+
 export const detalheErro = (e) => (e?.toDetailString ? e.toDetailString() : e?.message);

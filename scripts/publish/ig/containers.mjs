@@ -1,7 +1,7 @@
 // Containers da Graph API: cada mídia vira um container (POST /<uid>/media) que depois é publicado
 // (POST /<uid>/media_publish). Vídeo (story, reel) precisa esperar o processamento (status FINISHED).
 import { postIG, getIG } from "./http.mjs";
-import { IGAPIError } from "./erros.mjs";
+import { IGAPIError, contaRecusada } from "./erros.mjs";
 
 async function criar(igUserId, form, quem) {
   const path = `/${igUserId}/media`;
@@ -24,7 +24,7 @@ export async function createCarouselContainer({ igUserId, accessToken, childrenI
   try {
     return await criar(igUserId, { ...form, collaborators: JSON.stringify(nomes) }, "createCarouselContainer");
   } catch (e) {
-    if (!/collab/i.test(e.message)) throw e;
+    if (!contaRecusada(e)) throw e;
     console.warn(`[ig] colaborador recusado (${e.message}); carrossel sem convite`);
     return criar(igUserId, form, "createCarouselContainer");
   }
