@@ -27,7 +27,7 @@ const txt = (k, D) => `[${k}:v]format=rgba,fade=in:st=0.1:d=0.45:alpha=1[tx];`
 
 CENAS.forEach((c, i) => {
   const D = +(c.ate - c.de).toFixed(3), out = `${AQUI}seg/${String(i).padStart(2, "0")}.mp4`;
-  if (c.tipo === "foto") return; // renderizadas em render-fotos.mjs (seg/bloco-N.mp4)
+  if (c.tipo === "foto" || c.tipo === "colagem") return; // renderizadas no Chrome (render-fotos.mjs, colagem.mjs)
   if (false) {
     // Parallax: fundo desfocado sobe 60 px, moldura sobe 150 px e cresce, texto anda de lado.
     const f = `[0:v]scale=1350:2400:force_original_aspect_ratio=increase,crop=1350:2400,boxblur=28:2,eq=brightness=-0.28:saturation=0.8,`
