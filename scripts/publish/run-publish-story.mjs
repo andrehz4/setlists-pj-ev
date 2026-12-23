@@ -28,6 +28,7 @@ import { emBRT } from "../lib/brt.mjs";
 import { montarStory } from "./story/montar.mjs";
 import { notifyTelegramStory } from "./story/aviso.mjs";
 import { readLog, writeLog, espelharNoFacebook } from "./story/registro.mjs";
+import { emPausa } from "./pausa/janela.mjs";
 
 const STORIES_DIR = naRaiz("media/news/instagram-stories");
 const REPO_PUBLIC_BASE = process.env.REPO_PUBLIC_BASE
@@ -47,6 +48,8 @@ async function main() {
   const dateKey = brt.toISOString().slice(0, 10); // YYYY-MM-DD em BRT
   console.log(`[story] run em ${now.toISOString()} (BRT date=${dateKey}) dry=${DRY} no-git=${NO_GIT} force=${FORCE}`);
 
+  const pausa = emPausa(now);
+  if (pausa) return console.log(`[story] pausa até ${pausa.ate} (${pausa.motivo}), skip`);
   // 0. idempotencia: ja postou hoje?
   const log = await readLog();
   const already = log.entries.find((e) => e.dateKey === dateKey && e.postId);

@@ -19,6 +19,7 @@ import { notifyTelegram } from "./feed/avisos.mjs";
 import { guardaCooldown, guardaQuota, atualizarCooldown } from "./feed/guardas.mjs";
 import { gerarPaginasNoticia, comandosTelegram, detectarApagados, podarMidia, alertaFeedParado } from "./feed/manutencao.mjs";
 import { criarReconciliador } from "./feed/reconciliar.mjs";
+import { emPausa } from "./pausa/janela.mjs";
 
 const args = process.argv.slice(2);
 const DRY = args.includes("--dry-run");
@@ -39,6 +40,8 @@ async function main() {
     console.error("IG_USER_ID e IG_ACCESS_TOKEN obrigatorios (env)");
     process.exit(2);
   }
+  const pausa = emPausa();
+  if (pausa) return console.log(`[publish] pausa até ${pausa.ate} (${pausa.motivo}), fila fica pra próxima run`);
 
   // 1. Estado lido CEDO, antes das guardas, pra a expiração de pendentes velhos rodar sempre
   //    (antes, notícia datada velha ficava presa no topo do FIFO quando a run saía por cooldown).
