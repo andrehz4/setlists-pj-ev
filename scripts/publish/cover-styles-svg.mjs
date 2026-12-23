@@ -45,10 +45,14 @@ function poster(p, bg, uri) {
 }
 
 function zine(p, bg, uri) {
-  const tiras = p.lines.map((ln) => `<g transform="rotate(${ln.rot} 56 ${ln.y})">
-    <rect x="42" y="${ln.ry}" width="${ln.rw}" height="${ln.rh}" fill="#ffffff"/>
-    <text x="56" y="${ln.y}" font-family="${F_ANTON}" font-size="${p.fs}" fill="#0a0a0a" letter-spacing="0.35">${esc(ln.t)}</text>
-  </g>`).join("\n  ");
+  // Duas passadas: TODAS as tiras brancas primeiro, depois TODOS os textos. Numa passada só, a tira da linha
+  // de baixo (mais alta quando tem acento) cobria o pé das letras da linha de cima (bug de 23/12/2026).
+  const gira = (ln, dentro) => `<g transform="rotate(${ln.rot} 56 ${ln.y})">${dentro}</g>`;
+  const fundos = p.lines.map((ln) => gira(ln,
+    `<rect x="42" y="${ln.ry}" width="${ln.rw}" height="${ln.rh}" fill="#ffffff"/>`));
+  const textos = p.lines.map((ln) => gira(ln, `<text x="56" y="${ln.y}" font-family="${F_ANTON}" font-size="${p.fs}"
+    fill="#0a0a0a" letter-spacing="0.35">${esc(ln.t)}</text>`));
+  const tiras = [...fundos, ...textos].join("\n  ");
   return `<defs>${blur("zs", 22)}
     <pattern id="zd" width="16" height="16" patternUnits="userSpaceOnUse">
       <circle cx="8" cy="8" r="2.4" fill="#ffffff" fill-opacity="0.09"/></pattern></defs>

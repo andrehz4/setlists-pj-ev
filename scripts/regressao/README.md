@@ -26,5 +26,6 @@ a regra antiga reproduzindo o erro e o código atual fazendo o certo. Roda junto
 | `reel-segunda-nao-posta.test.mjs` | dois resumões semanais: cron de reserva atrasado rodou segunda 00:43 BRT e postou a W51 (trava de domingo dependia de variável que não existia) | 14/12/2026 |
 | `agenda-show-cancelado.test.mjs` | agenda mostrava Blaymorphed 17/12 no Stones Bar, show desmarcado sem post novo (`cancelado: true` no correcoes.json) | 14/12/2026 |
 | `agenda-blay-so-agenda.test.mjs` | Blaymorphed: aviso solto de 13/11 criou show em 17/12 fora da Agenda de DEZEMBRO (flag `soAgenda`) | 14/12/2026 |
+| `zine-tira-cobre-linha.test.mjs` | capa zine: tira branca da linha com acento cobria o pé das letras da linha de cima (cápsula do Bono) | 23/12/2026 |
 | `manchete-card-igual-site.test.mjs` | card, capa e story do Instagram com a manchete curta (`title_ig`), sem a fonte e o gancho que a do site tinha | 23/12/2026 |
 | `agenda-black-circle-cidade-casa.test.mjs` | Black Circle "Brasília/DF Temporâneo" virava cidade inteira com UF RJ (da banda) no site e no carrossel | 14/12/2026 |

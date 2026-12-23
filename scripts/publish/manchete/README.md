@@ -30,6 +30,13 @@ m.lines.forEach((l, i) => desenha(l, primeira + i * m.lh, m.fs));
 - Outra fonte que não o Anton: use `ajustarManchete(texto, spec, medir)` passando a sua função de medida.
 - Nunca escreva `item.title_ig || item.title_pt` num card: use `headlineOf(item)`. O teste barra.
 
+## Layout com tira ou fundo por linha (ex.: zine)
+
+Bug de 23/12/2026 (cápsula do Bono): a tira da linha de baixo cobriu o pé das letras da linha de cima.
+- Desenhe TODOS os fundos primeiro e TODOS os textos depois, nunca linha a linha.
+- Linha girada: com 4 ou 5 linhas, reduza o giro (as pontas se cruzam) e abra a entrelinha quando houver acento.
+- Teste: `scripts/regressao/zine-tira-cobre-linha.test.mjs`.
+
 ## Arquivos
 
 | Arquivo | Papel |

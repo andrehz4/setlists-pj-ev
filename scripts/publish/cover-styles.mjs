@@ -39,7 +39,9 @@ export async function planCover(style, { headline, label }, measure) {
   if (!s) throw new Error(`planCover: estilo desconhecido ${style}`);
   const anton = (t, fs) => measure(t, { size: fs, family: F_ANTON, letterSpacing: 0.35 });
   const fit = await fitMeasured(headline, s, anton);
-  const lh = Math.round(fit.fs * entrelinha(fit.lines, s.lh));
+  // zine: tiras giradas se aproximam na ponta; com acento a entrelinha abre mais pra tira não encostar na de cima
+  const temAcento = fit.lines.slice(1).some((l) => /[ÁÀÂÃÉÊÍÓÔÕÚ]/.test(l));
+  const lh = Math.round(fit.fs * (style === "zine" && temAcento ? 1.34 : entrelinha(fit.lines, s.lh)));
   const first = s.lastBase - (fit.lines.length - 1) * lh;
   const lines = fit.lines.map((t, j) => ({ t, y: first + j * lh }));
   const labelW = await measure(label, { size: 22, family: F_INTER_XB, letterSpacing: 2.2 });
@@ -54,7 +56,8 @@ export async function planCover(style, { headline, label }, measure) {
   else photo = { x: 80, y: 154, w: 668, h: 692, bw: false };
 
   if (style === "zine") {
-    const rots = [-1.2, 0.9, -0.5, 0.7, -0.9];
+    // 4 ou 5 linhas (manchete longa): giro menor, senão linhas vizinhas se cruzam na ponta direita
+    const rots = [-1.2, 0.9, -0.5, 0.7, -0.9].map((r) => (lines.length > 3 ? r * 0.4 : r));
     for (const [j, ln] of lines.entries()) {
       ln.rot = rots[j] ?? 0;
       const sobe = /[ÁÀÂÃÉÊÍÓÔÕÚ]/.test(ln.t) ? 0.16 : 0; // a tira sobe pra cobrir o acento (letra preta no fundo preto sumia)
