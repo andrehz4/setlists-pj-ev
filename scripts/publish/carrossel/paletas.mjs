@@ -13,6 +13,8 @@ export const PALETAS = {
   azul: { destaque: "#4FC3F7", fundo: "#08111A", alerta: "#FF4F79", papel: "#EAF2F8", papel2: "#D5E4EF", claro: "#fff" },
   // homenagem póstuma (Glen Hansard, 21/04/2027): dourado apagado, sem cara de festa
   sepia: { destaque: "#D4B483", fundo: "#121010", alerta: "#B5543C", papel: "#F2ECE2", papel2: "#E4DACB", claro: "#fff" },
+  // aniversário do Josh Klinghoffer (03/10/2027)
+  lilas: { destaque: "#B69CFF", fundo: "#0E0B16", alerta: "#FFC857", papel: "#F1ECFA", papel2: "#E2D8F3", claro: "#fff" },
   rosa: { destaque: "#FF3D7F", fundo: "#1C0830", alerta: "#FFB347", papel: "#FCEAF1", papel2: "#F2D6E2", claro: "#fff" },
 };
 
