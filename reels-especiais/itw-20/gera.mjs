@@ -32,14 +32,14 @@ const momentos = [
   ["13/01/2008", "GLOBO DE OURO", "Prêmio sem festa", "Guaranteed ganhou o Globo de Ouro de melhor canção original. Só que não teve tapete vermelho: a greve dos roteiristas cancelou a cerimônia, e os vencedores foram lidos numa entrevista coletiva no Beverly Hilton. O Eddie também concorreu na trilha, com Michael Brook e Kaki King.", "globo.jpg", "Fonte: Wikipedia, NPR, Playbill"],
   ["2008-09", "GRAMMY", "Duas indicações", "Em fevereiro de 2008, Guaranteed concorreu ao Grammy de canção pra cinema e TV. No ano seguinte foi a vez de Rise, a do bandolim, em melhor performance vocal de rock solo. Não levou nenhum dos dois, mas o recado estava dado: o Eddie tinha voz própria fora do Pearl Jam.", "pj2008.jpg", "Fonte: Wikipedia"],
   ["2008", "PRIMEIRA TURNÊ SOLO", "Sozinho no palco", "Em agosto de 2008 veio a primeira turnê solo, em teatros, com as músicas do disco no centro. Os shows de 16 e 17 de agosto no Warner Theatre, em Washington, viraram o filme Water on the Road, lançado em 2011 e dirigido pelo Brendan Canty, baterista do Fugazi.", ["chicago2008.jpg", "wotr.jpg"], "Fonte: Wikipedia, Consequence"],
-  ["2014", "CITIBANK HALL, SP E RIO", "Com Kelly Slater", "Na turnê solo de maio de 2014, os cinco shows no Brasil abriram com Tuolumne, a vinheta de um minuto do disco, e fecharam com Hard Sun. No último, em 12 de maio, no Rio, o surfista Kelly Slater, 11 vezes campeão mundial, subiu ao palco pra cantar Hard Sun junto.", ["slater1.jpg", "slater2.jpg"], "Fonte: setlists do site, ge.globo"],
+  ["2014", "CITIBANK HALL, SP E RIO", "Com Kelly Slater", "Na turnê solo de maio de 2014, os cinco shows no Brasil abriram com Tuolumne, a vinheta de um minuto do disco, e fecharam com Hard Sun. No último, em 12 de maio, no Rio, o surfista Kelly Slater, 11 vezes campeão mundial, subiu ao palco pra cantar Hard Sun junto.", "slater2.jpg", "Fonte: setlists do site, ge.globo"],
   ["2020", "STAMPEDE TRAIL", "Adeus, ônibus", "Em 18 de junho de 2020, um helicóptero Chinook da Guarda Nacional do Alasca tirou o ônibus 142 de lá. Muita gente tinha se ferido, e algumas pessoas morreram, tentando chegar até ele. A peregrinação perigosa acabou; a história do Chris, não.", ["resgate.jpg", "resgate2.jpg"], "Fonte: Alaska National Guard, CNN"],
 ];
 
 // Molduras variadas: moldura, sangra, lado, embaixo, polaroid, quadrado (capa de disco).
 const LAYOUT = { "mcc.jpg": "polaroid", "livro.jpg": "lado", "dmw.jpg": "moldura", "penn.jpg": "moldura", "studiox.jpg": "embaixo",
   "bandolim.jpg": "moldura", "onibus-filme.jpg": "sangra", "hannan.jpg": "moldura", "emile.jpg": "embaixo", "lp.jpg": "quadrado",
-  "globo.jpg": "moldura", "pj2008.jpg": "lado", "resgate.jpg": "sangra" };
+  "globo.jpg": "moldura", "pj2008.jpg": "lado", "resgate.jpg": "sangra", "slater2.jpg": "faixa" };
 // Capas, pôsteres e livros aparecem inteiros, sem cortar.
 const INTEIRA = new Set(["capa.jpg", "livro.jpg", "dmw.jpg", "bigharvest.jpg", "capa-onibus.jpg", "poster.jpg", "wotr.jpg"]);
 const POS = { "penn.jpg": "50% 25%", "bandolim.jpg": "50% 30%", "hannan.jpg": "50% 35%", "emile.jpg": "50% 40%", "globo.jpg": "50% 30%", "pj2008.jpg": "50% 25%", "onibus-filme.jpg": "50% 45%", "resgate.jpg": "35% 50%", "resgate2.jpg": "50% 60%", "chicago2008.jpg": "50% 30%", "slater1.jpg": "50% 40%", "slater2.jpg": "60% 50%", "ibirapuera.jpg": "50% 20%" };
@@ -55,6 +55,8 @@ function corpoFoto(arq, ano, txt, i) {
   if (l === "lado") return em(300, quadro(arq, 430, 620, giro * 1.6), "right:56px;") + em(310, anoTxt(ano, txt, 30, 70), "left:72px;width:470px;");
   if (l === "embaixo") return em(290, anoTxt(ano, txt, 30, 76)) + em(800, quadro(arq, 912, 380, giro), "left:72px;");
   if (l === "polaroid") return em(320, polaroid(arq, 820, 420, giro * 2.2), "left:110px;") + em(880, anoTxt(ano, txt, 30));
+  // faixa: foto larga e pequena (still de vídeo), mantém a proporção pra não ampliar demais.
+  if (l === "faixa") return em(330, quadro(arq, 912, 338, giro)) + em(760, anoTxt(ano, txt));
   if (l === "quadrado") return em(300, quadro(arq, 520, 520, giro), "left:72px;") + em(890, anoTxt(ano, txt, 30));
   return em(300, quadro(arq, 912, 450, giro)) + em(820, anoTxt(ano, txt, 30));
 }
@@ -73,7 +75,7 @@ const slides = [
     const fonte = [fonteM, credito(arq)].filter(Boolean).join(" · ");
     return slide({ n, total, chapeu, titulo, corpo: corpoFoto(arq, ano, txt, i), fonte });
   }),
-  slide({ n: 20, total, chapeu: "AUDITÓRIO IBIRAPUERA, 2026", titulo: "20 anos depois", fonte: "Fonte: setlists do site · Foto: reprodução",
+  slide({ n: 20, total, chapeu: "AUDITÓRIO IBIRAPUERA, 2026", titulo: "20 anos depois", fonte: `Fonte: setlists do site · ${credito("ibirapuera.jpg")}`,
     corpo: em(290, quadro("ibirapuera.jpg", 430, 620, 2.4), "right:56px;")
       + em(310, texto("Em novembro de 2026, no Auditório Ibirapuera, Hard Sun tocou nas duas noites do Eddie, e na sexta teve Society também. Vinte anos depois, o disco segue fechando show.", 32), "left:72px;width:470px;")
       + em(1000, grande("Qual faixa é a sua?", 76) + texto("Into the Wild turns 20. Full story in English in the caption.", 26, "rgba(255,255,255,.8)")) }),

@@ -1,14 +1,53 @@
 {
- "pj2008.jpg": { "autor": "Metal Chris", "licenca": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:PearlJam-6-17-08.jpg", "ano": "2008" },
- "hannan.jpg": { "autor": "William Wayland", "url": "https://www.staticandblur.com/" },
- "chicago2008.jpg": { "autor": "Consequence", "url": "https://consequence.net/" },
- "slater1.jpg": { "autor": "Luciano Ribeiro / ge.globo", "ano": "2014" },
- "slater2.jpg": { "autor": "Luciano Ribeiro / ge.globo", "ano": "2014" },
- "resgate.jpg": { "autor": "Guarda Nacional do Alasca", "ano": "2020" },
- "resgate2.jpg": { "autor": "Guarda Nacional do Alasca", "ano": "2020" },
- "mcc.jpg": { "autor": "Chris McCandless (autorretrato), reprodução", "ano": "1992" },
- "onibus-filme.jpg": { "autor": "Paramount Vantage, divulgação" },
- "emile.jpg": { "autor": "Paramount Vantage, divulgação" },
- "filmagem.jpg": { "autor": "Paramount Vantage, divulgação" },
- "poster.jpg": { "autor": "Paramount Vantage, divulgação" }
+ "pj2008.jpg": {
+  "autor": "Metal Chris",
+  "licenca": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:PearlJam-6-17-08.jpg",
+  "ano": "2008"
+ },
+ "hannan.jpg": {
+  "autor": "William Wayland",
+  "url": "https://www.staticandblur.com/"
+ },
+ "chicago2008.jpg": {
+  "autor": "Consequence",
+  "url": "https://consequence.net/"
+ },
+ "slater2.jpg": {
+  "autor": "Luciano Ribeiro / ge.globo",
+  "ano": "2014"
+ },
+ "resgate.jpg": {
+  "autor": "Guarda Nacional do Alasca",
+  "ano": "2020"
+ },
+ "resgate2.jpg": {
+  "autor": "Guarda Nacional do Alasca",
+  "ano": "2020"
+ },
+ "mcc.jpg": {
+  "autor": "Chris McCandless (autorretrato), reprodução",
+  "ano": "1992"
+ },
+ "onibus-filme.jpg": {
+  "autor": "Paramount Vantage, divulgação"
+ },
+ "emile.jpg": {
+  "autor": "Paramount Vantage, divulgação"
+ },
+ "filmagem.jpg": {
+  "autor": "Paramount Vantage, divulgação"
+ },
+ "poster.jpg": {
+  "autor": "Paramount Vantage, divulgação"
+ },
+ "ibirapuera.jpg": {
+  "autor": "@smufdpj",
+  "ano": "2026",
+  "obs": "quadro do vídeo 20261122_212255.mp4 do Andre (Drive), 22/11/2026"
+ },
+ "studiox.jpg": {
+  "autor": "Studio X, divulgação (sala atual)",
+  "obs": "Studio X mudou pro Capitol Hill em 2018"
+ }
 }
