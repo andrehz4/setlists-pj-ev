@@ -11,6 +11,8 @@ export const PALETAS = {
   // quadro "Hard to Imagine" (aprovado pelo Andre em 03/12/2026); branco na etiqueta fica legível, no verde de cima não
   "verde-forte": { destaque: "#2FB457", fundo: "#07150D", alerta: "#FF5A36", papel: "#EEF4E6", papel2: "#DCE8CF", claro: "#fff" },
   azul: { destaque: "#4FC3F7", fundo: "#08111A", alerta: "#FF4F79", papel: "#EAF2F8", papel2: "#D5E4EF", claro: "#fff" },
+  // homenagem póstuma (Glen Hansard, 21/04/2027): dourado apagado, sem cara de festa
+  sepia: { destaque: "#D4B483", fundo: "#121010", alerta: "#B5543C", papel: "#F2ECE2", papel2: "#E4DACB", claro: "#fff" },
   rosa: { destaque: "#FF3D7F", fundo: "#1C0830", alerta: "#FFB347", papel: "#FCEAF1", papel2: "#F2D6E2", claro: "#fff" },
 };
 
