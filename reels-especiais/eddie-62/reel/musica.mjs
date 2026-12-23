@@ -9,9 +9,9 @@ const TRECHOS = [
   [4.72, 37.16, 17.0, 0.7],    // tudo até o mosh: Present Tense mansa
   [41.88, 4.40, 288.0, 1.1],   // mosh: auge
   [46.28, 3.68, 1.0, 0.8],     // paz e violão: dedilhado do começo
-  [49.96, 4.24, 296.0, 1.1],   // colagem: explode de novo
+  [49.96, 7.64, 296.0, 1.1],   // colagem: explode de novo
 ];
-const TOTAL = 54.2, X = 0.3;
+const TOTAL = 57.6, X = 0.3;
 const inp = ["-i", `${AQUI}present-tense.wav`, "-i", `${AQUI}voz-final.mp3`, "-i", `${AQUI}even-flow.wav`];
 const daPT = TRECHOS.filter((t) => !t[4]).length;
 let f = `[0:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit=${daPT}${TRECHOS.map((t, k) => t[4] ? "" : `[m${k}]`).join("")};`

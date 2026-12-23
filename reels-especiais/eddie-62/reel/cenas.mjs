@@ -18,7 +18,7 @@ export const CENAS = [
   // Fim pedido pelo Andre: o doido do mosh dos anos 90 chegou aos 62 na tranquilidade.
   { de: 41.88, ate: 46.28, tipo: "clipe", clipes: ["even-flow-stage-dive", "pj20-rafters-eddie-escalando", "pj20-rafters-eddie-pendurado", "pj20-rafters-eddie-surfando-publico", "even-flow-eddie-giro", "pj20-rafters-eddie-sobre-publico"] },
   { de: 46.28, ate: 49.96, tipo: "clipe", clipes: ["lightning-bolt-curta-eddie-violao-entardecer"], lento: 2.5, chip: "62 ANOS", titulo: "Paz e<br>violão" },
-  { de: 49.96, ate: 54.2, tipo: "colagem" }, // colagem.mjs: os 20 slides do carrossel
+  { de: 49.96, ate: 57.6, tipo: "colagem" }, // colagem.mjs: os 20 slides do carrossel
 ];
 // Flash de clipe do acervo nas trocas entre fotos (0,35 s por cima do corte).
 export const FLASH = ["porch-unplugged-eddie-pulando", "dance-of-the-clairvoyants-eddie-close-vermelho", "pj20-lollapalooza-eddie-sorriso-1992",

@@ -64,6 +64,6 @@ const lista = CENAS.map((c, i) => c.tipo !== "foto" ? `file '${AQUI}seg/${String
   : (CENAS[i - 1]?.tipo === "foto" ? null : `file '${AQUI}seg/bloco-${++nb}.mp4'`)).filter(Boolean).join("\n");
 fs.writeFileSync(`${AQUI}seg/lista.txt`, lista);
 ff(["-f", "concat", "-safe", "0", "-i", `${AQUI}seg/lista.txt`, "-c", "copy", `${AQUI}seg/junto.mp4`]);
-ff(["-i", `${AQUI}seg/junto.mp4`, "-i", `${AQUI}voz-final.mp3`, "-filter_complex", "[1:a]apad,atrim=0:54.2,afade=t=out:st=53.6:d=0.6[a]",
-  "-map", "0:v", "-map", "[a]", "-t", "54.2", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", `${AQUI}reel-eddie-62.mp4`]);
+ff(["-i", `${AQUI}seg/junto.mp4`, "-i", `${AQUI}voz-final.mp3`, "-filter_complex", "[1:a]apad,atrim=0:57.6,afade=t=out:st=57.0:d=0.6[a]",
+  "-map", "0:v", "-map", "[a]", "-t", "57.6", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", `${AQUI}reel-eddie-62.mp4`]);
 console.log("ok", nFlash, "flashes");
