@@ -3,23 +3,25 @@
 // Uso: node musica.mjs (precisa present-tense.wav e voz-final.mp3) -> mix.m4a; depois remonta o mp4.
 import { execFileSync } from "node:child_process";
 const AQUI = new URL(".", import.meta.url).pathname;
-// [início no vídeo, duração, início na música, ganho]
+// [início no vídeo, duração, início na música, ganho, faixa] (faixa 1 = Even Flow, abertura pedida pelo Andre)
 const TRECHOS = [
-  [0, 4.72, 258.0, 0.95],     // abertura: já no auge
-  [4.72, 13.95, 17.0, 0.7],   // infância e San Diego: parte mansa
-  [18.67, 18.87, 67.0, 0.8],  // nasce o Pearl Jam até o Ibirapuera: banda entra
-  [37.54, 4.34, 99.0, 0.8],   // quem diria
-  [41.88, 4.40, 288.0, 1.1],  // mosh: auge
-  [46.28, 3.68, 1.0, 0.8],    // paz e violão: dedilhado do começo
-  [49.96, 4.24, 296.0, 1.1],  // colagem: explode de novo
+  [0, 4.72, 0.1, 0.62, 1],     // abertura: começo da Even Flow, já no talo
+  [4.72, 37.16, 17.0, 0.7],    // tudo até o mosh: Present Tense mansa
+  [41.88, 4.40, 288.0, 1.1],   // mosh: auge
+  [46.28, 3.68, 1.0, 0.8],     // paz e violão: dedilhado do começo
+  [49.96, 4.24, 296.0, 1.1],   // colagem: explode de novo
 ];
 const TOTAL = 54.2, X = 0.3;
-const inp = ["-i", `${AQUI}present-tense.wav`, "-i", `${AQUI}voz-final.mp3`];
-let f = `[0:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit=${TRECHOS.length}${TRECHOS.map((_, k) => `[m${k}]`).join("")};`;
+const inp = ["-i", `${AQUI}present-tense.wav`, "-i", `${AQUI}voz-final.mp3`, "-i", `${AQUI}even-flow.wav`];
+const daPT = TRECHOS.filter((t) => !t[4]).length;
+let f = `[0:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit=${daPT}${TRECHOS.map((t, k) => t[4] ? "" : `[m${k}]`).join("")};`
+  + TRECHOS.map((t, k) => t[4] ? `[2:a]aformat=sample_rates=44100:channel_layouts=stereo[m${k}];` : "").join("");
 TRECHOS.forEach(([ini, dur, mus, g], k) => {
+  const XF = k === 1 ? 0.45 : X; // passagem Even Flow -> Present Tense um pouco mais longa
   const ult = k === TRECHOS.length - 1, len = dur + (ult ? 0 : X);
+  const fin = k ? `afade=t=in:d=${XF},` : "";
   f += `[m${k}]atrim=${mus}:${mus + len},asetpts=PTS-STARTPTS,volume=${g},`
-    + (k ? `afade=t=in:d=${X},` : "") + (ult ? `afade=t=out:st=${dur - 1.3}:d=1.3,` : `afade=t=out:st=${dur}:d=${X},`)
+    + fin + (ult ? `afade=t=out:st=${dur - 1.3}:d=1.3,` : `afade=t=out:st=${dur}:d=${X},`)
     + `adelay=${Math.round(ini * 1000)}|${Math.round(ini * 1000)}[t${k}];`;
 });
 f += `${TRECHOS.map((_, k) => `[t${k}]`).join("")}amix=inputs=${TRECHOS.length}:normalize=0,volume=0.62[mus];`
