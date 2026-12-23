@@ -14,7 +14,11 @@ export const CENAS = [
   { de: 31.84, ate: 33.48, tipo: "foto", foto: "glen.jpg", pos: "50% 35%", chip: "O AMIGO", titulo: "Glen<br>Hansard" },
   { de: 33.48, ate: 35.12, tipo: "foto", foto: "cubs.jpg", pos: "50% 40%", chip: "2016 · CHICAGO", titulo: "Cubs<br>campeões!" },
   { de: 35.12, ate: 37.54, tipo: "foto", foto: "2024-msg.jpg", pos: "50% 35%", chip: "NOVEMBRO DE 2026", titulo: "Ibirapuera" },
-  { de: 37.54, ate: 44.0, tipo: "final", clipes: ["moline-2014-capa12", "ohana-2026-yellow-ledbetter-eddie-aponta-cima"] },
+  { de: 37.54, ate: 41.88, tipo: "clipe", clipes: ["pj20-trailer-eddie-jovem-sorriso", "single-video-theory-eddie-rindo"], lento: 1.4, chip: "PARABÉNS, EDDIE!", titulo: "Quem<br>diria?" },
+  // Fim pedido pelo Andre: o doido do mosh dos anos 90 chegou aos 62 na tranquilidade.
+  { de: 41.88, ate: 46.28, tipo: "clipe", clipes: ["even-flow-stage-dive", "pj20-rafters-eddie-escalando", "pj20-rafters-eddie-pendurado", "pj20-rafters-eddie-surfando-publico", "even-flow-eddie-giro", "pj20-rafters-eddie-sobre-publico"] },
+  { de: 46.28, ate: 49.96, tipo: "clipe", clipes: ["lightning-bolt-curta-eddie-violao-entardecer"], lento: 2.5, chip: "62 ANOS", titulo: "Paz e<br>violão" },
+  { de: 49.96, ate: 54.2, tipo: "final", clipes: ["lightning-bolt-curta-eddie-violao-mar"], lento: 2.8 },
 ];
 // Flash de clipe do acervo nas trocas entre fotos (0,35 s por cima do corte).
 export const FLASH = ["porch-unplugged-eddie-pulando", "dance-of-the-clairvoyants-eddie-close-vermelho", "pj20-lollapalooza-eddie-sorriso-1992",
