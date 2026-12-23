@@ -1,7 +1,7 @@
 // Manchete do card do Instagram (feed, capa, story): desde 23/12/2026 é a MESMA do site (title_pt).
 // Antes o card usava o title_ig (30 a 60 caracteres), que perdia a fonte e o gancho da notícia.
 // Volta ao comportamento antigo sem deploy de código: MANCHETE_CARD=curta no workflow.
-// Arquivo sem dependência (o story importa daqui sem carregar o sharp).
+// Arquivo sem dependência (o story importa daqui sem carregar o sharp). Guia do módulo: README.md ao lado.
 
 const curta = () => String(process.env.MANCHETE_CARD || "").toLowerCase() === "curta";
 

@@ -4,7 +4,7 @@ import { F_ANTON, F_INTER_SB, F_INTER_XB, F_PLAYFAIR } from "../fontconfig-boot.
 import { clamp01, easeOutCubic, easeOutBack, progress, escapeXml } from "../story-styles/_shared.mjs";
 import { splitBalanced } from "../slide/texto.mjs";
 import { W, H } from "./base.mjs";
-import { headlineOf, linhasNoCorpo, entrelinha } from "../slide/manchete.mjs";
+import { headlineOf, linhasNoCorpo, entrelinha } from "../manchete/regra.mjs";
 
 const SIDE_S = 64;
 const CAT_LABELS_S = {

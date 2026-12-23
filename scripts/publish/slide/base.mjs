@@ -36,8 +36,8 @@ export function hexToRgb(hex) {
   return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
 }
 
-// Manchete do card: a mesma do site (regra e interruptor em manchete.mjs).
-export { headlineOf } from "./manchete.mjs";
+// Manchete do card: a mesma do site (regra e interruptor em ../manchete/).
+export { headlineOf } from "../manchete/regra.mjs";
 
 export async function ensureSlidesDir() {
   await fs.mkdir(SLIDES_DIR, { recursive: true });

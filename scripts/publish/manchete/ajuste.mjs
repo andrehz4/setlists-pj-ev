@@ -1,0 +1,49 @@
+// Ajuste da manchete ao espaço do card: escolhe o corpo da letra e as linhas. Não desenha nada e não
+// depende de sharp: quem chama passa a função que mede (medida.mjs tem a do Anton).
+import { linhasNoCorpo, entrelinha } from "./regra.mjs";
+
+// Quebra gulosa com largura REAL (measure). Tenta do maior pro menor corpo; manchete longa (a do
+// site) desce ate o piso e ganha linhas sem o bloco crescer (linhasNoCorpo). Se nem assim cabe,
+// corta a ultima linha com reticencias.
+const PISO = 50;
+export async function fitMeasured(text, { maxW, fsMax, fsMin: fsDesign, maxLines: base = 3 }, measure) {
+  const fsMin = Math.min(fsDesign, PISO);
+  const maxLines = linhasNoCorpo(fsMin, fsMax, base);
+  const words = String(text || "").toUpperCase().split(/\s+/).filter(Boolean);
+  // Mede cada palavra UMA vez (corpo 100) e escala: medir linha a linha em todo corpo levava minutos.
+  const REF = 100, larg = new Map();
+  for (const w of new Set(words)) larg.set(w, await measure(w, REF));
+  const esp = (await measure("H H", REF)) - (await measure("HH", REF));
+  const wrap = async (fs) => {
+    const lines = [];
+    let cur = [], soma = 0;
+    for (const w of words) {
+      const add = (larg.get(w) + (cur.length ? esp : 0)) * fs / REF;
+      if (!cur.length || soma + add <= maxW * 0.99) { cur.push(w); soma += add; }
+      else { lines.push(cur.join(" ")); cur = [w]; soma = larg.get(w) * fs / REF; }
+    }
+    if (cur.length) lines.push(cur.join(" "));
+    return lines;
+  };
+  const cabe = async (lines, fs) => { // confere a largura REAL das linhas escolhidas
+    for (const l of lines) if (l.includes(" ") && (await measure(l, fs)) > maxW) return false;
+    return true;
+  };
+  for (let fs = fsMax; fs >= fsMin; fs -= 2) {
+    const lines = await wrap(fs);
+    if (lines.length <= linhasNoCorpo(fs, fsMax, base) && (await cabe(lines, fs))) return { fs, lines };
+  }
+  const lines = (await wrap(fsMin)).slice(0, maxLines);
+  let last = lines[maxLines - 1].split(" ");
+  while (last.length > 1 && (await measure(`${last.join(" ")}…`, fsMin)) > maxW) last = last.slice(0, -1);
+  lines[maxLines - 1] = `${last.join(" ").replace(/[.,;:!?]+$/, "")}…`;
+  return { fs: fsMin, lines };
+}
+
+// Porta de entrada pra card novo. spec: maxW (largura da caixa), fsMax (corpo do design), fsMin (menor
+// corpo aceito), lh (entrelinha do design, ex. 0.95), base (linhas no corpo máximo, padrão 3).
+// Devolve { fs, lines, lh (em px), cortou }. cortou=true só quando nem no piso coube (reticências).
+export async function ajustarManchete(texto, { maxW, fsMax, fsMin = PISO, lh = 0.95, base = 3 }, medir) {
+  const fit = await fitMeasured(texto, { maxW, fsMax, fsMin, maxLines: base }, medir);
+  return { ...fit, lh: Math.round(fit.fs * entrelinha(fit.lines, lh)), cortou: fit.lines.at(-1).endsWith("…") };
+}

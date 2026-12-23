@@ -138,7 +138,7 @@ no git. Novo clipe: `node scripts/publish/reel/planos.mjs <video>` (grade plano 
   `ingresso` (`scripts/publish/cover-styles.mjs` + `cover-styles-svg.mjs`, desenho do Claude Design em
   `design-handoff/retorno/capas/`). A capa entra NO LUGAR do slide da notícia líder (sem repetir). Notícia única = sem capa.
 - **Manchete do card = manchete do site** (desde 2026-12-23): card, capa, story e capa da cápsula usam o `title_pt`
-  (`scripts/publish/slide/manchete.mjs`). Manchete longa reduz a letra e ganha linhas sem o bloco crescer (`linhasNoCorpo`).
+  (módulo `scripts/publish/manchete/`, README lá: **card novo começa por ele**). Manchete longa reduz a letra e ganha linhas sem o bloco crescer (`linhasNoCorpo`).
   O `title_ig`/`title_capa` é só reserva; `MANCHETE_CARD=curta` no workflow volta ao antigo. Slide já renderizado
   (`<id>.card02.jpg`) é reaproveitado: pra refazer um card, apagar o arquivo.
 - **Fontes no Mac**: o sharp do macOS usa CoreText e ignora o `fonts.conf`; precisa de `npm run fontes:mac`.

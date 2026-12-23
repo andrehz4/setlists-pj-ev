@@ -1,8 +1,8 @@
 // Texto dos slides: quebra de linha equilibrada, auto-ajuste da manchete e medida real de largura.
 import { F_ANTON } from "../fontconfig-boot.mjs";
 import { sharp, escapeXml } from "./base.mjs";
-import { linhasNoCorpo, entrelinha } from "./manchete.mjs";
-import { fitMeasured } from "../cover-styles.mjs";
+import { linhasNoCorpo, entrelinha } from "../manchete/regra.mjs";
+import { fitMeasured } from "../manchete/ajuste.mjs";
 
 // Distribui as palavras em L linhas de comprimento parelho (rag editorial), minimizando a maior
 // linha. Espelha os <br/> manuais do design (linhas curtas, ~3 palavras, sem correr até a borda).

@@ -4,7 +4,10 @@
 // ao export em design-handoff/retorno/capas/ (gitignored).
 import { F_ANTON, F_INTER_XB } from "./fontconfig-boot.mjs";
 import { numeroDiaBRT } from "../lib/brt.mjs";
-import { linhasNoCorpo, entrelinha } from "./slide/manchete.mjs";
+import { entrelinha } from "./manchete/regra.mjs";
+import { fitMeasured } from "./manchete/ajuste.mjs";
+
+export { fitMeasured }; // mora no módulo da manchete; reexportado pra quem já importava daqui
 
 export const COVER_STYLES = ["card11", "poster", "zine", "ingresso"];
 
@@ -27,44 +30,6 @@ const SPEC = {
 export function tarjaColor(bg) {
   const escura = ["#e10600", "#a87f2c"].includes(String(bg).toLowerCase());
   return escura ? "#0a0a0a" : "#E10600";
-}
-
-// Quebra gulosa com largura REAL (measure). Tenta do maior pro menor corpo; manchete longa (a do
-// site) desce ate o piso e ganha linhas sem o bloco crescer (linhasNoCorpo). Se nem assim cabe,
-// corta a ultima linha com reticencias.
-const PISO = 50;
-export async function fitMeasured(text, { maxW, fsMax, fsMin: fsDesign, maxLines: base = 3 }, measure) {
-  const fsMin = Math.min(fsDesign, PISO);
-  const maxLines = linhasNoCorpo(fsMin, fsMax, base);
-  const words = String(text || "").toUpperCase().split(/\s+/).filter(Boolean);
-  // Mede cada palavra UMA vez (corpo 100) e escala: medir linha a linha em todo corpo levava minutos.
-  const REF = 100, larg = new Map();
-  for (const w of new Set(words)) larg.set(w, await measure(w, REF));
-  const esp = (await measure("H H", REF)) - (await measure("HH", REF));
-  const wrap = async (fs) => {
-    const lines = [];
-    let cur = [], soma = 0;
-    for (const w of words) {
-      const add = (larg.get(w) + (cur.length ? esp : 0)) * fs / REF;
-      if (!cur.length || soma + add <= maxW * 0.99) { cur.push(w); soma += add; }
-      else { lines.push(cur.join(" ")); cur = [w]; soma = larg.get(w) * fs / REF; }
-    }
-    if (cur.length) lines.push(cur.join(" "));
-    return lines;
-  };
-  const cabe = async (lines, fs) => { // confere a largura REAL das linhas escolhidas
-    for (const l of lines) if (l.includes(" ") && (await measure(l, fs)) > maxW) return false;
-    return true;
-  };
-  for (let fs = fsMax; fs >= fsMin; fs -= 2) {
-    const lines = await wrap(fs);
-    if (lines.length <= linhasNoCorpo(fs, fsMax, base) && (await cabe(lines, fs))) return { fs, lines };
-  }
-  const lines = (await wrap(fsMin)).slice(0, maxLines);
-  let last = lines[maxLines - 1].split(" ");
-  while (last.length > 1 && (await measure(`${last.join(" ")}…`, fsMin)) > maxW) last = last.slice(0, -1);
-  lines[maxLines - 1] = `${last.join(" ").replace(/[.,;:!?]+$/, "")}…`;
-  return { fs: fsMin, lines };
 }
 
 // Planeja a capa: manchete, tarja e retangulo da foto. measure(text, opts)

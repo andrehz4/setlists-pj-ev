@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import "../publish/fontconfig-boot.mjs";
-import { headlineOf, linhasNoCorpo } from "../publish/slide/manchete.mjs";
+import { headlineOf, linhasNoCorpo } from "../publish/manchete/regra.mjs";
 import { fitManchete, measureText } from "../publish/slide/texto.mjs";
 import { planCover } from "../publish/cover-styles.mjs";
 import { layoutCard } from "../publish/story/card.mjs";
