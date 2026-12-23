@@ -4,6 +4,7 @@ import { F_ANTON, F_INTER_SB, F_INTER_XB, F_PLAYFAIR } from "../fontconfig-boot.
 import { clamp01, easeOutCubic, easeOutBack, progress, escapeXml } from "../story-styles/_shared.mjs";
 import { splitBalanced } from "../slide/texto.mjs";
 import { W, H } from "./base.mjs";
+import { headlineOf, linhasNoCorpo, entrelinha } from "../slide/manchete.mjs";
 
 const SIDE_S = 64;
 const CAT_LABELS_S = {
@@ -14,8 +15,8 @@ const CAT_LABELS_S = {
   josh: "Josh", loja: "Loja",
 };
 
-// Quebra editorial (~3 palavras/linha); se não couber, corta a linha com reticências.
-function balancedWrapS(text, maxChars, maxLines) {
+// Quebra editorial (~3 palavras/linha); se não couber, devolve null (estrito) ou corta com reticências.
+function balancedWrapS(text, maxChars, maxLines, estrito = false) {
   const words = String(text || "").split(/\s+/).filter(Boolean);
   if (words.length === 0) return [""];
   const startL = Math.min(maxLines, Math.max(1, Math.ceil(words.length / 3)));
@@ -23,6 +24,7 @@ function balancedWrapS(text, maxChars, maxLines) {
     const lines = splitBalanced(words, L);
     if (lines.every((ln) => ln.length <= maxChars)) return lines;
   }
+  if (estrito) return null;
   return splitBalanced(words, maxLines)
     .map((l) => l.length > maxChars ? l.slice(0, maxChars - 1).replace(/[.,;:!?\s]+$/, "") + "…" : l);
 }
@@ -48,24 +50,28 @@ function coverWedgeS(size, color, opacity = 1) {
 }
 
 // Layout ancorado no fundo (espelha o rodapé do slide card02). O fundo usa o mesmo cálculo pra saber onde desfocar.
-const headFS = 96, siteFS = 28, bottomPad = 110, tagFS = 34, tagPadT = 18, tagPadB = 16;
+// headFS é o corpo do design; manchete longa (a do site) desce até headMin e ganha linhas (até 8).
+const headFS = 96, headMin = 60, siteFS = 28, bottomPad = 110, tagFS = 34, tagPadT = 18, tagPadB = 16;
 export function layoutCard(item) {
-  const title = (item.title_ig || item.title_pt || "").toUpperCase();
-  const maxChars = Math.max(8, Math.floor((W - SIDE_S * 2) / (headFS * 0.46))); // ~21
-  const lines = balancedWrapS(title, maxChars, 5);
-  const lh = Math.round(headFS * 0.96);
+  const title = headlineOf(item).toUpperCase();
+  const cabem = (f) => Math.max(8, Math.floor((W - SIDE_S * 2) / (f * 0.46))); // ~21 no corpo 96
+  let fs = headFS, lines = null;
+  for (; fs >= headMin && !lines; fs -= 4) lines = balancedWrapS(title, cabem(fs), linhasNoCorpo(fs, headFS, 5, 8), true);
+  fs = lines ? fs + 4 : headMin;
+  lines ||= balancedWrapS(title, cabem(fs), 8);
+  const lh = Math.round(fs * entrelinha(lines, 0.96));
   const siteBaseline = H - bottomPad;
   const firstBaseline = siteBaseline - siteFS - 40 - (lines.length - 1) * lh;
-  const headTopY = firstBaseline - headFS * 0.78;
+  const headTopY = firstBaseline - fs * 0.78;
   const tagTopY = headTopY - 34 - (tagFS + tagPadT + tagPadB);
-  return { lines, lh, siteBaseline, firstBaseline, tagTopY };
+  return { fs, lines, lh, siteBaseline, firstBaseline, tagTopY };
 }
 
 export function buildCardSvg({ tarjaColor, item, idx, total, tRel }) {
   const headOpacity = easeOutCubic(progress(tRel, 0.0, 0.4)); // wordmark, contador, cunha
   const tagP = progress(tRel, 0.2, 0.6); // tarja pop
   const footerOpacity = easeOutCubic(progress(tRel, 0.0, 0.4));
-  const { lines, lh, siteBaseline, firstBaseline, tagTopY } = layoutCard(item);
+  const { fs, lines, lh, siteBaseline, firstBaseline, tagTopY } = layoutCard(item);
   const totalChars = lines.reduce((a, l) => a + l.length, 0);
   // ritmo constante (curva que freia no fim deixava a última letra quase 1 s parada)
   const charsToShow = Math.ceil(progress(tRel, 0.8, 1.5) * totalChars);
@@ -100,7 +106,7 @@ export function buildCardSvg({ tarjaColor, item, idx, total, tRel }) {
         fill="#ffffff" letter-spacing="${tagLS}">${escapeXml(cat)}</text>
     </g>
 
-    <text font-family="${F_ANTON}" font-size="${headFS}" fill="#ffffff" letter-spacing="0.5">${headSpans}</text>
+    <text font-family="${F_ANTON}" font-size="${fs}" fill="#ffffff" letter-spacing="0.5">${headSpans}</text>
 
     <text x="${SIDE_S}" y="${siteBaseline}"
       font-family="${F_INTER_SB}" font-size="${siteFS}" fill="#ffffff"

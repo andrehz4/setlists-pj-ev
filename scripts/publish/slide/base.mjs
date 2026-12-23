@@ -36,10 +36,8 @@ export function hexToRgb(hex) {
   return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
 }
 
-// Manchete do card: título chamativo do IG, com fallback pro do site.
-export function headlineOf(item) {
-  return String(item.title_ig || item.title_pt || "").trim();
-}
+// Manchete do card: a mesma do site (regra e interruptor em manchete.mjs).
+export { headlineOf } from "./manchete.mjs";
 
 export async function ensureSlidesDir() {
   await fs.mkdir(SLIDES_DIR, { recursive: true });

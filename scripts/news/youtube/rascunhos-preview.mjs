@@ -19,7 +19,7 @@ for (const r of rasc) {
   let uri = "";
   try {
     const destId = `_cap-preview-${r.id}`;
-    await buildCoverSlide({ id: destId, title_pt: r.title_capa || r.title_pt, img: r.img, tags: r.tags, url: "" }, destId, "#141821");
+    await buildCoverSlide({ id: destId, title_pt: r.title_pt, title_ig: r.title_capa, img: r.img, tags: r.tags, url: "" }, destId, "#141821");
     const buf = await sharp(path.join(SLIDES, `${destId}.jpg`)).resize(460, null).jpeg({ quality: 80 }).toBuffer();
     uri = `data:image/jpeg;base64,${buf.toString("base64")}`;
     fs.rmSync(path.join(SLIDES, `${destId}.jpg`), { force: true });

@@ -1,6 +1,8 @@
 // Texto dos slides: quebra de linha equilibrada, auto-ajuste da manchete e medida real de largura.
 import { F_ANTON } from "../fontconfig-boot.mjs";
 import { sharp, escapeXml } from "./base.mjs";
+import { linhasNoCorpo, entrelinha } from "./manchete.mjs";
+import { fitMeasured } from "../cover-styles.mjs";
 
 // Distribui as palavras em L linhas de comprimento parelho (rag editorial), minimizando a maior
 // linha. Espelha os <br/> manuais do design (linhas curtas, ~3 palavras, sem correr até a borda).
@@ -50,6 +52,19 @@ export function fitHeadline(text, boxW, maxLines, startSize, minSize) {
   const lines = splitBalanced(up.split(/\s+/).filter(Boolean), maxLines)
     .map((l) => l.length > maxChars ? l.slice(0, maxChars - 1).replace(/[.,;:!?\s]+$/, "") + "…" : l);
   return { fs: minSize, lines, lh: Math.round(minSize * 0.95) };
+}
+
+// Manchete do card (a do site). Curta: quebra editorial de sempre, até 3 linhas no corpo do design.
+// Longa: largura REAL medida, letra menor e mais linhas, sem o bloco crescer (linhasNoCorpo).
+export async function fitManchete(text, boxW, startSize, minSize) {
+  const up = String(text || "").toUpperCase();
+  for (let fs = startSize; linhasNoCorpo(fs, startSize) === 3; fs -= 2) {
+    const lines = balancedWrap(up, Math.max(6, Math.floor(boxW / (fs * 0.46))), 3);
+    if (lines) return { fs, lines, lh: Math.round(fs * entrelinha(lines, 0.95)) };
+  }
+  const anton = (t, fs) => measureText(t, { size: fs, family: F_ANTON, letterSpacing: 0.39 });
+  const fit = await fitMeasured(up, { maxW: boxW, fsMax: startSize, fsMin: minSize }, anton);
+  return { ...fit, lh: Math.round(fit.fs * entrelinha(fit.lines, 0.95)) };
 }
 
 // Citação em linhas, mantendo a caixa original. Reduz a fonte até caber em maxLines.

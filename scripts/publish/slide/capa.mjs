@@ -5,7 +5,7 @@ import { F_ANTON, F_INTER_SB, F_INTER_XB, F_PLAYFAIR } from "../fontconfig-boot.
 import { coverStyleFor, planCover } from "../cover-styles.mjs";
 import { coverSvg } from "../cover-styles-svg.mjs";
 import { sharp, SLIDE_W, SLIDE_H, SLIDES_DIR, CAT_LABELS, escapeXml, hexToRgb, headlineOf, ensureSlidesDir, fundo } from "./base.mjs";
-import { fitHeadline, measureText } from "./texto.mjs";
+import { fitManchete, measureText } from "./texto.mjs";
 import { prepareSource } from "./imagem.mjs";
 import { renderPhoto } from "./foto.mjs";
 
@@ -72,13 +72,13 @@ function buildCoverShadowSvg(x, y, w, h) {
 }
 
 // Camada da frente: wordmark + rodapé (tarja Inter 22/800 ls 2.2 + manchete Anton 70 + site).
-function buildCoverFrontSvg(leadItem, bg = "#0a0a0a") {
+async function buildCoverFrontSvg(leadItem, bg = "#0a0a0a") {
   const PAD = 56;
   const boxW = SLIDE_W - PAD * 2;
   const label = coverLabel(leadItem);
   const urlFS = 19;
   const urlBaseline = SLIDE_H - 64;
-  const fit = fitHeadline(headlineOf(leadItem), boxW, 3, 70, 46);
+  const fit = await fitManchete(headlineOf(leadItem), boxW, 70, 44);
   const lastBaseline = urlBaseline - urlFS - 22;
   const firstBaseline = lastBaseline - (fit.lines.length - 1) * fit.lh;
   const headTopY = firstBaseline - fit.fs * 0.78;
@@ -129,7 +129,7 @@ export async function buildCoverSlide(leadItem, destId, bg = "#0a0a0a", { style 
       console.warn(`[slide] capa: crop falhou (${e.message})`);
     }
   }
-  layers.push({ input: Buffer.from(buildCoverFrontSvg(leadItem, bg)), blend: "over" });
+  layers.push({ input: Buffer.from(await buildCoverFrontSvg(leadItem, bg)), blend: "over" });
   const base = await fundo(hexToRgb(bg));
   await sharp(base).composite(layers).jpeg({ quality: 88, mozjpeg: true }).toFile(dest);
   return { path: dest, id: destId, reused: false };

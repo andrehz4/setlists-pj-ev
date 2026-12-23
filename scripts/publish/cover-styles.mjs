@@ -4,6 +4,7 @@
 // ao export em design-handoff/retorno/capas/ (gitignored).
 import { F_ANTON, F_INTER_XB } from "./fontconfig-boot.mjs";
 import { numeroDiaBRT } from "../lib/brt.mjs";
+import { linhasNoCorpo, entrelinha } from "./slide/manchete.mjs";
 
 export const COVER_STYLES = ["card11", "poster", "zine", "ingresso"];
 
@@ -28,24 +29,36 @@ export function tarjaColor(bg) {
   return escura ? "#0a0a0a" : "#E10600";
 }
 
-// Quebra gulosa com largura REAL (measure). Tenta do maior pro menor corpo;
-// se nem o minimo cabe em maxLines, corta a ultima linha com reticencias.
-export async function fitMeasured(text, { maxW, fsMax, fsMin, maxLines = 3 }, measure) {
+// Quebra gulosa com largura REAL (measure). Tenta do maior pro menor corpo; manchete longa (a do
+// site) desce ate o piso e ganha linhas sem o bloco crescer (linhasNoCorpo). Se nem assim cabe,
+// corta a ultima linha com reticencias.
+const PISO = 50;
+export async function fitMeasured(text, { maxW, fsMax, fsMin: fsDesign, maxLines: base = 3 }, measure) {
+  const fsMin = Math.min(fsDesign, PISO);
+  const maxLines = linhasNoCorpo(fsMin, fsMax, base);
   const words = String(text || "").toUpperCase().split(/\s+/).filter(Boolean);
+  // Mede cada palavra UMA vez (corpo 100) e escala: medir linha a linha em todo corpo levava minutos.
+  const REF = 100, larg = new Map();
+  for (const w of new Set(words)) larg.set(w, await measure(w, REF));
+  const esp = (await measure("H H", REF)) - (await measure("HH", REF));
   const wrap = async (fs) => {
     const lines = [];
-    let cur = "";
+    let cur = [], soma = 0;
     for (const w of words) {
-      const t = cur ? `${cur} ${w}` : w;
-      if (!cur || (await measure(t, fs)) <= maxW) cur = t;
-      else { lines.push(cur); cur = w; }
+      const add = (larg.get(w) + (cur.length ? esp : 0)) * fs / REF;
+      if (!cur.length || soma + add <= maxW * 0.99) { cur.push(w); soma += add; }
+      else { lines.push(cur.join(" ")); cur = [w]; soma = larg.get(w) * fs / REF; }
     }
-    if (cur) lines.push(cur);
+    if (cur.length) lines.push(cur.join(" "));
     return lines;
+  };
+  const cabe = async (lines, fs) => { // confere a largura REAL das linhas escolhidas
+    for (const l of lines) if (l.includes(" ") && (await measure(l, fs)) > maxW) return false;
+    return true;
   };
   for (let fs = fsMax; fs >= fsMin; fs -= 2) {
     const lines = await wrap(fs);
-    if (lines.length <= maxLines) return { fs, lines };
+    if (lines.length <= linhasNoCorpo(fs, fsMax, base) && (await cabe(lines, fs))) return { fs, lines };
   }
   const lines = (await wrap(fsMin)).slice(0, maxLines);
   let last = lines[maxLines - 1].split(" ");
@@ -61,7 +74,7 @@ export async function planCover(style, { headline, label }, measure) {
   if (!s) throw new Error(`planCover: estilo desconhecido ${style}`);
   const anton = (t, fs) => measure(t, { size: fs, family: F_ANTON, letterSpacing: 0.35 });
   const fit = await fitMeasured(headline, s, anton);
-  const lh = Math.round(fit.fs * s.lh);
+  const lh = Math.round(fit.fs * entrelinha(fit.lines, s.lh));
   const first = s.lastBase - (fit.lines.length - 1) * lh;
   const lines = fit.lines.map((t, j) => ({ t, y: first + j * lh }));
   const labelW = await measure(label, { size: 22, family: F_INTER_XB, letterSpacing: 2.2 });
@@ -76,11 +89,12 @@ export async function planCover(style, { headline, label }, measure) {
   else photo = { x: 80, y: 154, w: 668, h: 692, bw: false };
 
   if (style === "zine") {
-    const rots = [-1.2, 0.9, -0.5];
+    const rots = [-1.2, 0.9, -0.5, 0.7, -0.9];
     for (const [j, ln] of lines.entries()) {
       ln.rot = rots[j] ?? 0;
-      ln.ry = Math.round(ln.y - fit.fs * 0.9);
-      ln.rh = Math.round(fit.fs * 1.04);
+      const sobe = /[ÁÀÂÃÉÊÍÓÔÕÚ]/.test(ln.t) ? 0.16 : 0; // a tira sobe pra cobrir o acento (letra preta no fundo preto sumia)
+      ln.ry = Math.round(ln.y - fit.fs * (0.9 + sobe));
+      ln.rh = Math.round(fit.fs * (1.04 + sobe));
       ln.rw = Math.round((await anton(ln.t, fit.fs)) + 28);
     }
   }

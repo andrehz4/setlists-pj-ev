@@ -52,7 +52,7 @@ async function carrosselDe(cap) {
   if (!fs.existsSync(publicada)) {
     const tid = `_grid-${cap.id}-capa`;
     await buildCoverSlide(
-      { id: tid, title_pt: cap.title_capa || cap.title_pt, img: cap.img, tags: cap.tags, kind: "youtube", url: "" },
+      { id: tid, title_pt: cap.title_pt, title_ig: cap.title_capa, img: cap.img, tags: cap.tags, kind: "youtube", url: "" },
       tid, cor,
     );
     capa = path.join(SLIDES, `${tid}.jpg`);

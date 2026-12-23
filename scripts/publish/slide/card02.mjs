@@ -3,12 +3,12 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { F_ANTON, F_INTER_SB, F_INTER_XB, F_PLAYFAIR } from "../fontconfig-boot.mjs";
 import { sharp, SLIDE_W, SLIDE_H, SLIDES_DIR, CAT_LABELS, escapeXml, headlineOf, fundo } from "./base.mjs";
-import { fitHeadline } from "./texto.mjs";
+import { fitManchete } from "./texto.mjs";
 import { prepareSource } from "./imagem.mjs";
 import { renderPhoto } from "./foto.mjs";
 
 // Rodapé ancorado no fundo, de baixo pra cima: site, CTA, manchete, tarja.
-function footerBlockSvg({ tag, headline, tagBg, tagFg = "#fff", headFill = "#fff" }) {
+async function footerBlockSvg({ tag, headline, tagBg, tagFg = "#fff", headFill = "#fff" }) {
   const PAD = 56;
   const boxW = SLIDE_W - PAD * 2;
   const bottomPad = 64;
@@ -19,7 +19,7 @@ function footerBlockSvg({ tag, headline, tagBg, tagFg = "#fff", headFill = "#fff
 
   const urlBaseline = SLIDE_H - bottomPad;
   const ctaBaseline = urlBaseline - urlFS - ctaUrlGap;
-  const fit = fitHeadline(headline, boxW, 3, 78, 50);
+  const fit = await fitManchete(headline, boxW, 78, 50);
   const lastBaseline = ctaBaseline - ctaFS - headMargin;
   const firstBaseline = lastBaseline - (fit.lines.length - 1) * fit.lh;
   const headTopY = firstBaseline - fit.fs * 0.78;
@@ -75,7 +75,7 @@ function cornerWedgeSvg(size = 260, color = "#E10600") {
   <rect x="0" y="0" width="${size}" height="${size}" fill="url(#wedge)"/>`;
 }
 
-function buildCard02Svg(item) {
+async function buildCard02Svg(item) {
   const tags = Array.isArray(item.tags) ? item.tags : [];
   const cat = CAT_LABELS[tags[0]] || "Notícia";
   // Cor do ciclo (3 posts/cor) anotada pelo publish; cunha e tarja acompanham. Fora do pipeline: vermelho.
@@ -92,7 +92,7 @@ function buildCard02Svg(item) {
   <rect x="0" y="0" width="${SLIDE_W}" height="${SLIDE_H}" fill="url(#g02)"/>
   ${cornerWedgeSvg(260, accent)}
   ${wordmarkSvg("#fff")}
-  ${footerBlockSvg({ tag: cat, headline: headlineOf(item), tagBg: accent, tagFg: "#fff", headFill: "#fff" })}
+  ${await footerBlockSvg({ tag: cat, headline: headlineOf(item), tagBg: accent, tagFg: "#fff", headFill: "#fff" })}
 </svg>`;
 }
 
@@ -114,7 +114,7 @@ export async function buildCard02Slide(item, { outDir } = {}) {
       console.warn(`[slide] ${item.id}: crop falhou (${e.message})`);
     }
   }
-  layers.push({ input: Buffer.from(buildCard02Svg(item)), blend: "over" });
+  layers.push({ input: Buffer.from(await buildCard02Svg(item)), blend: "over" });
   const base = await fundo({ r: 0, g: 0, b: 0 });
   await sharp(base).composite(layers).jpeg({ quality: 88, mozjpeg: true }).toFile(dest);
   return { path: dest, reused: false };

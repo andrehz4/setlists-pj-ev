@@ -28,21 +28,22 @@ test("tarja contrasta com o fundo do ciclo", () => {
   assert.equal(tarjaColor("#2a5b9e"), "#E10600");
 });
 
-test("manchete: curta fica no corpo maximo; longa reduz e respeita 3 linhas", async () => {
+test("manchete: curta fica no corpo maximo; longa reduz a letra e ganha ate 5 linhas", async () => {
   const spec = { maxW: 968, fsMax: 112, fsMin: 76 };
   const curta = await fitMeasured("novo baterista", spec, fake);
   assert.equal(curta.fs, 112);
   assert.deepEqual(curta.lines, ["NOVO BATERISTA"]);
   const longa = await fitMeasured("Jeff Ament abre o arquivo e apresenta o novo baterista da banda", spec, fake);
-  assert.ok(longa.lines.length <= 3 && longa.fs < 112);
+  assert.ok(longa.lines.length <= 5 && longa.fs < 112);
+  assert.ok(longa.lines.length * longa.fs <= 3 * 112 * 1.07, "bloco nao cresce alem de 3 linhas do corpo maximo");
   for (const l of longa.lines) assert.ok((await fake(l, longa.fs)) <= 968, `cabe: ${l}`);
 });
 
 test("manchete que nao cabe nem no minimo corta com reticencias", async () => {
   const r = await fitMeasured("palavra ".repeat(40), { maxW: 400, fsMax: 60, fsMin: 56 }, fake);
-  assert.equal(r.lines.length, 3);
-  assert.ok(r.lines[2].endsWith("…"));
-  assert.ok((await fake(r.lines[2], 56)) <= 400);
+  assert.equal(r.lines.length, 3); // 3 linhas: no corpo 50 o bloco de 60 x 3 nao comporta mais
+  assert.ok(r.lines.at(-1).endsWith("…"));
+  assert.ok((await fake(r.lines.at(-1), r.fs)) <= 400);
 });
 
 test("plano: poster tem foto ate a tarja; zine mede tiras; ultima baseline fixa", async () => {

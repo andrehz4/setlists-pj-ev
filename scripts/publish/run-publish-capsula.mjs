@@ -99,7 +99,7 @@ async function gerarSlides(cap, cor, urlBase) {
   const urls = [];
   const capaId = `${cap.id}-00`;
   if (cap.estiloCapa) process.env.COVER_STYLE = cap.estiloCapa; // foto colorida pede estilo sem P&B
-  await buildCoverSlide({ id: capaId, title_pt: cap.title_capa || cap.title_pt, img: cap.img, tags: cap.tags, kind: "youtube", url: "" }, capaId, cor);
+  await buildCoverSlide({ id: capaId, title_pt: cap.title_pt, title_ig: cap.title_capa, img: cap.img, tags: cap.tags, kind: "youtube", url: "" }, capaId, cor);
   urls.push(`${urlBase}/${capaId}.jpg`);
   const cs = Array.isArray(cap.carrossel) ? cap.carrossel : [];
   const citacao = (estilo) => Promise.all(cs.map((c, i) => ehFoto(c) ? null : buildQuoteSlideCitacao({ quote: c.texto, author: c.autor || "Eddie Vedder",

@@ -61,7 +61,9 @@ async function main() {
   }
 
   const lead = recent[0];
-  const title = `Pauta da semana: ${(lead.title_ig || lead.title_pt).slice(0, 95)}`.slice(0, 120);
+  // Manchete do site quando cabe inteira; longa demais usa a curta (cortar no meio deixava o título sem sentido).
+  const manchete = lead.title_pt && lead.title_pt.length <= 95 ? lead.title_pt : (lead.title_ig || lead.title_pt);
+  const title = `Pauta da semana: ${manchete.slice(0, 95)}`.slice(0, 120);
   const lines = [
     "O que rolou na semana, direto da pauta do site:",
     "",
