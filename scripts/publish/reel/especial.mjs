@@ -1,6 +1,6 @@
 // Publica um reel OU carrossel especial já pronto (feito à mão em reels-especiais/<pasta>/), sem renderizar nada.
 // A mídia já está no R2 (link fixo); reels-especiais/<pasta>/publicar.json traz legenda e videoUrl (reel) ou
-// imagens (lista de 2 a 10 links, carrossel: scripts/publish/carrossel/especial.mjs).
+// imagens (lista de 2 a 20 links, carrossel: scripts/publish/carrossel/especial.mjs).
 // Idempotente: se publicar.json já tem "publicado", não posta de novo.
 //   node scripts/publish/reel/especial.mjs <pasta> [--dry-run]
 // Workflow: .github/workflows/publish-reel-especial.yml (disparado pelo TriggerAll no horário).

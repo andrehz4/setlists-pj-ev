@@ -26,10 +26,10 @@ async function filhos(c, slides, marcar) {
   return ids;
 }
 
-// slides: [{ imageUrl, contas }] (2 a 10). Devolve { postId, ..., marcou }.
+// slides: [{ imageUrl, contas }] (2 a 20, limite da API desde 2025). Devolve { postId, ..., marcou }.
 export async function publishTaggedCarousel(slides, caption, { igUserId, accessToken, colaboradores } = {}) {
   const c = credenciais({ igUserId, accessToken }, "publishTaggedCarousel");
-  if (!slides || slides.length < 2 || slides.length > 10) throw new Error(`publishTaggedCarousel: 2 a 10 slides, recebido ${slides?.length}`);
+  if (!slides || slides.length < 2 || slides.length > 20) throw new Error(`publishTaggedCarousel: 2 a 20 slides, recebido ${slides?.length}`);
   const sinceMs = Date.now();
   let marcou = slides.some((s) => (s.contas || []).length);
   let childrenIds;

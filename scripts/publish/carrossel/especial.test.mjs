@@ -8,10 +8,10 @@ import { publicarCarrossel, validarImagens } from "./especial.mjs";
 
 const imgs = (n) => Array.from({ length: n }, (_, i) => `https://midia.x/especiais/t/${String(i + 1).padStart(2, "0")}.jpg`);
 
-test("validarImagens: 2 a 10 links https de jpg/png", () => {
-  assert.equal(validarImagens(imgs(10)), null);
-  assert.match(validarImagens(imgs(1)), /2 a 10/);
-  assert.match(validarImagens(imgs(11)), /2 a 10/);
+test("validarImagens: 2 a 20 links https de jpg/png", () => {
+  assert.equal(validarImagens(imgs(20)), null);
+  assert.match(validarImagens(imgs(1)), /2 a 20/);
+  assert.match(validarImagens(imgs(21)), /2 a 20/);
   assert.match(validarImagens(["http://x/a.jpg", "https://x/b.jpg"]), /link inválido/);
   assert.match(validarImagens(["https://x/a.gif", "https://x/b.jpg"]), /link inválido/);
   assert.equal(validarImagens(["https://x/a.jpg?v=2", "https://x/b.png"]), null);
@@ -75,7 +75,7 @@ test("publicar.json com imagens inválidas derruba a run", async () => {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "publicar.json"), JSON.stringify({ imagens: imgs(1), legenda: "oi" }));
   try {
-    await assert.rejects(publicarEspecial(nome, { deps: {} }), /2 a 10/);
+    await assert.rejects(publicarEspecial(nome, { deps: {} }), /2 a 20/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 

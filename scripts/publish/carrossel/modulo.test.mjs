@@ -14,9 +14,9 @@ const s = (n) => slide({ n, total: 10, chapeu: "X", titulo: "T", corpo: "" });
 const base = { pasta: "tema", legenda: "Oi", arquivos: ["02.jpg", "01.jpg"] };
 
 test("página tem um rótulo por slide, que o render usa", () => assert.deepEqual(rotulos(pagina([capa, s(2)])), ["slide-01", "slide-02"]));
-test("fora de 2 a 10 slides derruba", () => {
-  assert.throws(() => pagina([capa]), /2 a 10/);
-  assert.throws(() => pagina(Array.from({ length: 11 }, (_, i) => s(i + 1))), /2 a 10/);
+test("fora de 2 a 20 slides derruba", () => {
+  assert.throws(() => pagina([capa]), /2 a 20/);
+  assert.throws(() => pagina(Array.from({ length: 21 }, (_, i) => s(i + 1))), /2 a 20/);
 });
 test("subir de novo troca a pasta do R2 (cache do Cloudflare)", () => {
   const com = (d) => ({ imagens: [`https://x/especiais/${d}/01.jpg`] });

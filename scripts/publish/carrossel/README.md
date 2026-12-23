@@ -20,7 +20,7 @@ Fora daqui: o carrossel diário de notícias (`scripts/publish/feed/`) e o Show 
 3. **Imagens** em `design/uploads/`: material oficial (trailer com `yt-dlp`, quadro com `ffmpeg -ss`), Wikimedia Commons com
    licença, ou foto própria. Foto de agência (AP, Getty) não. Só escrever o nome da pessoa ou do lugar na foto se a
    origem disser quem ou onde é. Crédito no slide e na legenda.
-4. **Escrever os slides** no `gera.mjs` com as peças abaixo. De 2 a 10 slides.
+4. **Escrever os slides** no `gera.mjs` com as peças abaixo. De 2 a 20 slides (a API do Instagram aceita 20 desde 2025).
 5. **Ver:** `npm run carrossel:ver -- meu-tema azul` gera, renderiza em `saida/` e abre. Olhar slide por slide: título em
    cima da foto, texto no rodapé, rosto cortado, crédito faltando.
 6. **Legenda** em `legenda.txt`: PT-BR, sem travessão, até 2200 caracteres, créditos, fontes e uma pergunta no fim.

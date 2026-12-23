@@ -7,7 +7,7 @@ import { publishAlbumFromUrls } from "../facebook.mjs";
 import { aguardarPublico } from "../midia-r2.mjs";
 
 export function validarImagens(imagens) {
-  if (!Array.isArray(imagens) || imagens.length < 2 || imagens.length > 10) return "imagens: precisa de 2 a 10 links";
+  if (!Array.isArray(imagens) || imagens.length < 2 || imagens.length > 20) return "imagens: precisa de 2 a 20 links";
   const ruim = imagens.find((u) => typeof u !== "string" || !/^https:\/\/\S+\.(jpe?g|png)(\?\S*)?$/i.test(u));
   return ruim === undefined ? null : `imagens: link inválido (${ruim})`;
 }

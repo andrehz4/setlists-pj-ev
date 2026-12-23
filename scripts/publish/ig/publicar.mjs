@@ -31,7 +31,7 @@ export async function publishItems(items, { igUserId, accessToken, coverImageUrl
     const r = await publicarComRecuperacao({ ...c, creationId: containerId, caption, sinceMs, rotulo: "post" });
     return { ...r, count: 1, captionLen: caption.length };
   }
-  if (items.length > 10) throw new Error(`publishItems: carrossel suporta max 10 slides, recebido ${items.length} items`);
+  if (items.length > 20) throw new Error(`publishItems: carrossel suporta max 20 slides, recebido ${items.length} items`);
   const urls = (coverImageUrl ? items.slice(1) : items).map((it) => slideUrlFor(it.id, slideSuffix));
   if (coverImageUrl) urls.unshift(coverImageUrl);
   const caption = buildCarouselCaption(items);
@@ -43,7 +43,7 @@ export async function publishItems(items, { igUserId, accessToken, coverImageUrl
 export async function publishCarouselFromUrls(imageUrls, caption, { igUserId, accessToken, colaboradores } = {}) {
   const c = credenciais({ igUserId, accessToken }, "publishCarouselFromUrls");
   if (!imageUrls || imageUrls.length < 2) throw new Error("publishCarouselFromUrls: carrossel precisa de >=2 imagens");
-  if (imageUrls.length > 10) throw new Error(`publishCarouselFromUrls: max 10 slides, recebido ${imageUrls.length}`);
+  if (imageUrls.length > 20) throw new Error(`publishCarouselFromUrls: max 20 slides, recebido ${imageUrls.length}`);
   const r = await carrossel(c, imageUrls, caption, Date.now(), colaboradores);
   return { ...r, count: imageUrls.length, captionLen: caption.length };
 }

@@ -40,7 +40,7 @@ export const slide = ({ n, total, chapeu, titulo: t = "", corpo, fonte = "", tam
 </div>`;
 
 export function pagina(slides) {
-  if (slides.length < 2 || slides.length > 10) throw new Error(`carrossel do Instagram leva de 2 a 10 slides, veio ${slides.length}`);
+  if (slides.length < 2 || slides.length > 20) throw new Error(`carrossel do Instagram leva de 2 a 20 slides, veio ${slides.length}`);
   return `<!DOCTYPE html>
 <!-- Gerado por gera.mjs com scripts/publish/carrossel/pecas.mjs (não editar à mão) -->
 <html><head><meta charset="utf-8"><script src="./support.js"></script></head>
