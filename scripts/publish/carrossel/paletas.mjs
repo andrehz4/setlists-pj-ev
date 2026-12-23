@@ -17,6 +17,8 @@ export const PALETAS = {
   lilas: { destaque: "#B69CFF", fundo: "#0E0B16", alerta: "#FFC857", papel: "#F1ECFA", papel2: "#E2D8F3", claro: "#fff" },
   // Into the Wild 20 anos (18/09/2027): âmbar de fim de tarde no mato
   ambar: { destaque: "#F2A93B", fundo: "#0D0F0B", alerta: "#7FB069", papel: "#F6EEDF", papel2: "#E9DCC4", claro: "#fff" },
+  // Riot Act 25 anos (12/11/2027): brasa da capa (esqueletos no fogo)
+  brasa: { destaque: "#FF5B1F", fundo: "#0E0806", alerta: "#F2D16B", papel: "#F7ECE4", papel2: "#EADACB", claro: "#fff" },
   rosa: { destaque: "#FF3D7F", fundo: "#1C0830", alerta: "#FFB347", papel: "#FCEAF1", papel2: "#F2D6E2", claro: "#fff" },
 };
 

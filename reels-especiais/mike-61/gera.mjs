@@ -1,8 +1,9 @@
 // Gera design/carrossel.html: "Mike McCready, 61: a vida em 20 momentos" (aniversário 05/04/2027), 20 slides.
-// Molde: reels-especiais/jeff-64. Slide 20 PROVISÓRIO: refazer na semana do aniversário com a agenda real
+// Molde: reels-especiais/jeff-64.
 // (media/agenda/shows.json). Fontes: cápsulas e notícias do site (media/news/), Wikipedia. Fotos: Wikimedia Commons
 // (créditos em fotos.json) e reprodução. Ver: npm run carrossel:ver -- mike-61 azul
 import fs from "node:fs";
+import { slideSeguir } from "../../scripts/publish/carrossel/seguir.mjs";
 import { capaCheia, slide, pagina, em, texto, grande } from "../../scripts/publish/carrossel/pecas.mjs";
 
 const total = 20;
@@ -68,11 +69,7 @@ const slides = [
     const fonte = [fonteM, credito(arq)].filter(Boolean).join(" · ");
     return slide({ n, total, chapeu, titulo, corpo: corpoFoto(arq, ano, txt, i), fonte });
   }),
-  // PROVISÓRIO: refazer na semana do aniversário com a agenda real.
-  slide({ n: 20, total, chapeu: "NA SEMANA DO MIKE", titulo: "Tem show!", fonte: "Foto: divulgação",
-    corpo: em(275, texto("Banda tocando Pearl Jam no fim de semana do aniversário do Mike. Chama a galera!", 34))
-      + em(400, `<div style="width:640px;margin-left:148px;"><div style="background:var(--claro);padding:10px;">${img("pearljamcoverribeirao.jpg", 620, 420)}</div><div style="margin-top:16px;font-weight:900;font-size:32px;line-height:1.12;">Pearl Jam Cover Ribeirão (@pearljamcoverribeirao)</div><div style="font-weight:700;font-size:26px;color:rgba(255,255,255,.8);margin-top:4px;">Goiânia, 03/04 · Vikings Pub</div></div>`)
-      + em(1060, grande("Feliz aniversário, Mike!", 76) + texto("Happy birthday, Mike! Full story in English in the caption.", 26, "rgba(255,255,255,.8)")) }),
+  slideSeguir({ n: 20, total, nome: "Mike" }),
 ];
 fs.writeFileSync(new URL("./design/carrossel.html", import.meta.url), pagina(slides));
 console.log("design/carrossel.html:", slides.length, "slides");

@@ -1,8 +1,9 @@
 // Gera design/carrossel.html: "Stone Gossard, 61: a vida em 20 momentos" (aniversário 20/07/2027), 20 slides.
-// Molde: reels-especiais/mike-61. Slide 20 PROVISÓRIO: refazer na semana do aniversário com a agenda real
+// Molde: reels-especiais/mike-61.
 // (media/agenda/shows.json). Fontes: cápsulas e notícias do site (media/news/), Wikipedia. Fotos: Wikimedia Commons
 // (créditos em fotos.json) e reprodução. Ver: npm run carrossel:ver -- stone-61 laranja
 import fs from "node:fs";
+import { slideSeguir } from "../../scripts/publish/carrossel/seguir.mjs";
 import { capaCheia, slide, pagina, em, texto, grande } from "../../scripts/publish/carrossel/pecas.mjs";
 
 const total = 20;
@@ -68,11 +69,7 @@ const slides = [
     const fonte = [fonteM, credito(arq)].filter(Boolean).join(" · ");
     return slide({ n, total, chapeu, titulo, corpo: corpoFoto(arq, ano, txt, i), fonte });
   }),
-  // PROVISÓRIO: refazer na semana do aniversário com a agenda real (hoje a agenda só vai até janeiro).
-  slide({ n: 20, total, chapeu: "NA SEMANA DO STONE", titulo: "Tem show!", fonte: "Foto: divulgação",
-    corpo: em(275, texto("Banda tocando Pearl Jam no fim de semana do aniversário do Stone. Chama a galera!", 34))
-      + em(400, `<div style="width:640px;margin-left:148px;"><div style="background:var(--claro);padding:10px;">${img("pjnoventa.jpg", 620, 420)}</div><div style="margin-top:16px;font-weight:900;font-size:32px;line-height:1.12;">PJ Noventa (@pjnoventa)</div><div style="font-weight:700;font-size:26px;color:rgba(255,255,255,.8);margin-top:4px;">São Paulo · data e casa na agenda do site</div></div>`)
-      + em(1060, grande("Feliz aniversário, Stone!", 76) + texto("Happy birthday, Stone! Full story in English in the caption.", 26, "rgba(255,255,255,.8)")) }),
+  slideSeguir({ n: 20, total, nome: "Stone" }),
 ];
 fs.writeFileSync(new URL("./design/carrossel.html", import.meta.url), pagina(slides));
 console.log("design/carrossel.html:", slides.length, "slides");

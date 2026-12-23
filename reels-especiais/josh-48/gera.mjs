@@ -1,11 +1,12 @@
 // Gera design/carrossel.html: "Josh Klinghoffer, 48: a vida em 20 momentos" (aniversário 03/10/2027), 20 slides.
-// Molde: reels-especiais/boom-74. Slide 20 PROVISÓRIO: refazer na semana do aniversário com a agenda real (media/agenda/shows.json).
+// Molde: reels-especiais/boom-74.
 // Fontes: Wikipedia, Ensnared Podcast (set/2026), Apple Music (Eddie, 2022), Rolling Stone e WTF (2020), SPIN (abr/2026),
 // Wishlist Foundation via PJ Online IT (dez/2026), JamBase, Consequence, redhotchilipeppers.com.br, notícias do site.
 // O atropelamento de 2024 ficou fora de propósito (carrossel de aniversário). Ele NÃO saiu do Pearl Jam: segue músico de turnê.
 // Ver: npm run carrossel:ver -- josh-48 lilas
 import fs from "node:fs";
 import { createRequire } from "node:module";
+import { slideSeguir } from "../../scripts/publish/carrossel/seguir.mjs";
 import { capaCheia, slide, pagina, em, texto, grande } from "../../scripts/publish/carrossel/pecas.mjs";
 
 const total = 20;
@@ -85,11 +86,7 @@ const slides = [
     const fonte = [fonteM, credito(arq)].filter(Boolean).join(" · ");
     return slide({ n, total, chapeu, titulo, corpo: corpoFoto(arq, ano, txt, i), fonte });
   }),
-  // PROVISÓRIO: refazer na semana do aniversário com a agenda real (hoje a agenda só vai até abril de 2027).
-  slide({ n: 20, total, chapeu: "NA SEMANA DO JOSH", titulo: "Tem show!", fonte: "Foto: divulgação",
-    corpo: em(275, texto("Banda tocando Pearl Jam na semana do aniversário do Josh. Chama a galera!", 34))
-      + em(400, `<div style="width:640px;margin-left:148px;"><div style="background:var(--claro);padding:10px;">${img("pearljamsp.jpg", 620, 420)}</div><div style="margin-top:16px;font-weight:900;font-size:32px;line-height:1.12;">Lost Dogs (@pearljamsp)</div><div style="font-weight:700;font-size:26px;color:rgba(255,255,255,.8);margin-top:4px;">Data, cidade e casa na agenda do site</div></div>`)
-      + em(1060, grande("Feliz aniversário, Josh!", 76) + texto("Happy birthday, Josh! Full story in English in the caption.", 26, "rgba(255,255,255,.8)")) }),
+  slideSeguir({ n: 20, total, nome: "Josh" }),
 ];
 fs.writeFileSync(new URL("./design/carrossel.html", import.meta.url), pagina(slides));
 console.log("design/carrossel.html:", slides.length, "slides");

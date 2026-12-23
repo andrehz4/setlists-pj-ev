@@ -1,10 +1,11 @@
 // Gera design/carrossel.html: "Eddie Vedder, 63: a vida em mais 20 momentos" (aniversário 23/12/2027), 20 slides.
 // Molde: reels-especiais/matt-65. NÃO repete momentos nem fotos do eddie-62 (postado em 23/12/2026).
-// Slide 20 PROVISÓRIO: refazer na semana do aniversário com a agenda real (media/agenda/shows.json).
+//
 // Fontes: cápsulas e notícias do site (media/news/), Wikipedia. Fotos: Commons (créditos em fotos.json) e reprodução.
 // Ver: npm run carrossel:ver -- eddie-63 amarelo
 import fs from "node:fs";
 import { createRequire } from "node:module";
+import { slideSeguir } from "../../scripts/publish/carrossel/seguir.mjs";
 import { capaCheia, slide, pagina, em, texto, grande } from "../../scripts/publish/carrossel/pecas.mjs";
 
 const total = 20;
@@ -84,11 +85,7 @@ const slides = [
     const fonte = [fonteM, credito(arq)].filter(Boolean).join(" · ");
     return slide({ n, total, chapeu, titulo, corpo: corpoFoto(arq, ano, txt, i), fonte });
   }),
-  // PROVISÓRIO: refazer na semana do aniversário com a agenda real (hoje a agenda só vai até abril).
-  slide({ n: 20, total, chapeu: "NA SEMANA DO EDDIE", titulo: "Tem show!", fonte: "Foto: divulgação",
-    corpo: em(275, texto("Banda tocando Pearl Jam na semana do aniversário do Eddie. Chama a galera!", 34))
-      + em(400, `<div style="width:640px;margin-left:148px;"><div style="background:var(--claro);padding:10px;">${img("tchopu.jpg", 620, 420)}</div><div style="margin-top:16px;font-weight:900;font-size:32px;line-height:1.12;">Tchopu (@tchopu)</div><div style="font-weight:700;font-size:26px;color:rgba(255,255,255,.8);margin-top:4px;">Data, cidade e casa na agenda do site</div></div>`)
-      + em(1060, grande("Feliz aniversário, Eddie!", 76) + texto("Happy birthday, Eddie! Full story in English in the caption.", 26, "rgba(255,255,255,.8)")) }),
+  slideSeguir({ n: 20, total, nome: "Eddie" }),
 ];
 fs.writeFileSync(new URL("./design/carrossel.html", import.meta.url), pagina(slides));
 console.log("design/carrossel.html:", slides.length, "slides");

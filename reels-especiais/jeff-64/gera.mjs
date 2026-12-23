@@ -1,8 +1,9 @@
 // Gera design/carrossel.html: "Jeff Ament, 64: a vida em 20 momentos" (aniversário 10/03/2027), 20 slides.
-// Molde: reels-especiais/eddie-62. Slide 20 PROVISÓRIO: refazer na semana do aniversário com a agenda real
+// Molde: reels-especiais/eddie-62.
 // (media/agenda/shows.json). Fontes: Wikipedia, cápsulas e notícias do site (media/news/). Fotos: Wikimedia Commons
 // (créditos em fotos.json) e reprodução. Ver: npm run carrossel:ver -- jeff-64 verde
 import fs from "node:fs";
+import { slideSeguir } from "../../scripts/publish/carrossel/seguir.mjs";
 import { capaCheia, slide, pagina, em, texto, linha, grande } from "../../scripts/publish/carrossel/pecas.mjs";
 
 const total = 20;
@@ -70,14 +71,7 @@ const slides = [
     const fonte = [fonteM, credito(arq)].filter(Boolean).join(" · ");
     return slide({ n, total, chapeu, titulo, corpo: corpoFoto(arq, ano, txt, i), fonte });
   }),
-  // PROVISÓRIO: sem show cover em 10/03 na agenda ainda; refazer na semana do aniversário.
-  slide({ n: 20, total, chapeu: "NA SEMANA DO JEFF", titulo: "Tem show!", fonte: "Fotos: divulgação",
-    corpo: em(275, texto("Banda tocando Pearl Jam pelo aniversário do Jeff. Chama a galera!", 34))
-      + em(380, `<div style="display:grid;grid-template-columns:450px 450px;gap:22px 36px;">${[
-        ["blackcirclepj.jpg", "Black Circle (@blackcirclepj)", "Recife, 13/03 · Fortaleza, 14/03"],
-        ["pearljamcoverribeirao.jpg", "PJ Cover Ribeirão (@pearljamcoverribeirao)", "Araraquara, 13/03"],
-      ].map(([a, nome, onde]) => `<div style="width:450px;"><div style="background:var(--claro);padding:8px;">${img(a, 434, 300)}</div><div style="margin-top:12px;font-weight:900;font-size:27px;line-height:1.12;">${nome}</div><div style="font-weight:700;font-size:22px;color:rgba(255,255,255,.8);margin-top:3px;">${onde}</div></div>`).join("")}</div>`)
-      + em(1050, grande("Feliz aniversário, Jeff!", 76) + texto("Happy birthday, Jeff! Full story in English in the caption.", 26, "rgba(255,255,255,.8)")) }),
+  slideSeguir({ n: 20, total, nome: "Jeff" }),
 ];
 fs.writeFileSync(new URL("./design/carrossel.html", import.meta.url), pagina(slides));
 console.log("design/carrossel.html:", slides.length, "slides");
