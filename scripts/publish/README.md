@@ -27,6 +27,7 @@ Os arquivos grandes viraram fachada ou roteiro curto; o código vive em subpasta
 | `reel/` | Reel semanal e acervo de clipes (README próprio). |
 | `routine/` | Auto-merge da curadoria: git/gh, validação de segurança, mensagens, aplicação direta. |
 | `story-styles/` | Estilos de abertura e final do story (padrão `card11`). |
+| `decifra/` | Reel "de onde veio esta frase": estudo do formato, fontes, fichas e trava contra invenção (README próprio). |
 | `citacao/`, `narracao/`, `x/`, `assets/` | Slide de citação das cápsulas, voz ElevenLabs, X manual, trilhas e selo. |
 
 Soltos: `facebook.mjs`, `ig-quota.mjs`, `ig-detect-deleted.mjs`, `refresh-token.mjs`, `midia-r2.mjs`, `cover-styles*.mjs`,
