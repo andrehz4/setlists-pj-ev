@@ -10,7 +10,7 @@
       "frases": [
         { "texto": "Verão de 2000. Cai uma tempestade em Virginia Beach, e Eddie Vedder está num quarto de hotel com um gravadorzinho de fita.", "base": "fato", "fontes": ["pj20-239", "audible-gw"] },
         { "texto": "No dia seguinte, o Pearl Jam faz o primeiro show desde a noite em que nove fãs morreram, na Dinamarca.", "base": "fato", "fontes": ["pj20-239", "pjlive-242"] },
-        { "texto": "Teve gente na banda que pensou em nunca mais tocar.", "base": "fato", "fontes": ["pjlive-240"] },
+        { "texto": "Pelo menos um deles achou que talvez nunca mais devessem tocar.", "base": "fato", "fontes": ["pjlive-240"] },
         { "texto": "E pra se convencer de que ia ficar tudo bem, o Eddie escreveu isso aqui.", "base": "fato", "fontes": ["entrevista-2003", "everyalbum-150"] }
       ]
     },
@@ -20,7 +20,7 @@
       "frases": [
         { "texto": "Ninguém escolhe a hora de nascer. Ninguém sabe a hora de ir embora.", "base": "interpretacao" },
         { "texto": "Mas tudo que cabe no meio é seu.", "base": "interpretacao" },
-        { "texto": "Quem você abraça. O que você perdoa. O que você para de adiar.", "base": "interpretacao" }
+        { "texto": "E na noite seguinte, diante da plateia, o Eddie pediu: cantem alto, porque vocês ainda estão vivos.", "base": "fato", "fontes": ["pjlive-242-fala"] }
       ]
     }
   ],
@@ -30,10 +30,16 @@
     { "id": "audible-gw", "nivel": 1, "ref": "Eddie Vedder, I Am Mine (Audible, 2021), citado pela Guitar World", "url": "https://www.guitarworld.com/news/eddie-vedder-i-am-mine", "diz": "Conta da tempestade, dos trovões, do granizo e do gravador pequeno de fita" },
     { "id": "pjlive-240", "nivel": 2, "ref": "Pearl Jam Live!, p. 240, citando o áudio da Audible", "diz": "Pelo menos uma pessoa na banda achou que talvez não devessem tocar nunca mais" },
     { "id": "pjlive-242", "nivel": 2, "ref": "Pearl Jam Live!, p. 242", "diz": "A volta aos palcos foi em 3 de agosto de 2000, em Virginia Beach" },
+    { "id": "pjlive-242-fala", "nivel": 2, "ref": "Pearl Jam Live!, p. 242, citando a Rolling Stone", "diz": "Na hora de Daughter, ele pediu pra plateia cantar alto porque ainda estava viva; ela respondeu cantando It's OK" },
     { "id": "entrevista-2003", "nivel": 3, "ref": "Entrevista de 2003, citada na Wikipedia (original não aberto)", "url": "https://en.wikipedia.org/wiki/I_Am_Mine", "diz": "Ele escreveu pra se tranquilizar de que ia ficar tudo bem" },
     { "id": "everyalbum-150", "nivel": 2, "ref": "Every Album, Every Song, p. 150", "diz": "Escrita depois de Roskilde; parece que ele precisava se tranquilizar" }
   ],
+  "cuidados": [
+    "I Am Mine NÃO foi tocada nesse show; estreou ao vivo em outubro de 2001. Se o desenho mostrar o palco, identificar o áudio na tela (ao vivo no Chop Suey, 2002).",
+    "A aparência do quarto e do gravador é ilustração; não há foto nem descrição detalhada."
+  ],
   "descartado": [
+    { "texto": "Teve gente na banda que pensou em nunca mais tocar", "motivo": "Mais forte que a fonte: pelo menos uma pessoa achou que TALVEZ não devessem tocar" },
     { "texto": "Sozinho num quarto de hotel", "motivo": "Nenhuma fonte diz que ele estava sozinho" },
     { "texto": "Pega um papel e escreve", "motivo": "A fonte fala de um gravador de fita; papel não aparece" },
     { "texto": "Ele não sabe se consegue subir de novo", "motivo": "Interpretação nossa apresentada como fato" },
