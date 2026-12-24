@@ -18,13 +18,14 @@ Eddie canta. Desenho feito à mão (quadro branco) por cima. Módulo apartado (R
 5. O que caiu na checagem fica em `descartado`, com o motivo, pra ninguém trazer de volta.
 6. Rumor não vira fato por ser repetido. Se for usar, a frase diz que é rumor.
 
-## O molde (60 a 70 s)
+## O molde (60 a 72 s)
 
 | Bloco | Tempo | O que acontece |
 |---|---|---|
 | Cena | 0 a 30 s | Introdução instrumental. A narração abre numa cena concreta, nunca em data ou currículo |
 | Verso | uns 16 s | Narração para. A música sobe, ele canta a frase, a mão escreve a tradução |
-| Leitura | uns 19 s | Trecho instrumental, música baixa. O que a frase diz pra vida de quem ouve |
+| Leitura | uns 18 s | De volta ao violão, música baixa. O que a frase diz e como a história terminou |
+| Final | uns 10 s | Ele canta de novo, um segundo verso curto. O desenho aparece completo |
 
 - **A última frase da cena chama o verso** ("escreveu isso aqui"). Quem responde é ele cantando.
 - **A narração nunca passa por cima da voz dele.** Os tempos vêm da música, não do texto.
@@ -37,7 +38,7 @@ Eddie canta. Desenho feito à mão (quadro branco) por cima. Módulo apartado (R
 1. Escolher a frase (uma só) e buscar a origem: `node scripts/publish/decifra/buscar.mjs "I Am Mine"`.
 2. Preencher a ficha com as fontes. Rodar `node scripts/publish/decifra/conferir.mjs`.
 3. Andre aprova o texto (`status: "aprovado"`; só ele muda).
-4. Marcar os tempos na música (whisper dá o esboço, o ouvido decide) e montar **só o áudio**.
+4. Marcar os tempos na música (whisper dá o esboço e pula versos; medir de novo em janelas curtas, o ouvido decide) e montar **só o áudio** (modelo: `reels-especiais/decifra-i-am-mine/monta.py`).
 5. Áudio aprovado, aí sim o desenho, em cima do ritmo.
 6. Postar pelo app do Instagram, marcando a faixa na biblioteca. Isso reduz o risco de silenciar, não elimina.
 

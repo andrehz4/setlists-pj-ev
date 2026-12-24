@@ -6,7 +6,7 @@
   "audio": "Live at Chop Suey (vídeo oficial, 2002)",
   "blocos": [
     {
-      "tipo": "cena", "de": 0, "ate": 30, "trechoMusica": [0, 30],
+      "tipo": "cena", "de": 0, "ate": 29.7, "trechoMusica": [0, 20.6],
       "frases": [
         { "texto": "Verão de 2000. Cai uma tempestade em Virginia Beach, e Eddie Vedder está num quarto de hotel com um gravadorzinho de fita.", "base": "fato", "fontes": ["pj20-239", "audible-gw"] },
         { "texto": "No dia seguinte, o Pearl Jam faz o primeiro show desde a noite em que nove fãs morreram, na Dinamarca.", "base": "fato", "fontes": ["pj20-239", "pjlive-242"] },
@@ -14,15 +14,16 @@
         { "texto": "E pra se convencer de que ia ficar tudo bem, o Eddie escreveu isso aqui.", "base": "fato", "fontes": ["entrevista-2003", "everyalbum-150"] }
       ]
     },
-    { "tipo": "verso", "de": 30, "ate": 46, "trechoMusica": [48, 64], "frases": [] },
+    { "tipo": "verso", "de": 29.7, "ate": 44.2, "trechoMusica": [48.32, 62.86], "frases": [] },
     {
-      "tipo": "leitura", "de": 46, "ate": 65, "trechoMusica": [141, 160],
+      "tipo": "leitura", "de": 44.2, "ate": 61.8, "trechoMusica": [3, 20.6],
       "frases": [
         { "texto": "Ninguém escolhe a hora de nascer. Ninguém sabe a hora de ir embora.", "base": "interpretacao" },
         { "texto": "Mas tudo que cabe no meio é seu.", "base": "interpretacao" },
         { "texto": "E na noite seguinte, diante da plateia, o Eddie pediu: cantem alto, porque vocês ainda estão vivos.", "base": "fato", "fontes": ["pjlive-242-fala"] }
       ]
-    }
+    },
+    { "tipo": "verso", "de": 61.8, "ate": 71.6, "trechoMusica": [80.85, 90.6], "frases": [], "nota": "We're safe tonight: verso que o Pearl Jam Twenty (p. 239) liga a essa noite" }
   ],
   "naTela": "Manda pra quem precisa ouvir isso hoje.",
   "fontes": [
