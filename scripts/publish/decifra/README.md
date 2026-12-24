@@ -42,10 +42,18 @@ Eddie canta. Desenho feito à mão (quadro branco) por cima. Módulo apartado (R
 5. Áudio aprovado, aí sim o desenho, em cima do ritmo.
 6. Postar pelo app do Instagram, marcando a faixa na biblioteca. Isso reduz o risco de silenciar, não elimina.
 
-## Próximas candidatas (só ideia, nada checado além do indicado)
+## Próximas candidatas
 
-- **Daughter**: em Roskilde ela ficou pela metade; no show de volta ele pediu pra plateia cantar alto
-  (Pearl Jam Live!, p. 242). É a continuação natural de I Am Mine.
-- **Alive**: ele chamava o verso de maldição, e o público "quebrou a maldição" (Pearl Jam Twenty; Pearl Jam Live!).
-- **Present Tense**, **Better Man**: falta apurar a origem.
-- **Black**: cuidado, ver "O que não copiar" no estudo.
+Levantamento de 24/12/2026: 227 músicas com letra no site, 137 com alguma pista de origem nos cinco livros.
+A leitura foi por trechos: **toda ficha nova ainda passa pela checagem completa**.
+
+**Com cena ou fato concreto (14):** I Am Mine (feita), Alive, Better Man, Corduroy, Daughter, Immortality, Jeremy,
+Life Wasted, Light Years, Long Road, Love Boat Captain, Red Mosquito, Wishlist, World Wide Suicide.
+
+**Com origem em uma linha, precisa de pesquisa (9):** Army Reserve, Even Flow, Insignificance, Nothingman, Oceans,
+Once e Footsteps, Porch, Sirens, Why Go.
+
+- **Daughter** é a continuação de I Am Mine: ficou pela metade em Roskilde e voltou no show seguinte (Pearl Jam Live!, p. 242).
+- **Immortality** serve pra desfazer um mito: foi escrita pouco antes da morte do Kurt Cobain (Pearl Jam Twenty, p. 156).
+- **Jeremy** envolve suicídio de um adolescente real: só com muito cuidado, ou fora da série.
+- **Black**: rumor, ver "O que não copiar" no estudo.
