@@ -1,0 +1,24 @@
+name: Avisar falha
+description: Manda no Telegram o nome do robô que falhou e o link da execução. Nunca derruba o job.
+inputs:
+  token:
+    description: Token do bot do Telegram
+    required: true
+  chat:
+    description: Chat de destino
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        TG_TOKEN: ${{ inputs.token }}
+        TG_CHAT: ${{ inputs.chat }}
+        ROBO: ${{ github.workflow }}
+        LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      run: |
+        if [ -z "$TG_TOKEN" ] || [ -z "$TG_CHAT" ]; then echo "sem Telegram configurado"; exit 0; fi
+        curl -sS --max-time 20 -o /dev/null -w "telegram HTTP %{http_code}\n" \
+          "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+          --data-urlencode "chat_id=${TG_CHAT}" \
+          --data-urlencode "text=⚠️ Robô falhou: ${ROBO}. Pode não ter postado. ${LINK}" || true

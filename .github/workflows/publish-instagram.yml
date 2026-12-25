@@ -96,3 +96,10 @@ jobs:
           ARGS="--max-batches=$MAX_BATCHES"
           if [ "$DRY_RUN" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           node scripts/publish/run-publish.mjs $ARGS
+
+      - name: Avisar falha no Telegram
+        if: failure() || cancelled()
+        uses: ./.github/actions/avisar-falha
+        with:
+          token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          chat: ${{ secrets.TELEGRAM_CHAT_ID }}

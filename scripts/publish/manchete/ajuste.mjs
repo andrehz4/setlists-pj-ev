@@ -7,12 +7,16 @@ import { linhasNoCorpo, entrelinha } from "./regra.mjs";
 // corta a ultima linha com reticencias.
 const PISO = 50;
 export async function fitMeasured(text, { maxW, fsMax, fsMin: fsDesign, maxLines: base = 3 }, measure) {
-  const fsMin = Math.min(fsDesign, PISO);
-  const maxLines = linhasNoCorpo(fsMin, fsMax, base);
   const words = String(text || "").toUpperCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return { fs: fsMax, lines: [""] };
   // Mede cada palavra UMA vez (corpo 100) e escala: medir linha a linha em todo corpo levava minutos.
   const REF = 100, larg = new Map();
   for (const w of new Set(words)) larg.set(w, await measure(w, REF));
+  // Palavra sozinha mais larga que a caixa (INCONSTITUCIONALIDADE, URL): o corpo máximo cai até ela caber.
+  const maior = Math.max(...larg.values());
+  const teto = maior * fsMax / REF > maxW ? Math.max(16, Math.floor((maxW * 0.97 * REF) / maior)) : fsMax;
+  const fsMin = Math.min(fsDesign, PISO, teto);
+  const maxLines = linhasNoCorpo(fsMin, fsMax, base);
   const esp = (await measure("H H", REF)) - (await measure("HH", REF));
   const wrap = async (fs, folga = 0.99) => {
     const lines = [];
@@ -29,7 +33,7 @@ export async function fitMeasured(text, { maxW, fsMax, fsMin: fsDesign, maxLines
     for (const l of lines) if (l.includes(" ") && (await measure(l, fs)) > maxW) return false;
     return true;
   };
-  for (let fs = fsMax; fs >= fsMin; fs -= 2) {
+  for (let fs = teto; fs >= fsMin; fs -= 2) {
     const lines = await wrap(fs);
     if (lines.length <= linhasNoCorpo(fs, fsMax, base) && (await cabe(lines, fs))) return { fs, lines };
   }
@@ -39,8 +43,7 @@ export async function fitMeasured(text, { maxW, fsMax, fsMin: fsDesign, maxLines
     const lines = await wrap(fsMin, folga);
     if (lines.length <= maxLines && (await cabe(lines, fsMin))) return { fs: fsMin, lines };
   }
-  const lines = (await wrap(fsMin)).slice(0, maxLines);
-  if (!lines.length) return { fs: fsMin, lines: [""] };
+  const lines = (await wrap(fsMin, 0.88)).slice(0, maxLines);
   const ult = lines.length - 1;
   let last = lines[ult].split(" ");
   while (last.length > 1 && (await measure(`${last.join(" ")}…`, fsMin)) > maxW) last = last.slice(0, -1);

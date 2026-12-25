@@ -116,7 +116,7 @@ async function main() {
   const prontos = await bot("/prontos");
   console.log(`Prontos pra publicar: ${prontos.length}`);
   let falhas = 0;
-  for (const envio of prontos) {
+  for (const envio of prontos.slice(0, 1)) { // um por run: acumulado sai aos poucos, não tudo de uma vez
     try { await publicar(envio); }
     catch (e) {
       falhas++;

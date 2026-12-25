@@ -121,3 +121,10 @@ jobs:
           GIT_AUTHOR_NAME: pj-news-bot
           GIT_AUTHOR_EMAIL: bot@setlists-pj.local
         run: node scripts/contrib/publicar.mjs ${{ inputs.dry && '--dry' || '' }}
+
+      - name: Avisar falha no Telegram
+        if: failure() || cancelled()
+        uses: ./.github/actions/avisar-falha
+        with:
+          token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          chat: ${{ secrets.TELEGRAM_CHAT_ID }}

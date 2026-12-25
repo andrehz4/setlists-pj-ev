@@ -32,6 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
+          ref: ${{ github.ref_name }} # ponta do branch, não o commit do disparo: run que esperou na fila lê o estado novo
           fetch-depth: 5
           persist-credentials: true
 
@@ -61,3 +62,10 @@ jobs:
           if [ "${{ inputs.dry-run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
           node scripts/publish/run-publish-capsula.mjs $ARGS
+
+      - name: Avisar falha no Telegram
+        if: failure() || cancelled()
+        uses: ./.github/actions/avisar-falha
+        with:
+          token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          chat: ${{ secrets.TELEGRAM_CHAT_ID }}

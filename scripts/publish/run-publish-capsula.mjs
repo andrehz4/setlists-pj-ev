@@ -19,6 +19,7 @@ import { fonteDoVideo } from "./citacao/fontes.mjs";
 import { ehFoto, buildFotoSlide } from "./citacao/foto.mjs";
 import { commitAndPush as commitAndPushGit } from "../lib/git.mjs";
 import { naRaiz, SITE_DOMINIO } from "../config.mjs";
+import { entregar } from "./capsula/entrega.mjs";
 import { horasDeEspera } from "./ritmo.mjs";
 import { enviarTelegram } from "../lib/telegram.mjs";
 import { imagemDoSite } from "../news/youtube/imagem-site.mjs";
@@ -188,24 +189,23 @@ async function main() {
 
   if (DRY) { console.log(`[capsula] DRY: ${urls.length} slides, caption ${caption.length} chars, pulando publish`); return; }
 
-  const r = await publishCarouselFromUrls(urls, caption);
-  console.log(`[capsula] IG OK postId=${r.postId}${r.recovered ? " (recuperado)" : ""}`);
-  let fbPostId = null;
-  if (PUBLISH_FB && process.env.FB_PAGE_ID && process.env.FB_PAGE_TOKEN) {
-    try { const fb = await publishAlbumFromUrls(urls, caption); fbPostId = fb.postId; console.log(`[capsula] FB OK fbPostId=${fb.postId}`); }
-    catch (e) { console.error(`[capsula] FB FALHA (IG ok, seguindo): ${e.toDetailString ? e.toDetailString() : e.message}`); }
-  }
-
-  // marca postado + entra no site + commit
-  alvo.postedAt = nowIso; alvo.igPostId = r.postId; alvo.fbPostId = fbPostId;
+  const comFb = PUBLISH_FB && process.env.FB_PAGE_ID && process.env.FB_PAGE_TOKEN;
+  const { postId, fbPostId, recuperado } = await entregar({
+    alvo, legenda: caption,
+    salvarFila: (msg) => { fs.writeFileSync(QUEUE, JSON.stringify(q, null, 2)); return commitAndPush([QUEUE], msg); },
+    publicarIg: () => publishCarouselFromUrls(urls, caption),
+    publicarFb: comFb ? () => publishAlbumFromUrls(urls, caption) : null,
+  });
+  console.log(`[capsula] IG OK postId=${postId}${recuperado ? " (recuperado de run anterior)" : ""} FB=${fbPostId || "-"}`);
+  // entra no site + commit
   fs.writeFileSync(QUEUE, JSON.stringify(q, null, 2));
   entrarNoSite(cap, nowIso);
   spawnSync("node", ["scripts/news/build-news-stubs.mjs"], { encoding: "utf8" });
   await commitAndPush(
     ["media/news/index.json", "media/news/items/", "media/news/youtube-acervo/_capsula-queue.json", "n/", "sitemap.xml"],
-    `publish-capsula: ${cap.id} postado (IG ${r.postId}${fbPostId ? `, FB ${fbPostId}` : ""})`,
+    `publish-capsula: ${cap.id} postado (IG ${postId}${fbPostId ? `, FB ${fbPostId}` : ""})`,
   );
-  await telegram(`Cápsula publicada: "${cap.title_capa}"\nIG: ${r.postId}${fbPostId ? `\nFB: ${fbPostId}` : ""}\n${SITE_URL}/#news/${cap.id}`);
+  await telegram(`Cápsula publicada: "${cap.title_capa}"\nIG: ${postId}${fbPostId ? `\nFB: ${fbPostId}` : ""}\n${SITE_URL}/#news/${cap.id}`);
   console.log(`[capsula] FIM ${cap.id}`);
 }
 

@@ -8,23 +8,14 @@ import { RAIZ } from "../../config.mjs";
 import { lerEstado, gravarEstado } from "../../lib/estado.mjs";
 import { commitAndPush } from "../../lib/git.mjs";
 import { enviarTelegram, escHtml } from "../../lib/telegram.mjs";
-import { getRecentMedia } from "../ig/recuperar.mjs";
+import { acharNoIg } from "../ig/tentativa.mjs";
 import { publicarCarrossel } from "../carrossel/especial.mjs";
-import { caminhoFila, validaFila, proximoDaVez, checarPost, assinatura, ARQ_FILA } from "./fila.mjs";
+import { caminhoFila, validaFila, proximoDaVez, checarPost, ARQ_FILA } from "./fila.mjs";
 import { caminhoFicha } from "./ficha.mjs";
 
 function lerFicha(raiz, id) {
   const arq = caminhoFicha(raiz, id);
   return fs.existsSync(arq) ? JSON.parse(fs.readFileSync(arq, "utf8")) : null;
-}
-
-// Post já está no IG? (legenda começando igual, criado depois da tentativa)
-async function acharNoIg(legenda, desdeIso, buscar) {
-  const alvo = assinatura(legenda);
-  const desde = new Date(desdeIso).getTime() - 120000;
-  const media = await buscar({ limit: 10 });
-  const m = media.find((x) => assinatura(x.caption) === alvo && new Date(x.timestamp).getTime() >= desde);
-  return m ? m.id : null;
 }
 
 export async function publicarShowDaSemana({ raiz = RAIZ, agora = new Date(), dry = false, force = false, git = true, env = process.env, deps = {} } = {}) {
@@ -60,10 +51,10 @@ export async function publicarShowDaSemana({ raiz = RAIZ, agora = new Date(), dr
   };
 
   if (post.tentativaEm) {
-    const id = await acharNoIg(ficha.legenda, post.tentativaEm, deps.getRecentMedia || getRecentMedia);
+    const id = await acharNoIg(ficha.legenda, post.tentativaEm, deps.getRecentMedia);
     if (id) return marcar({ postId: id }, "recuperado de uma run anterior; FB não confirmado, conferir na Página");
   }
-  post.tentativaEm = new Date().toISOString();
+  post.tentativaEm ||= new Date().toISOString();
   await salvar(`show-da-semana: tentativa do #${post.n}`);
   try {
     const r = await (deps.publicarCarrossel || publicarCarrossel)({ imagens: post.urls, legenda: ficha.legenda });

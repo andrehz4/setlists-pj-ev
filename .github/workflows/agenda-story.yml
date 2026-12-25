@@ -71,3 +71,10 @@ jobs:
           name: stories-teste
           path: media/agenda/_teste-*.mp4
           retention-days: 3
+
+      - name: Avisar falha no Telegram
+        if: failure() || cancelled()
+        uses: ./.github/actions/avisar-falha
+        with:
+          token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          chat: ${{ secrets.TELEGRAM_CHAT_ID }}
