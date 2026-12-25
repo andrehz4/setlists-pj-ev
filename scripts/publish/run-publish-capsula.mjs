@@ -19,6 +19,7 @@ import { fonteDoVideo } from "./citacao/fontes.mjs";
 import { ehFoto, buildFotoSlide } from "./citacao/foto.mjs";
 import { commitAndPush as commitAndPushGit } from "../lib/git.mjs";
 import { naRaiz, SITE_DOMINIO } from "../config.mjs";
+import { horasDeEspera } from "./ritmo.mjs";
 import { enviarTelegram } from "../lib/telegram.mjs";
 import { imagemDoSite } from "../news/youtube/imagem-site.mjs";
 
@@ -168,6 +169,7 @@ async function main() {
 
   const postados = q.filter((e) => e.postedAt).length;
   const pend = q.filter((e) => !e.postedAt);
+  const espera = FORCE || DRY ? 0 : horasDeEspera(q, now); if (espera) { console.log(`[capsula] já saiu uma há pouco, espera ${espera}h. skip.`); return; }
   const alvo = FORCE ? pend[0] : pend.find((e) => new Date(e.publishAt) <= now);
   if (!alvo) { console.log(`[capsula] nenhuma cápsula madura (${pend.length} pendentes). skip.`); return; }
 

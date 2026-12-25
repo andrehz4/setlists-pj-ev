@@ -2,6 +2,7 @@
 // Montada da agenda.json + fichas; #1 a #10 já estão no Business Suite e entram marcados pra nunca duplicar.
 import path from "node:path";
 import { BRT_OFFSET_MS } from "../../lib/brt.mjs";
+import { horasDeEspera } from "../ritmo.mjs";
 import { validar } from "./ficha.mjs";
 
 export const ARQ_FILA = "media/show-da-semana/_fila.json";
@@ -37,6 +38,7 @@ export function montarFila(agenda, filaAtual = { posts: [] }) {
 // Primeiro post da API maduro e não publicado (ou o primeiro pendente, com force).
 export function proximoDaVez(fila, agora = new Date(), { force = false } = {}) {
   const pend = fila.posts.filter((p) => p.canal === "api" && !p.postedAt).sort((a, b) => a.n - b.n);
+  if (!force && horasDeEspera(fila.posts, agora)) return null; // atrasado não sai junto com o do dia
   return force ? pend[0] || null : pend.find((p) => new Date(p.quando) <= agora) || null;
 }
 
