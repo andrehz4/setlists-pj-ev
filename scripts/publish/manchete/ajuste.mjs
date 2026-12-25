@@ -14,12 +14,12 @@ export async function fitMeasured(text, { maxW, fsMax, fsMin: fsDesign, maxLines
   const REF = 100, larg = new Map();
   for (const w of new Set(words)) larg.set(w, await measure(w, REF));
   const esp = (await measure("H H", REF)) - (await measure("HH", REF));
-  const wrap = async (fs) => {
+  const wrap = async (fs, folga = 0.99) => {
     const lines = [];
     let cur = [], soma = 0;
     for (const w of words) {
       const add = (larg.get(w) + (cur.length ? esp : 0)) * fs / REF;
-      if (!cur.length || soma + add <= maxW * 0.99) { cur.push(w); soma += add; }
+      if (!cur.length || soma + add <= maxW * folga) { cur.push(w); soma += add; }
       else { lines.push(cur.join(" ")); cur = [w]; soma = larg.get(w) * fs / REF; }
     }
     if (cur.length) lines.push(cur.join(" "));
@@ -33,10 +33,18 @@ export async function fitMeasured(text, { maxW, fsMax, fsMin: fsDesign, maxLines
     const lines = await wrap(fs);
     if (lines.length <= linhasNoCorpo(fs, fsMax, base) && (await cabe(lines, fs))) return { fs, lines };
   }
+  // No piso, a conta por palavra pode dar poucas linhas com uma delas uns pixels larga demais: aperta
+  // a quebra e usa as linhas que sobram (cápsula de 24/12/2026 caiu aqui e derrubou a publicação).
+  for (const folga of [0.97, 0.95, 0.92, 0.88]) {
+    const lines = await wrap(fsMin, folga);
+    if (lines.length <= maxLines && (await cabe(lines, fsMin))) return { fs: fsMin, lines };
+  }
   const lines = (await wrap(fsMin)).slice(0, maxLines);
-  let last = lines[maxLines - 1].split(" ");
+  if (!lines.length) return { fs: fsMin, lines: [""] };
+  const ult = lines.length - 1;
+  let last = lines[ult].split(" ");
   while (last.length > 1 && (await measure(`${last.join(" ")}…`, fsMin)) > maxW) last = last.slice(0, -1);
-  lines[maxLines - 1] = `${last.join(" ").replace(/[.,;:!?]+$/, "")}…`;
+  lines[ult] = `${last.join(" ").replace(/[.,;:!?]+$/, "")}…`;
   return { fs: fsMin, lines };
 }
 
