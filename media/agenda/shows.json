@@ -1,53 +1,53 @@
 {
-  "atualizado": "2026-12-26T17:43:39.805Z",
+  "atualizado": "2026-12-27T12:18:28.652Z",
   "bandas": {
     "blaymorphed": {
-      "lidoEm": "2026-12-26T17:43:21.487Z",
-      "seguidores": 33747,
+      "lidoEm": "2026-12-27T12:18:12.869Z",
+      "seguidores": 33741,
       "ultimoPost": "2026-12-21T20:22:08+0000"
     },
     "blackcirclepj": {
-      "lidoEm": "2026-12-26T17:43:23.063Z",
-      "seguidores": 103922,
+      "lidoEm": "2026-12-27T12:18:14.317Z",
+      "seguidores": 103908,
       "ultimoPost": "2026-12-24T17:31:11+0000"
     },
     "singlesplayspearljam": {
-      "lidoEm": "2026-12-26T17:43:24.567Z",
-      "seguidores": 9298,
+      "lidoEm": "2026-12-27T12:18:15.907Z",
+      "seguidores": 9296,
       "ultimoPost": "2025-07-07T16:21:11+0000"
     },
     "pjnoventa": {
-      "lidoEm": "2026-12-26T17:43:26.589Z",
-      "seguidores": 75233,
+      "lidoEm": "2026-12-27T12:18:18.043Z",
+      "seguidores": 75225,
       "ultimoPost": "2026-12-25T20:12:55+0000"
     },
     "pearljamsp": {
-      "lidoEm": "2026-12-26T17:43:29.480Z",
-      "seguidores": 21895,
+      "lidoEm": "2026-12-27T12:18:19.295Z",
+      "seguidores": 21906,
       "ultimoPost": "2026-12-24T14:52:34+0000"
     },
     "pearljamcoverribeirao": {
-      "lidoEm": "2026-12-26T17:43:31.492Z",
-      "seguidores": 34286,
-      "ultimoPost": "2026-12-24T16:06:58+0000"
+      "lidoEm": "2026-12-27T12:18:21.468Z",
+      "seguidores": 34298,
+      "ultimoPost": "2026-12-26T18:43:16+0000"
     },
     "thehomerpj": {
-      "lidoEm": "2026-12-26T17:43:33.707Z",
-      "seguidores": 6391,
+      "lidoEm": "2026-12-27T12:18:22.972Z",
+      "seguidores": 6387,
       "ultimoPost": "2026-12-18T22:07:27+0000"
     },
     "pearljam.bandajeremy": {
-      "lidoEm": "2026-12-26T17:43:35.155Z",
+      "lidoEm": "2026-12-27T12:18:24.153Z",
       "seguidores": 6183,
       "ultimoPost": "2026-12-06T13:32:14+0000"
     },
     "loveboat_tribute": {
-      "lidoEm": "2026-12-26T17:43:36.467Z",
-      "seguidores": 3825,
+      "lidoEm": "2026-12-27T12:18:25.322Z",
+      "seguidores": 3826,
       "ultimoPost": "2026-09-13T18:23:12+0000"
     },
     "banda_alivepj": {
-      "lidoEm": "2026-12-26T17:43:36.950Z",
+      "lidoEm": "2026-12-27T12:18:26.081Z",
       "seguidores": 275,
       "ultimoPost": "2026-11-24T00:55:42+0000"
     },
@@ -57,64 +57,18 @@
       "ultimoPost": "2026-12-09T21:07:30+0000"
     },
     "daniellimalab": {
-      "lidoEm": "2026-12-26T17:43:39.724Z",
-      "seguidores": 20853,
+      "lidoEm": "2026-12-27T12:18:28.477Z",
+      "seguidores": 20852,
       "ultimoPost": "2026-12-11T22:43:59+0000"
     },
     "tchopu": {
-      "lidoEm": "2026-12-26T17:43:37.989Z",
-      "seguidores": 12660,
+      "lidoEm": "2026-12-27T12:18:26.960Z",
+      "seguidores": 12657,
       "ultimoPost": "2026-12-15T14:33:50+0000"
     }
   },
   "oficial": [],
   "shows": [
-    {
-      "id": "pearljamsp-2026-12-26-sao-paulo",
-      "banda": "pearljamsp",
-      "nome": "Eddu Vedder",
-      "data": "2026-12-26",
-      "casa": null,
-      "casaNome": "Morrison Rock Bar",
-      "cidade": "São Paulo",
-      "uf": "SP",
-      "fechado": false,
-      "observacao": "Festa do Preto",
-      "hora": "21:00",
-      "fonte": "https://www.instagram.com/p/DgXqc4vxFe2/",
-      "formato": "vedder",
-      "nomeBanda": "Lost Dogs",
-      "artista": "Eddu Vedder",
-      "contaArtista": null
-    },
-    {
-      "id": "pearljamcoverribeirao-2026-12-26-ribeirao-preto",
-      "banda": "pearljamcoverribeirao",
-      "nome": "Pearl Jam Cover Ribeirão",
-      "data": "2026-12-26",
-      "casa": "hrc.ribeiraopreto",
-      "casaNome": null,
-      "cidade": "Ribeirão Preto",
-      "uf": "SP",
-      "fechado": false,
-      "observacao": null,
-      "hora": null,
-      "fonte": "https://www.instagram.com/p/Dga-PVIBxXy/"
-    },
-    {
-      "id": "pearljamcoverribeirao-2026-12-26-paponacional-tributo",
-      "banda": "pearljamcoverribeirao",
-      "nome": "Pearl Jam Cover Ribeirão",
-      "data": "2026-12-26",
-      "casa": "paponacional.tributo",
-      "casaNome": null,
-      "cidade": null,
-      "uf": "SP",
-      "fechado": false,
-      "observacao": null,
-      "hora": null,
-      "fonte": "https://www.instagram.com/p/Dgsq-4itkcb/"
-    },
     {
       "id": "pearljamcoverribeirao-2027-01-02-botucatu",
       "banda": "pearljamcoverribeirao",
