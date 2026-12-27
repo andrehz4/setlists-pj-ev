@@ -34,6 +34,9 @@ Fora daqui: o carrossel diário de notícias (`scripts/publish/feed/`) e o Show 
     `setlists-pj-ev`, `publish-reel-especial.yml`, `main`, variável Railway `GITHUB_ACTION`, inputs `{"pasta": "meu-tema"}`,
     cron em UTC (BRT + 3 h; 03/12 15:30 = `30 18 3 12 *`). **Nunca "Disparar agora" com a pasta certa: posta na hora.**
     Receita completa: `/Users/andrehz/Documents/Githubhz/fabrica-quiz/docs/AGENDAR-PUBLICACAO.md`.
+    **Tem story-convite? Agenda junto, na mesma hora** (regra de 27/12/2026: nada de "o Andre sobe no Business Suite",
+    o de 20/12 e o de 27/12 não saíram assim): vídeo no R2 `especiais/story-<pasta>-<AAAAMMDD>.mp4` e trigger do
+    `story-avulso.yml` com o link no input `imagem` (passos 6 e 7 de `scripts/publish/story-aniversario/README.md`).
 11. **Conferir depois:** `publicado` aparece no `publicar.json` e chega aviso no Telegram. Não posta duas vezes.
 
 ## Peças (`pecas.mjs`)
