@@ -28,3 +28,5 @@ Baterista do primeiro show (22/10/1990): Dave Krusen. No Pinkpop 1992: Dave Abbr
 - Versão em inglês (28/12, 02h15): `python monta.py saida/mamasan-FINAL-en.mp4 en` (`cenas_en.py`, voz Emma da ElevenLabs, `legenda-en.txt`). Ainda NÃO postada.
   `saida/faixa-ingles-facebook.m4a` é o áudio em inglês para subir como faixa extra no reel do Facebook (Business Suite, legendas e traduções).
 - 28/12: o Andre avisou que programou o reel em português pelo app (tela dele mostrava 28/12 11h).
+- 28/12, 02h30, conferido no Business Suite (nada publicado): a Página NÃO tem a opção de faixa de áudio dublada, só legenda .srt. O Facebook tem 14 seguidores
+  e a Meta fala em 1.000 para tradução. A checagem de direitos autorais do Facebook no vídeo em português deu "nenhum problema". Inglês fica como reel separado.
