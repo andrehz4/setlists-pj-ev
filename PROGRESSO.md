@@ -4,10 +4,15 @@ Regra: este arquivo guarda o **estado agora** e as últimas ~2 semanas (teto de 
 `scripts/docs/docs.test.mjs`). Sessões mais antigas vão pra `docs/progresso/AAAA-MM.md`. Ao fechar sessão:
 atualizar "Estado agora", escrever a sessão no topo e mover o que passar do teto pro arquivo do mês.
 
-## 28/12, noite: quadro "historinha da música" (estudo)
+## 28/12, noite: quadros em 3D no Blender (historinha de Black e "Bruno, você tá bem?")
 
-Referência @forgebytemusic desmontada em `reels-especiais/historinha/ENGENHARIA-REVERSA.md` (receita, números, fila).
-Andre escolheu Black primeiro. próximo passo: roteiro v2 pronto; decidir Blender ou Flow (teste da abertura). Roteiro (`reels-especiais/historinha/black/ROTEIRO.md`); depois imagens no Flow. Nada gerado ainda.
+Motor comum: `/Users/andrehz/Documents/Githubhz/estudio-animacao/reels-3d` (ler o CLAUDE.md de lá). Blender 5.3.1 instalado; EEVEE, cerca de 3 s por quadro em 67%.
+- **Historinha (Black)**: receita da referência em `reels-especiais/historinha/ENGENHARIA-REVERSA.md`, roteiro v2 em `reels-especiais/historinha/black/ROTEIRO.md`.
+  Abertura pronta (8,4 s, falas 1): `black/gerar.sh` faz os quadros, `black/monta_abertura.py` junta com título, legenda, voz e música. Vídeo em `black/saida/abertura.mp4`.
+  Próximo: ok do Andre na abertura, gravar as falas 2 a 9 (Ana Alice) e fazer as cenas 2 a 11. Ajuste: legenda cobre o SMUFDPJ da camiseta.
+- **"Bruno, você tá bem?"** (diário, inspirado em @areyouokaymiles): em construção em `reels-especiais/voce-esta-bem/`. SMUFDPJ só na camiseta dele; a mãe pergunta
+  de um jeito diferente a cada dia; o Claude escolhe a música e o Andre liga a faixa no Instagram (testar se dá para ligar depois de postado). Sem letra na tela.
+- Hunyuan3D instalado no SSD (`/Volumes/SSD Terra Gentil/ferramentas-3d/image-to-3dlab`), ainda não testado; serve para objetos.
 
 ## 28/12, 00h30: reel "Mamasan" em 3D no Google Flow (teste)
 
