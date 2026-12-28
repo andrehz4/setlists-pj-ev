@@ -4,6 +4,11 @@ Regra: este arquivo guarda o **estado agora** e as últimas ~2 semanas (teto de 
 `scripts/docs/docs.test.mjs`). Sessões mais antigas vão pra `docs/progresso/AAAA-MM.md`. Ao fechar sessão:
 atualizar "Estado agora", escrever a sessão no topo e mover o que passar do teto pro arquivo do mês.
 
+## 28/12, noite: quadro "historinha da música" (estudo)
+
+Referência @forgebytemusic desmontada em `reels-especiais/historinha/ENGENHARIA-REVERSA.md` (receita, números, fila).
+Próximo passo: Andre aprovar a 1ª música (sugestão: Release) e o roteiro; depois imagens no Flow. Nada gerado ainda.
+
 ## 28/12, 00h30: reel "Mamasan" em 3D no Google Flow (teste)
 
 - Pedido do Andre: contar em animação a história da fita (pulo no Pinkpop 1992, rebobina, surfe, Mamasan, primeiro show). Roteiro e receita em `reels-especiais/mamasan/README.md`.
