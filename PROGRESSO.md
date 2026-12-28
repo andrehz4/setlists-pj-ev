@@ -8,7 +8,7 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 
 - Pedido do Andre: contar em animação a história da fita (pulo no Pinkpop 1992, rebobina, surfe, Mamasan, primeiro show). Roteiro e receita em `reels-especiais/mamasan/README.md`.
 - Feito: Eddie aprovado; clipe do pulo em 360p; primeira versão de Jeff, Mike e Stone.
-- Próximo: aprovação do clipe e dos três, corrigir as pendências do README, achar foto de 1990 do Dave Krusen, depois as outras cenas.
+- 01h: reel inteiro montado em teste (76 s, `reels-especiais/mamasan/saida/mamasan-teste.mp4`). Próximo: correções do Andre e refazer os clipes em 720p.
 
 ## Estado agora
 

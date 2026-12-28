@@ -12,11 +12,14 @@ Projeto no Flow (conta eng.andrehz): https://flow.google.com/project/bd1a8071-8a
 Fatos: Pearl Jam Twenty p. 39, 41, 42; Pearl Jam Live p. 57 e 58; 100 Things p. 30, 37, 71; Five Against One p. 85.
 Baterista do primeiro show (22/10/1990): Dave Krusen. No Pinkpop 1992: Dave Abbruzzese.
 
-## Estado em 28/12/2026
+## Estado em 28/12/2026 (01h)
 
-- Eddie aprovado pelo Andre. Clipe 1 (pulo da grua) gerado em 360p como teste: `clipes/01-pulo-teste-360p.mp4` (fora do git; está também no Flow).
-- Corrigir antes da versão final (720p, 24 créditos por 8 s): a camiseta perde o "J" no movimento (SMUFDP).
-- Jeff, Mike e Stone: primeira versão, sem aprovação. Pendências: camisetas lisas (marca só em um), tirar o logo do tênis do Jeff,
-  separar mais o rosto do Stone do rosto do Mike.
-- Dave Krusen: falta foto da época. Só há retrato recente em `media/band/subjects/dave-krusen/`.
-- No Flow, o "@" dentro do pedido abre um menu e corta o texto: escrever sem "@".
+- Primeira versão inteira montada: `saida/mamasan-teste.mp4` (76 s, 1080x1920) e `saida/mamasan-celular.mp4` (leve). Clipes ainda em 360p.
+- Montar: `python monta.py` (precisa de opencv, pillow, numpy, ffmpeg). Tempos, falas, música e legendas em `cenas.py`.
+- Voz: Ana Alice (ElevenLabs v4), 8 falas. Música: Alive do disco; a introdução sem voz corre do ensaio até o REC e o canto entra no REC.
+- Postagem: Andre põe a música licenciada pelo app, com volume zero. Legenda em `legenda.txt`.
+- O pulo no Pinkpop foi durante Porch (índice do SSD).
+- Cena final: o Flow recusou animar ("may include a prominent person"). Não driblar o filtro: usamos a imagem parada, câmera e confete nossos.
+- Dave Krusen: sem foto da época, aparece só em silhueta na bateria.
+- Flow: vídeo volta sempre para 720p/8 s (24 créditos); conferir 360p/6 s antes de enviar. O "@" no pedido abre menu e corta o texto.
+- Falta: correções do Andre e refazer os 7 clipes em 720p (cerca de 24 créditos cada).
