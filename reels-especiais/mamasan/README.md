@@ -14,8 +14,9 @@ Baterista do primeiro show (22/10/1990): Dave Krusen. No Pinkpop 1992: Dave Abbr
 
 ## Estado em 28/12/2026 (01h)
 
-- Primeira versão inteira montada: `saida/mamasan-teste.mp4` (76 s, 1080x1920) e `saida/mamasan-celular.mp4` (leve). Clipes ainda em 360p.
+- Primeira versão inteira montada: `saida/mamasan-teste.mp4` (79 s, 1080x1920) e `saida/mamasan-celular.mp4` (leve). Clipes ainda em 360p.
 - Montar: `python monta.py` (precisa de opencv, pillow, numpy, ffmpeg). Tempos, falas, música e legendas em `cenas.py`.
+- Fecho em `fecho.py`: selo, "Qual das três é a sua?" e @SMUFDPJ nos 4 s finais.
 - Voz: Ana Alice (ElevenLabs v4), 8 falas. Música: Alive do disco; a introdução sem voz corre do ensaio até o REC e o canto entra no REC.
 - Postagem: Andre põe a música licenciada pelo app, com volume zero. Legenda em `legenda.txt`.
 - O pulo no Pinkpop foi durante Porch (índice do SSD).

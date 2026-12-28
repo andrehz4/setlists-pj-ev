@@ -4,6 +4,7 @@ from pathlib import Path
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from cenas import *
+import fecho
 AQUI = Path(__file__).parent; W, H, FPS = 1080, 1920, 30
 SAIDA = sys.argv[1] if len(sys.argv) > 1 else str(AQUI / "saida/mamasan-teste.mp4")
 Path(SAIDA).parent.mkdir(exist_ok=True); TMP = AQUI / "saida"
@@ -96,6 +97,8 @@ def som():
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ent, "-filter_complex", fc, "-map", "[s]", "-ar", "48000", str(TMP / "som.wav")], check=True)
 
 som(); LEG = legendas(); PL = [(a, b, texto(t, 58, (20, 22, 28), (246, 236, 214, 255))) for a, b, t in PLACAS]
+PECAS = [(fecho.selo(), 640, .1), (texto("QUAL DAS TRÊS É A SUA?", 104, (255, 255, 255)), 1075, .35),
+         (texto("ALIVE, ONCE OU FOOTSTEPS", 84, (255, 205, 40)), 1215, .5), (texto("@SMUFDPJ", 62, (20, 22, 28), (246, 236, 214, 255)), 1375, .7)]
 ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(TMP / "som.wav"),
   "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", SAIDA], stdin=subprocess.PIPE)
 for q in range(int(TOTAL * FPS)):
@@ -107,6 +110,7 @@ for q in range(int(TOTAL * FPS)):
         if a <= t < b: cola(img, p, 300, min((t - a) / .15, (b - t) / .15, 1))
     for a, b, p in LEG:
         if a <= t < b: cola(img, p, 1400, 1, min(1, .86 + (t - a) * 1.6))
+    if t >= FECHO: img = fecho.aplica(img, t - FECHO, cola, PECAS)
     if t > TOTAL - .6: img = (img * ((TOTAL - t) / .6)).astype(np.uint8)
     ff.stdin.write(img.astype(np.uint8).tobytes())
 ff.stdin.close(); ff.wait(); print("pronto", SAIDA)

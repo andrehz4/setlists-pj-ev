@@ -1,5 +1,6 @@
 # Roteiro de montagem do reel Mamasan: tempos em segundos do reel.
-TOTAL = 76.4
+TOTAL = 79.2
+FECHO = 75.3  # entra o selo com a pergunta
 # (fonte, de, ate, inicio, fim, zoom_ini, zoom_fim, centro_x, centro_y)
 CENAS = [
   ("01-pulo.mp4", 0, 6, 0, 6.2, 1, 1, .5, .5),
@@ -19,7 +20,7 @@ CENAS = [
   ("06-fita.mp4", 3.0, 6, 53.0, 56.1, 1.06, 1, .4, .6),
   ("07-primeiro-show.mp4", 0, 6, 56.1, 64.2, 1, 1, .5, .5),
   ("01-pulo.mp4", 1.6, 5.9, 64.2, 67.5, 1, 1, .5, .5),
-  ("08-final.jpg", 0, 0, 67.5, TOTAL, 1.32, 1.0, .5, .62),
+  ("08-final.jpg", 0, 0, 67.5, 75.6, 1.32, 1.0, .5, .62),
 ]
 CORTE_SECO = {8.9, 10.4, 13.3, 13.98, 14.58, 15.25, 38.9, 53.0, 6.2}
 # numero da fala: (entra em, velocidade)
@@ -30,10 +31,10 @@ MUSICA = [(208.0, 0, 6.35), (1.65, 10.4, 56.1), (121.2, 56.1, TOTAL)]
 # volume da musica ao longo do reel (tempo, ganho)
 VOLUME = [(0, .5), (6.2, .5), (6.35, 0), (10.35, 0), (10.4, .34), (20.4, .34), (28.2, .30), (33.4, .5), (34.1, .34), (38.8, .34),
           (39.1, .95), (46.1, .95), (46.5, .26), (55.8, .26), (56.1, .34), (62.8, .34), (63.2, .95), (67.7, .95), (68.1, .12),
-          (73.8, .12), (74.2, .9), (75.2, .8), (TOTAL, 0)]
+          (73.8, .12), (74.2, .9), (78.3, .9), (TOTAL, 0)]
 # efeitos: (arquivo, de, dura, entra, ganho)
 EFEITOS = [("rewind", 0.3, 1.6, 8.85, .7), ("botao", 0, 1, 38.75, .9), ("swoosh", 0, 1.4, 28.2, .35), ("crash", 0, 4, 56.05, .3),
-           ("crash", 0, 2, 67.45, .15)]
+           ("crash", 0, 2, 67.45, .15), ("swoosh", 0, 1.4, 75.0, .5)]
 AMBIENTE = [("01-pulo.mp4", 0, 6.2, .55), ("02-ensaio.mp4", 10.4, 16.4, .10), ("03-posto.mp4", 20.5, 26.5, .25),
             ("04-surfe.mp4", 28.5, 34.5, .45), ("07-primeiro-show.mp4", 56.1, 62.1, .25), ("01-pulo.mp4", 64.2, 67.9, .45)]
 PLACAS = [(0.5, 3.4, "HOLANDA, 1992"), (10.7, 13.3, "SEATTLE, 1990"), (24.0, 26.8, "SAN DIEGO, 1990"), (56.5, 59.8, "22 DE OUTUBRO DE 1990")]
