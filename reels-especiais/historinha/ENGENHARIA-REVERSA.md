@@ -37,3 +37,8 @@ Like a Stone 1,9 mi, Creep 1,7 mi, Black 1,4 mi, Snuff 1,3 mi, Everlong 832 mil,
 4. Better Man (escrita na adolescência, a banda relutou; 100 Things p. 81 e 176, PJ20 p. 137)
 1. Black, na nossa versão (escolha do Andre, já provada; "you'll crush it" está em Pearl Jam Live! p. 153)
 Jeremy fica para depois: envolve o suicídio de um menor, pede outro tom.
+
+## GitHub (28/12/2026)
+O projeto do @forgebytemusic não foi encontrado público (contas de nome parecido não têm relação). Projetos úteis, não instalados:
+nocodehack/film-director (Apache-2.0, Chrome, conferência por etapas), krisuuu2/code-animation-skill (MIT, massinha no Blender),
+mromidev/claude-blender-skills (MIT, controle do Blender, foco realista). O 3d-animator-lite só faz cena curta; filme com personagem é pago.
