@@ -41,3 +41,5 @@ PLACAS = [(0.5, 3.4, "HOLANDA, 1992"), (10.7, 13.3, "SEATTLE, 1990"), (24.0, 26.
 # legenda: quantas palavras em cada linha; número negativo = não mostra (a plaquinha já diz)
 LINHAS = {1: [-2, 3, 5, 2, 1, 3, 3], 2: [-2, 4, 4, 2, 2, 4, 3], 3: [2, 3, 3, 3, 4, 3, 3, 2], 4: [2, 4, 3, 2], 5: [4, 3, 2, 4],
           6: [2, 3, 2, 2, 3, 2, 4, 3], 7: [-7, 5, 3], 8: [4, 3, 3, 3]}
+PASTA_VOZ = "voz"
+PERGUNTA = ("QUAL DAS TRÊS É A SUA?", "ALIVE, ONCE OU FOOTSTEPS")

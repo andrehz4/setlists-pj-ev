@@ -1,9 +1,10 @@
-# Monta o reel Mamasan. Uso: python monta.py [saida.mp4]   (precisa de opencv, pillow, numpy e ffmpeg)
+# Monta o reel Mamasan. Uso: python monta.py [saida.mp4] [en]   (precisa de opencv, pillow, numpy e ffmpeg)
 import json, random, subprocess, sys
 from pathlib import Path
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from cenas import *
+if "en" in sys.argv[2:]: from cenas_en import *
+else: from cenas import *
 import fecho
 AQUI = Path(__file__).parent; W, H, FPS = 1080, 1920, 30
 SAIDA = sys.argv[1] if len(sys.argv) > 1 else str(AQUI / "saida/mamasan-teste.mp4")
@@ -73,7 +74,7 @@ def cola(img, rgba, cy, alfa=1.0, escala=1.0):
     img[y:y + h, x:x + w] = (img[y:y + h, x:x + w] * (1 - a) + rgba[..., 2::-1] * a).astype(np.uint8)
 
 def legendas():
-    fala, sai = json.load(open(AQUI / "voz/palavras.json")), []
+    fala, sai = json.load(open(AQUI / PASTA_VOZ / "palavras.json")), []
     for n, (ini, v) in VOZ.items():
         k = 0
         for q in LINHAS[n]:
@@ -91,15 +92,15 @@ def som():
     vol = "0"
     for (t0, g0), (t1, g1) in zip(VOLUME, VOLUME[1:]): vol += f"+between(t,{t0},{t1 - .0001})*({g0}+({g1 - g0})*(t-{t0})/{t1 - t0})"
     mus = [poe(AQUI / "som/alive.m4a", f"atrim={d}:{d + s - e},asetpts=PTS-STARTPTS,afade=t=in:d=0.04,afade=t=out:st={s - e - .08}:d=0.08", e) for d, e, s in MUSICA]
-    for n, (ini, v) in VOZ.items(): mix.append(poe(AQUI / f"voz/0{n}.mp3", f"atempo={v},volume=1.9", ini))
+    for n, (ini, v) in VOZ.items(): mix.append(poe(AQUI / PASTA_VOZ / f"0{n}.mp3", f"atempo={v},volume=1.9", ini))
     for nome, de, dura, ini, g in EFEITOS: mix.append(poe(AQUI / f"som/{nome}.mp3", f"atrim={de}:{de + dura},asetpts=PTS-STARTPTS,afade=t=out:st={dura - .25}:d=0.25,volume={g}", ini))
     for nome, ini, fim, g in AMBIENTE: mix.append(poe(AQUI / f"clipes/{nome}", f"atrim=0:{fim - ini},asetpts=PTS-STARTPTS,afade=t=out:st={fim - ini - .5}:d=0.5,volume={g}", ini))
     fc = ";".join(fl) + f";{''.join(mus)}amix={len(mus)}:normalize=0,volume='{vol}':eval=frame[m];[m]{''.join(mix)}amix={len(mix) + 1}:normalize=0,alimiter=limit=0.9:level=0,apad,atrim=0:{TOTAL},loudnorm=I=-14:TP=-1.5:LRA=11[s]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ent, "-filter_complex", fc, "-map", "[s]", "-ar", "48000", str(TMP / "som.wav")], check=True)
 
 som(); LEG = legendas(); PL = [(a, b, texto(t, 58, (20, 22, 28), (246, 236, 214, 255))) for a, b, t in PLACAS]
-PECAS = [(fecho.selo(), 640, .1), (texto("QUAL DAS TRÊS É A SUA?", 104, (255, 255, 255)), 1075, .35),
-         (texto("ALIVE, ONCE OU FOOTSTEPS", 84, (255, 205, 40)), 1215, .5), (texto("@SMUFDPJ", 62, (20, 22, 28), (246, 236, 214, 255)), 1375, .7)]
+PECAS = [(fecho.selo(), 640, .1), (texto(PERGUNTA[0], 104, (255, 255, 255)), 1075, .35),
+         (texto(PERGUNTA[1], 84, (255, 205, 40)), 1215, .5), (texto("@SMUFDPJ", 62, (20, 22, 28), (246, 236, 214, 255)), 1375, .7)]
 ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(TMP / "som.wav"),
   "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", SAIDA], stdin=subprocess.PIPE)
 for q in range(int(TOTAL * FPS)):

@@ -25,3 +25,6 @@ Baterista do primeiro show (22/10/1990): Dave Krusen. No Pinkpop 1992: Dave Abbr
 - Flow: vídeo volta sempre para 720p/8 s (24 créditos); conferir 360p/6 s antes de enviar. O "@" no pedido abre menu e corta o texto.
 - 720p sem refazer: no Flow, Baixar > "720p Aprimorada" melhora o MESMO clipe em cerca de 1 min (um por vez). Gerar em 360p e aprimorar só os aprovados.
 - Tradução da Meta: com a música licenciada no reel, o app acusou "no original audio"; e ela não aceita canto. Reel vai sem tradução.
+- Versão em inglês (28/12, 02h15): `python monta.py saida/mamasan-FINAL-en.mp4 en` (`cenas_en.py`, voz Emma da ElevenLabs, `legenda-en.txt`). Ainda NÃO postada.
+  `saida/faixa-ingles-facebook.m4a` é o áudio em inglês para subir como faixa extra no reel do Facebook (Business Suite, legendas e traduções).
+- 28/12: o Andre avisou que programou o reel em português pelo app (tela dele mostrava 28/12 11h).
