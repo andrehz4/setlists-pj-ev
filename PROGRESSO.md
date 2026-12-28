@@ -4,6 +4,12 @@ Regra: este arquivo guarda o **estado agora** e as últimas ~2 semanas (teto de 
 `scripts/docs/docs.test.mjs`). Sessões mais antigas vão pra `docs/progresso/AAAA-MM.md`. Ao fechar sessão:
 atualizar "Estado agora", escrever a sessão no topo e mover o que passar do teto pro arquivo do mês.
 
+## 28/12, 00h30: reel "Mamasan" em 3D no Google Flow (teste)
+
+- Pedido do Andre: contar em animação a história da fita (pulo no Pinkpop 1992, rebobina, surfe, Mamasan, primeiro show). Roteiro e receita em `reels-especiais/mamasan/README.md`.
+- Feito: Eddie aprovado; clipe do pulo em 360p; primeira versão de Jeff, Mike e Stone.
+- Próximo: aprovação do clipe e dos três, corrigir as pendências do README, achar foto de 1990 do Dave Krusen, depois as outras cenas.
+
 ## Estado agora
 
 - **27/12 21h41, STORY DA PATRICIA POSTADO COM ATRASO (IG 17914227582328635, só IG; a API não marcou @patsy_costa77)**: era pra 17h, estava combinado como subida manual e ninguém lembrou. Agora story de carrossel é SEMPRE programado no TriggerAll junto com o post e anotado no campo `story` do publicar.json; `vigia-story.yml` (diário) avisa no Telegram 5 dias antes se faltar (`scripts/publish/carrossel/vigia-story.mjs`, teste `carrossel-sem-story`). O vigia confere a anotação, não o TriggerAll. Carrossel dela sai 28/12 17h (#027; desligar depois). Sem story ainda: itw-20 e riot-act-25. Oferecido e sem resposta: desligar #020 (Story Guia da Sexta, repete em 18/11/2027 sem trava).
