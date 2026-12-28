@@ -24,6 +24,7 @@ def quadros(nome):  # clipe interpolado a 60 qps, para a câmera lenta não enga
 ACERVO = {}
 def fonte(nome):
     if nome not in ACERVO:
+        for velho in list(ACERVO)[:-2]: del ACERVO[velho]  # 720p ocupa 1 GB por clipe
         ACERVO[nome] = [cv2.imread(str(AQUI / "clipes" / nome))] if nome.endswith("jpg") else quadros(nome)
     return ACERVO[nome]
 
