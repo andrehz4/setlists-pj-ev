@@ -15,6 +15,9 @@ export function proximaVersao(pasta, anterior) {
   return `${pasta}-v${v ? +v[1] + 1 : 2}`;
 }
 
+// Campos preenchidos à mão que uma nova subida não pode apagar.
+const manter = (a) => Object.fromEntries(["marcar", "colaboradores", "story"].filter((k) => a?.[k]).map((k) => [k, a[k]]));
+
 export function montarDoc({ pasta, anterior, legenda, arquivos, quando }) {
   if (anterior?.publicado) throw new Error("este carrossel já foi publicado; crie outra pasta");
   const texto = legenda.trim();
@@ -25,7 +28,7 @@ export function montarDoc({ pasta, anterior, legenda, arquivos, quando }) {
   const imagens = [...arquivos].sort().map((a) => `${BASE}/${destino}/${a}`);
   const erro = validarImagens(imagens);
   if (erro) throw new Error(erro);
-  return { destino, doc: { agendado: quando || anterior?.agendado || "a definir", imagens, legenda: texto, ...(anterior?.marcar ? { marcar: anterior.marcar } : {}) } };
+  return { destino, doc: { agendado: quando || anterior?.agendado || "a definir", imagens, legenda: texto, ...manter(anterior) } };
 }
 
 // Slide carimbado (história de fã sem autorização, piloto) não vai pro ar.
@@ -48,6 +51,7 @@ async function main([pasta, quando]) {
   }
   fs.writeFileSync(json, JSON.stringify(doc, null, 2) + "\n");
   console.log(`publicar.json pronto (${doc.imagens.length} imagens, especiais/${destino}). Próximo: commit, push e teste seco (README).`);
+  if (!doc.story) console.warn("⚠️  FALTA O STORY: programar no TriggerAll (story-avulso) e anotar no campo \"story\" do publicar.json.");
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || "").href) main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });

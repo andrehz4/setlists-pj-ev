@@ -1,0 +1,23 @@
+# Todo dia: carrossel programado pros próximos 5 dias sem story registrado = aviso no Telegram.
+# Script scripts/publish/carrossel/vigia-story.mjs. Atraso do cron do GitHub não importa (avisa dias antes).
+name: vigia-story
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 11 * * *' # 08:23 BRT
+permissions:
+  contents: read
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22'
+      - name: Vigiar stories
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/publish/carrossel/vigia-story.mjs

@@ -16,6 +16,9 @@ Padrão aprovado pelo Andre em 03/12/2026: 7 slides, paleta `verde-forte`, nome 
 6. Colaboradora: `"colaboradores": ["fa"]` no `publicar.json` (convite de colaboração pela API; rendeu
    muito mais com a @pearljamsp). Se a API recusar, o post sai sem convite e o Andre convida pelo app.
 6. Legenda com o @ da pessoa, créditos e a mesma pergunta do último slide. Daí em diante, passos 8 a 11 do README de cima.
+7. **Story da véspera (domingo 17h): programar no TriggerAll junto com o carrossel, nunca deixar pra subir à mão.** MP4 no R2
+   (`especiais/story-<pasta>.mp4`), workflow `story-avulso.yml`, e anotar no campo `story` do `publicar.json`. Sem isso o
+   `vigia-story.yml` avisa no Telegram a partir de 5 dias antes do post.
 
 Cenas: padrão de 4 (começo, susto, frase, virada); mudar chapéu e quantidade conforme a história, até 7 cenas.
 `nome.mjs` desenha o nome a partir do PNG do gerador oficial, que só existe no Mac (`reels-especiais/letra-eddie/`).
