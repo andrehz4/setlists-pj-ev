@@ -32,8 +32,8 @@ Like a Stone 1,9 mi, Creep 1,7 mi, Black 1,4 mi, Snuff 1,3 mi, Everlong 832 mil,
 - Reaproveitar um clipe de 6 s em 2 ou 3 cortes; o resto é imagem com câmera nossa.
 
 ## Fila sugerida
-1. Release (ele cantou para o pai que não conheceu; Pearl Jam Twenty p. 70)
-2. Last Kiss (vinil achado num antiquário, brinde de Natal do fã-clube, maior sucesso da banda; PJ20 p. 202, 214, 283)
-3. Better Man (escrita na adolescência, a banda relutou; 100 Things p. 81 e 176, PJ20 p. 137)
-4. Black, na nossa versão (já provada por ele; "you'll crush it" está em Pearl Jam Live! p. 153)
+2. Release (ele cantou para o pai que não conheceu; Pearl Jam Twenty p. 70)
+3. Last Kiss (vinil achado num antiquário, brinde de Natal do fã-clube, maior sucesso da banda; PJ20 p. 202, 214, 283)
+4. Better Man (escrita na adolescência, a banda relutou; 100 Things p. 81 e 176, PJ20 p. 137)
+1. Black, na nossa versão (escolha do Andre, já provada; "you'll crush it" está em Pearl Jam Live! p. 153)
 Jeremy fica para depois: envolve o suicídio de um menor, pede outro tom.

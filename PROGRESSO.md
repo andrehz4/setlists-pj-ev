@@ -7,7 +7,7 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 ## 28/12, noite: quadro "historinha da música" (estudo)
 
 Referência @forgebytemusic desmontada em `reels-especiais/historinha/ENGENHARIA-REVERSA.md` (receita, números, fila).
-Próximo passo: Andre aprovar a 1ª música (sugestão: Release) e o roteiro; depois imagens no Flow. Nada gerado ainda.
+Andre escolheu Black primeiro. Próximo passo: ok no roteiro (`reels-especiais/historinha/black/ROTEIRO.md`); depois imagens no Flow. Nada gerado ainda.
 
 ## 28/12, 00h30: reel "Mamasan" em 3D no Google Flow (teste)
 
