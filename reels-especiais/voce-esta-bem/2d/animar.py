@@ -1,16 +1,19 @@
 """Anima o quadro: porta, mae, pergunta, corte seco para o rosto (duas camadas), pensamentos, fita velha.
-Uso: uv run --with pillow,numpy,opencv-python-headless python animar.py pasta saida.mp4 "Pergunta|em linhas" segundos [TITULO] [corte em s]"""
+Uso: uv run --with pillow,numpy,opencv-python-headless python animar.py pasta saida.mp4 "Pergunta|em linhas" segundos [TITULO] [corte em s, 0 = automatico] [duracao da fala]"""
 import json, os, sys, subprocess
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 from camadas import frente
 from fita import fita
+from janela import Chuva
 pasta, sai, perg, dur = sys.argv[1], sys.argv[2], sys.argv[3].split('|'), float(sys.argv[4]); FPS, W, H = 30, 1080, 1920
 E = {n: cv2.imread(f'{pasta}/{n}.png') for n in ('fechada', 'p0', 'p1', 'p2', 'p3', 'mae0', 'mae1', 'mae2', 'meio', 'fechado', 'm_pisca', 'm_olha', 'm_duvida', 'm_revira', 'm_suspira')}; K = E['fechada'].shape[1] / 1000
 Y, X = np.mgrid[0:H, 0:W].astype('float32'); gau = lambda cx, cy, sx, sy, gx, gy: np.exp(-((gx - cx) / sx) ** 2 - ((gy - cy) / sy) ** 2)
 def balao():  # texto direto na luz da porta, com risquinho ate a mae (sem balao)
     q = 3; I = (16, 12, 14, 255); im = Image.new('RGBA', (W * q, H * q)); f = ImageFont.truetype(os.path.dirname(os.path.abspath(__file__)) + '/fontes/YanoneKaffeesatz.ttf', 82 * q); f.set_variation_by_axes([700])
-    d = ImageDraw.Draw(im); ap = min(.9, 268 * q / max(d.textlength(z, font=f) for z in perg))  # aperta como na referencia e nunca passa do vao
+    d = ImageDraw.Draw(im); tam = 82
+    while 284 * q / max(d.textlength(z, font=f) for z in perg) < .72 and tam > 50: tam -= 2; f = f.font_variant(size=tam * q); f.set_variation_by_axes([700])
+    ap = min(.9, 284 * q / max(d.textlength(z, font=f) for z in perg))  # aperta como na referencia e nunca passa do vao
     for n, z in enumerate(perg):
         l = Image.new('RGBA', (1500, 150 * q)); ImageDraw.Draw(l).text((6, 110 * q), z, font=f, fill=I, anchor='ls', stroke_width=2, stroke_fill=I); l = l.resize((round(1500 * ap), 150 * q), Image.LANCZOS); im.alpha_composite(l, (722 * q, (282 + n * 65 - 110) * q))
     p = [((1 - t) ** 2 * 716 + 2 * t * (1 - t) * 714 + t * t * 736, (1 - t) ** 2 * 366 + 2 * t * (1 - t) * 398 + t * t * 416) for t in np.linspace(0, 1, 40)]
@@ -34,14 +37,15 @@ def vista(im, x0, y0, larg, t, pulo=0):  # recorte em sub-pixel com respiracao e
     dy = 2.2 * r * gau(530, 1130, 120, 90, gx, gy) + 1.7 * b * gau(550, 860, 130, 120, gx, gy) + CAO(t) * np.clip((1258 - gy) / 125, 0, 1) * gau(842, 1185, 78, 95, gx, gy) + pulo * gau(805, 455, 85, 95, gx, gy) + 1.6 * np.sin(t * 2 * np.pi / 3.1) * gau(800, 520, 90, 170, gx, gy); dx = 1.1 * b * gau(550, 860, 130, 120, gx, gy)
     return cv2.remap(im, ((gx + dx) * K).astype('float32'), ((gy + dy) * K).astype('float32'), cv2.INTER_AREA if s * K > 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype('float32')
 ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', sai], stdin=subprocess.PIPE)
-CORTE = float(sys.argv[6]) if len(sys.argv) > 6 else 3.6; D = CORTE - 3.6  # mudar o corte arrasta a porta e a fala junto
-ABRE = [(1.2 + D, 'p0'), (1.27 + D, 'p1'), (1.35 + D, 'p2'), (1.44 + D, 'p3'), (1.54 + D, 'mae0')]; FALA = [z + D for z in (1.87, 2.05, 2.2, 2.42, 2.58, 2.76, 2.92, 3.08, 3.26, 3.46)]; PISCA = [z + D for z in (6.3, 10.9, 11.4, 17.8, 22.1, 27)]
+DF = float(sys.argv[7]) if len(sys.argv) > 7 else 1.7; AUTO = max(3.6, 1.93 + DF); CORTE = float(sys.argv[6]) if len(sys.argv) > 6 and float(sys.argv[6]) else AUTO; D = CORTE - AUTO  # corte na mao arrasta porta e fala junto
+ABRE = [(z + D, e) for z, e in ((1.2, 'p0'), (1.27, 'p1'), (1.35, 'p2'), (1.44, 'p3'), (1.54, 'mae0'))]; FALA = [1.87 + D + z for z in np.linspace(0, DF - .08, max(6, round(DF / .175)))]; PISCA = [CORTE + z for z in (2.7, 7.3, 7.8, 14.2, 18.5, 23.4)]
 TIT = sys.argv[5] if len(sys.argv) > 5 else ''; mus = next((m for m in json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/../musicas.json'))['musicas'] if m['titulo'].lower() == TIT.lower()), {})
 PENSA = mus.get('pensamentos') or ['tô bem, mãe.', f"só tô ouvindo|{mus.get('titulo', TIT)}.", 'de novo.', 'pela nona vez|hoje.']
 def pensamento(txt):  # escrito por nos, nunca letra de musica
     q = 2; l = txt.upper().split('|'); f = ImageFont.truetype(os.path.dirname(os.path.abspath(__file__)) + '/fontes/PermanentMarker-Regular.ttf', 84 * q); im = Image.new('RGBA', (W * q, 360 * q)); d = ImageDraw.Draw(im); lar = max(d.textlength(z, font=f) for z in l); f = f.font_variant(size=round(84 * q * min(1, 610 * q / lar)))
     for i, z in enumerate(l): d.text((338 * q, (180 + (i - (len(l) - 1) / 2) * 98) * q), z, font=f, fill=(246, 246, 240, 255), stroke_width=7 * q, stroke_fill=(12, 12, 20, 255), anchor='mm')
     return np.asarray(im.resize((W, 360), Image.LANCZOS)).astype('float32')
+CHU = Chuva(mus.get('clima', 'chuva'), K)
 PT = [pensamento(z) for z in PENSA]; vaga = (dur - CORTE - .7) / len(PT); MASC = frente(*E['mae0'].shape[:2])
 def poe(q, im, y, al):
     a = im[..., 3:] / 255 * al; y = round(y); q[y:y + im.shape[0]] = q[y:y + im.shape[0]] * (1 - a) + im[..., 2::-1] * a
@@ -49,8 +53,8 @@ for n in range(round(dur * FPS)):
     t = n / FPS; est = 'fechada'
     for a, nome in ABRE: est = nome if t >= a else est
     if t < CORTE:
-        if FALA[0] <= t < FALA[-1]: est = ('mae1', 'mae2', 'mae0', 'mae2', 'mae1', 'mae0', 'mae1', 'mae2', 'mae1', 'mae0')[sum(t >= z for z in FALA) - 1]
-        q = vista(E[est], 0, 0, 1000, t)
+        if FALA[0] <= t < FALA[-1]: est = ('mae1', 'mae2', 'mae0', 'mae2', 'mae1', 'mae0', 'mae1', 'mae2')[(sum(t >= z for z in FALA) - 1) % 8]
+        g = CHU.poe(E[est], t); q = vista(E[est], 0, 0, 1000, t); CHU.tira(E[est], g)
         if t >= 1.8 + D:
             b = BAL; al = b[..., 3:] / 255; q = q * (1 - al) + b[..., 2::-1] * al
     else:
@@ -58,7 +62,7 @@ for n in range(round(dur * FPS)):
         for p in PISCA:
             v = t - p; est = 'meio' if 0 <= v < .07 or .24 <= v < .34 else 'fechado' if .07 <= v < .24 else est
         ti, me = [m for m in MAE if u % 21 >= m[0]][-1]; dt = u % 21 - ti; pulo = 0 if me == 'm_pisca' else 3.2 * np.exp(-dt * 6) * np.sin(dt * 19)
-        im = junta(est, me); c = 1 - np.exp(-u / 9); z = 640 - 18 * c; q = vista(fundo(est, me), 632 - z / 2, 884 - z * 8 / 9, z, t, pulo)
+        im = junta(est, me); c = 1 - np.exp(-u / 9); z = 640 - 18 * c; fu = fundo(est, me); g = CHU.poe(fu, t); q = vista(fu, 632 - z / 2, 884 - z * 8 / 9, z, t, pulo); CHU.tira(fu, g)
         z = 482 - 24 * c; x, y = 527 - z * .392, 905 - z * .932; fr, m = vista(im, x, y, z, t), vista(MASC, x, y, z, t).clip(0, 1)  # Bruno maior que o fundo
         q *= 1 - .42 * cv2.GaussianBlur(m, (0, 0), 16); q = q * (1 - m) + fr * m
         for i, pt in enumerate(PT):

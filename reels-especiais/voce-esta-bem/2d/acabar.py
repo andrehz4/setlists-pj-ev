@@ -34,7 +34,7 @@ def poster(w, h):  # arte nossa: eclipse sobre o mar, com uma arvore sozinha
 
 a = np.asarray(im).astype(float)
 x0, y0, x1, y1 = [round(v * k) for v in (41, 107, 416, 641)]
-rec = a[y0:y1, x0:x1].copy(); arte = poster(x1 - x0, y1 - y0); base = np.median(rec[120:300, 60:300].reshape(-1, 3), 0)
+rec = a[y0:y1, x0:x1].copy(); arte = np.asarray(Image.open(os.environ['POSTER']).convert('RGB').resize((x1 - x0, y1 - y0), Image.LANCZOS)).astype(float) if os.environ.get('POSTER') else poster(x1 - x0, y1 - y0); base = np.median(rec[120:300, 60:300].reshape(-1, 3), 0)
 R, G, B = rec[..., 0], rec[..., 1], rec[..., 2]
 fita = (np.minimum(np.minimum(R, G), B) > 135) & (np.abs(R - B) < 45) & (np.abs(R - G) < 40)
 yy, xx = np.mgrid[0:rec.shape[0], 0:rec.shape[1]]; canto = (np.minimum(xx, rec.shape[1] - xx) < 48 * e) & (np.minimum(yy, rec.shape[0] - yy) < 52 * e)
@@ -64,5 +64,6 @@ a = 255 * np.clip(a / 255, 0, 1) ** .92; a = np.clip((a - 12) * 1.09, 0, 255)
 i = Image.fromarray(a.astype('uint8')); br = np.asarray(i.point(lambda z: max(0, z - 150) * 2).filter(ImageFilter.GaussianBlur(22 * e))).astype(float)
 a = 255 - (255 - a) * (255 - br * .22) / 255
 a = np.asarray(Image.fromarray(a.astype('uint8')).filter(ImageFilter.GaussianBlur(.6))).astype(float)
+if os.environ.get('COR'): from cor import pintar; a = pintar(a, os.environ['COR'])
 if not os.environ.get('SEM_LINHAS'): a *= (1 - .085 * (np.sin(Y / 5 * 2 * np.pi) > 0))[..., None]
 Image.fromarray(np.clip(a, 0, 255).astype('uint8')).save(sai)
