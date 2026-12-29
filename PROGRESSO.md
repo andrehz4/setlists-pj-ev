@@ -6,6 +6,11 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 
 ## 28/12, noite: quadros em 3D no Blender (historinha de Black e "Bruno, você tá bem?")
 
+**PRÓXIMO PASSO: refazer o Bruno em 2D**, no traço da referência (o Andre gostou do 3D, mas quer o desenho). Plano em `reels-especiais/voce-esta-bem/2d/PLANO.md`.
+Depois: ok do Andre na abertura do Black em 3D e o resto das cenas. Teste do Eddie no Hunyuan3D: a 1ª tentativa parou por falta de disco (2,7 GB livres);
+a 2ª roda sozinha e deixa o resultado em `reels-especiais/historinha/black/saida/hunyuan/` (`voltas.png`, `vigia.log`). No fim ela religa a busca do
+Marca Registrada (http://127.0.0.1:47831), fechada com ok do Andre: conferir se voltou.
+
 Motor comum: `/Users/andrehz/Documents/Githubhz/estudio-animacao/reels-3d` (ler o CLAUDE.md de lá). Blender 5.3.1 instalado; EEVEE, cerca de 3 s por quadro em 67%.
 - **Historinha (Black)**: receita da referência em `reels-especiais/historinha/ENGENHARIA-REVERSA.md`, roteiro v2 em `reels-especiais/historinha/black/ROTEIRO.md`.
   Abertura pronta (8,4 s, falas 1): `black/gerar.sh` faz os quadros, `black/monta_abertura.py` junta com título, legenda, voz e música. Vídeo em `black/saida/abertura.mp4`.
