@@ -10,8 +10,9 @@ Motor comum: `/Users/andrehz/Documents/Githubhz/estudio-animacao/reels-3d` (ler 
 - **Historinha (Black)**: receita da referência em `reels-especiais/historinha/ENGENHARIA-REVERSA.md`, roteiro v2 em `reels-especiais/historinha/black/ROTEIRO.md`.
   Abertura pronta (8,4 s, falas 1): `black/gerar.sh` faz os quadros, `black/monta_abertura.py` junta com título, legenda, voz e música. Vídeo em `black/saida/abertura.mp4`.
   Próximo: ok do Andre na abertura, gravar as falas 2 a 9 (Ana Alice) e fazer as cenas 2 a 11. Ajuste: legenda cobre o SMUFDPJ da camiseta.
-- **"Bruno, você tá bem?"** (diário, inspirado em @areyouokaymiles): em construção em `reels-especiais/voce-esta-bem/`. SMUFDPJ só na camiseta dele; a mãe pergunta
-  de um jeito diferente a cada dia; o Claude escolhe a música e o Andre liga a faixa no Instagram (testar se dá para ligar depois de postado). Sem letra na tela.
+- **"Bruno, você tá bem?"** (diário, inspirado em @areyouokaymiles): 1º vídeo pronto (Black, 32 s, 14 min de Mac). `reels-especiais/voce-esta-bem/gerar.sh "Black"`; fila de 14
+  músicas em `musicas.json`, com pergunta da mãe diferente a cada dia. SMUFDPJ só na camiseta. Sem letra na tela. O Claude escolhe a música e o Andre liga a faixa no Instagram.
+  Falta: voz da mãe (`som/mae-<musica>.wav`), 1080x1920, ok do Andre no visual.
 - Hunyuan3D instalado no SSD (`/Volumes/SSD Terra Gentil/ferramentas-3d/image-to-3dlab`), ainda não testado; serve para objetos.
 
 ## 28/12, 00h30: reel "Mamasan" em 3D no Google Flow (teste)
