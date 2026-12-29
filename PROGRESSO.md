@@ -22,11 +22,12 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 
 ## 29/12, noite: Meshy, movimentos do Eddie e arte da banda de hoje
 
-- **Meshy** (conta do Andre): Eddie com cabelo gerado e com esqueleto (sem dedos nem rosto). Comparação em `eddie-tpose/meshy/nosso-x-meshy.jpg`. Direção que o Andre gostou: corpo e cabelo de lá, **cabeça nossa** com mais textura. Cabelo duro que balança: preferência dele, fecha ao ver em movimento.
+- **Meshy** (conta do Andre): Eddie com cabelo gerado e com esqueleto (sem dedos nem rosto). Comparação em `eddie-tpose/meshy/nosso-x-meshy.jpg`. Direção que o Andre gostou: corpo e cabelo de lá, **cabeça nossa** com mais textura. **Cabelo DURO decidido pelo Andre em 29/12** (com ossinhos para balançar); os fios com física ficam de lado.
 - **Baixar é pago.** Pro R$ 64,74 no 1º mês, depois R$ 107,90 (1.000 créditos). Andre ainda não assinou; pagamento é só com ele. Não publicar na comunidade (deixa o modelo público).
 - **Vídeo para Motion FUNCIONOU:** 5 s do Pinkpop 1992 (1261,3 s do arquivo no SSD) viraram movimento no Eddie, 25 créditos, cerca de 1 min; saldo 271. Corte em `eddie-tpose/movimentos/pulo-pinkpop-1992.mp4`, folha em `eddie-tpose/meshy/pulo-eddie.jpg`.
   Outros planos bons: Drop in the Park 1992 em 1512 e 1540 s (pendurado na estrutura). O trecho precisa ter só ele no quadro.
 - **Banda de hoje** (Jeff, Stone, Eddie, Mike, Boom) em T-pose no Flow, Nano Banana 3, 0 crédito: `eddie-tpose/meshy/banda-hoje.jpg` (captura; os 2K estão no projeto do Flow de 28/12). Só o Mike usou o Eddie de frente como guia; nos outros entrou o de costas, conferir a miniatura antes de gerar.
+- **Black em 3D, estimativa dada (não medida):** 10 a 15 h, uns 2 dias; histórias seguintes 4 a 8 h. Cerca de 430 créditos. Proposta: fazer o Black antes da banda, falta o ok.
 - **Espera do Andre:** ok do `eddie-5s-acertos.mp4`, estilo da banda, assinar ou não, quem fica na bateria. **Depois:** costas de cada um, Meshy, banda de 1992.
 
 ## 28/12, noite: quadros em 3D no Blender (historinha de Black e "Bruno, você tá bem?")
