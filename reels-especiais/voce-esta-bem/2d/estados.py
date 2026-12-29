@@ -57,11 +57,11 @@ for n, e in dict(pisca=(SE, SD, 'fechado', (0, 0), TRISTE), olha=(SE, SD, 'abert
                  revira=(sobe(SE, -7), sobe(SD, -7), 'meio', (7, -5), [(1210, 748), (1232, 747), (1254, 748)]), suspira=(sobe(SE, -4), sobe(SD, -4), 'fechado', (0, 0), 'o')).items(): cv2.imwrite(f'{pasta}/c-m_{n}.png', expressao(*e))
 fechada_boca = boca(b, 0).astype('float32'); fa = f.astype('float32')
 vao = np.zeros((H, W, 1), 'float32'); vao[y0:y1, x0:x1] = 1; chao = np.zeros((H, W, 1), 'float32'); chao[y1:] = 1; chao = cv2.GaussianBlur(chao, (0, 0), 3)[..., None]
-for i, g in enumerate((14, 34, 56, 76)):  # graus: dobradica na direita, folha vem para dentro do quarto
-    t = np.deg2rad(g); xl = x1 - (x1 - x0) * np.cos(t); s = 1 + .17 * np.sin(t); cy = R(700); yt, yb = cy + (y0 - cy) * s, cy + (y1 - cy) * s; h, w = folha.shape[:2]
+for i, g, bo in ((0, 14, 0), (1, 34, 0), (2, 56, 0), (2, 56, 1), (2, 56, 2), (3, 76, 0)):  # graus: dobradica na direita, folha vem para dentro do quarto
+    fechada_boca = boca(b, bo).astype('float32'); t = np.deg2rad(g); xl = x1 - (x1 - x0) * np.cos(t); s = 1 + .17 * np.sin(t); cy = R(700); yt, yb = cy + (y0 - cy) * s, cy + (y1 - cy) * s; h, w = folha.shape[:2]
     P = cv2.getPerspectiveTransform(np.float32([(0, 0), (w, 0), (w, h), (0, h)]), np.float32([(xl, yt), (x1, y0), (x1, y1), (xl, yb)]))
     fo = cv2.warpPerspective(folha.astype('float32') * (1 - .25 * np.sin(t)), P, (W, H)); mf = cv2.warpPerspective(np.ones((h, w), 'float32'), P, (W, H)); mf = cv2.GaussianBlur(mf, (0, 0), 1)[..., None]
     o = fa * (1 - vao) + fechada_boca * vao; pr = np.sin(t); ch = chao if i == 3 else chao * np.clip((np.arange(H)[:, None, None] / k - 1025) / 45, 0, 1); o = o * (1 - ch * pr) + fechada_boca * ch * pr;  # chinelo so aparece com a porta aberta
     o = o * (1 - mf) + fo * mf
     qd = np.int32([(xl, yt), (x1, y0), (x1, y1), (xl, yb)]); o = np.ascontiguousarray(o); cv2.polylines(o, [qd], True, I, 11, cv2.LINE_AA)
-    cv2.imwrite(f'{pasta}/c-p{i}.png', (o * (1 - bru) + fechada_boca * (bru * pr) + fa * (bru * (1 - pr))).clip(0, 255).astype('uint8'))
+    cv2.imwrite(f'{pasta}/c-p{i}{f'_{bo}' if bo else ''}.png', (o * (1 - bru) + fechada_boca * (bru * pr) + fa * (bru * (1 - pr))).clip(0, 255).astype('uint8'))

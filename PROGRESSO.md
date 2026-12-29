@@ -6,7 +6,9 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 
 ## 28/12, noite: quadros em 3D no Blender (historinha de Black e "Bruno, você tá bem?")
 
-**PRÓXIMO PASSO: ok do Andre nos quatro prontos** (`reels-especiais/voce-esta-bem/saida/bruno-black.mp4`, `-given-to-fly`, `-better-man`, `-wishlist`, com e sem música) e decidir postar com a música embutida ou ligada no app. Janela com chuva, cor e pôster por música e curva de volume da referência FEITOS; um comando por música (`2d/quadro.sh`).
+**PRÓXIMO PASSO (29/12, 01h): ok do Andre no Black, que é o PADRÃO** (`reels-especiais/voce-esta-bem/saida/bruno-black.mp4`); só depois replicar, uma música por vez (três ao mesmo tempo travaram o Mac em 28/12 23h38).
+Decidido: frase sempre "Bruno, você tá bem?", mesma voz; o que muda é o enquadramento da mãe (campo `cena`, `2d/cenas.py`); Bruno não responde; a música só abaixa na fala. Ajustado pelo original (`saida/referencia/miles-black.mp4`, reel DhTQK_JNrvQ): 0,65 s de silêncio da mãe antes da pergunta, quarto escuro (campo `luz`) e plano final aberto.
+Given to Fly, Better Man e Wishlist em `saida/` são de versões anteriores: refazer. Falta decidir: letra na tela e música embutida ou ligada no app. Sem áudio no SSD: Daughter e Indifference.
 Molde parado no Flow, movimento por código (pedido dele: "animar na mão"). Como roda, ajustes e o que falta: `reels-especiais/voce-esta-bem/2d/README.md`.
 Aprovado: rosto 1 "brisa" do Bruno. Pedidos dele já feitos: mãe branca, bocona da referência, traço mais fino no ambiente, texto sem balão na luz da porta, expressões da mãe, cachorro respirando, mesa com referências da música.
 Depois: ok do Andre na abertura do Black em 3D e o resto das cenas. Eddie no Hunyuan3D: forma pronta sem cor (`historinha/black/saida/hunyuan/eddie_shape.obj`);

@@ -25,3 +25,10 @@ Receita medida em 10 vídeos da referência (@areyouokaymiles): 14 s; porta em 1
 corte entre 3,3 e 3,9 s, logo depois da fala, com a música cheia; dali em diante só a letra troca (aqui, os pensamentos do Bruno).
 
 Falta: áudio de Daughter e Indifference no SSD; ok do Andre nos trechos escolhidos. Risco: música embutida pode ser silenciada pelo Instagram; por isso existe a versão sem música.
+
+## Padrão do Black (29/12/2026, medido no original)
+- Frase fixa e voz única (`som/mae.mp3`). A cada música muda a `cena` da mãe: porta, perto, ombro ou fresta (`cenas.py`).
+- A mãe aparece em 1,2 s, fica muda 0,65 s a mais e pergunta em 2,5 s (`P` em `animar.py` e `som.py`, sempre iguais).
+- `luz` na fila escurece o quarto e deixa só a porta acesa (Black: 0.6; sem o campo, fica como está).
+- Bruno não responde. `PENSAMENTOS=1` religa os textos.
+- Gerar UMA música por vez: três juntas travaram o Mac.
