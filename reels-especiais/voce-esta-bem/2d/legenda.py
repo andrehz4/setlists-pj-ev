@@ -21,10 +21,12 @@ def frase(txt, cor, pt=''):  # imagem RGBA da frase, com a traducao pequena emba
         for i, z in enumerate(li[:3]): d.text((CX * q, (base + i * 41) * q), z, font=g, fill=(232, 232, 226, 255), stroke_width=4 * q, stroke_fill=(12, 12, 20, 255), anchor='mm')
     return np.asarray(im.resize((W, ALT), Image.LANCZOS)).astype('float32')
 def poe(q, im, y, al):  # al: numero ou coluna de opacidades
-    a = im[..., 3:] / 255 * al; y = round(y); q[y:y + ALT] = q[y:y + ALT] * (1 - a) + im[..., 2::-1] * a
+    f = y - np.floor(y); y = int(np.floor(y)); im = cv2.warpAffine(im, np.float32([[1, 0, 0], [0, 1, f]]), (W, ALT)) if f > .01 else im  # fracao de pixel: sobe sem tremer
+    a = im[..., 3:] / 255 * al; q[y:y + ALT] = q[y:y + ALT] * (1 - a) + im[..., 2::-1] * a
 def mostra(q, im, jeito, passou, falta, some, t):  # passou/falta: segundos desde a entrada e ate a saida
     if passou <= 0 or falta <= 0: return
     e = min(1, passou / .3); sai = 26 * (1 - min(1, falta / some)); al = min(1, passou / .22, falta / some); y = TOPO - sai
+    if jeito != 'chuva': y += 25 - 90 * (1 - np.exp(-passou / 8))  # a frase nunca para: sobe devagar, como fumaca saindo da cabeca
     if jeito == 'sobe': y += 34 * (1 - e) ** 2
     elif jeito == 'chuva': y -= 30 * (1 - e) ** 2; y += sai * 1.8
     elif jeito == 'escreve': xs = np.where(im[..., 3].max(0) > 0)[0]; a, b = xs[0], xs[-1]; frente = a + (b - a + 90) * min(1, passou / .55); al = (np.clip((frente - np.arange(W)) / 90, 0, 1)[None, :, None] * min(1, falta / some)).astype('float32')
