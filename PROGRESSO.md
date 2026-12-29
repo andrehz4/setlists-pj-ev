@@ -6,10 +6,11 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 
 ## 28/12, noite: quadros em 3D no Blender (historinha de Black e "Bruno, você tá bem?")
 
-**PRÓXIMO PASSO: refazer o Bruno em 2D**, no traço da referência (o Andre gostou do 3D, mas quer o desenho). Plano em `reels-especiais/voce-esta-bem/2d/PLANO.md`.
-Depois: ok do Andre na abertura do Black em 3D e o resto das cenas. Teste do Eddie no Hunyuan3D: a 1ª tentativa parou por falta de disco (2,7 GB livres);
-a 2ª roda sozinha e deixa o resultado em `reels-especiais/historinha/black/saida/hunyuan/` (`voltas.png`, `vigia.log`). No fim ela religa a busca do
-Marca Registrada (http://127.0.0.1:47831), fechada com ok do Andre: conferir se voltou.
+**PRÓXIMO PASSO: ok do Andre no teste animado do Bruno em 2D** (`reels-especiais/voce-esta-bem/saida/bruno-teste.mp4`, 16 s, sem som) e testar a mesma cena no HyperFrames (pedido dele).
+Molde parado no Flow, movimento por código (pedido dele: "animar na mão"). Como roda, ajustes e o que falta: `reels-especiais/voce-esta-bem/2d/README.md`.
+Aprovado: rosto 1 "brisa" do Bruno. Pedidos dele já feitos: mãe branca, bocona da referência, traço mais fino no ambiente, texto sem balão na luz da porta, expressões da mãe, cachorro respirando, mesa com referências da música.
+Depois: ok do Andre na abertura do Black em 3D e o resto das cenas. Eddie no Hunyuan3D: forma pronta sem cor (`historinha/black/saida/hunyuan/eddie_shape.obj`);
+a pintura parou por falta de disco. Busca do Marca Registrada (http://127.0.0.1:47831) DESLIGADA a pedido do Andre em 28/12: só religar quando ele pedir.
 
 Motor comum: `/Users/andrehz/Documents/Githubhz/estudio-animacao/reels-3d` (ler o CLAUDE.md de lá). Blender 5.3.1 instalado; EEVEE, cerca de 3 s por quadro em 67%.
 - **Historinha (Black)**: receita da referência em `reels-especiais/historinha/ENGENHARIA-REVERSA.md`, roteiro v2 em `reels-especiais/historinha/black/ROTEIRO.md`.
@@ -287,27 +288,3 @@ Motor comum: `/Users/andrehz/Documents/Githubhz/estudio-animacao/reels-3d` (ler 
   animado, canvas + MediaRecorder, módulo `story-video.js`) no branch `claude/story-ibirapuera`, com PR pra main SEM
   merge. Conferir o PR, testar no celular (iPhone e Android, dentro e fora do Instagram) e só então fazer o merge.
   Depois: IDs do YouTube das 228 solo, link no site/post, fase 2 de playlist com login.
-- **Letra do Eddie v3 (16/11):** agente Fable extraiu tinta de 29 setlists REAIS (`letra-eddie/fotos-reais`, baixadas pelo
-  Serper do marcaregistrada): 241 palavras reais, t minúsculo, Q, chaves/traços/setas. `fable/escrever3.py` +
-  `alfabeto-v3`. Falta garimpar 9 galerias e 12 fotos, Z, "w/", e igualar palavras v2 com as reais.
-- **Carrossel do ranking do Eddie solo: AGENDADO ter 17/11 17:30 BRT (TriggerAll #018, cron `30 20 17 11 *`).**
-  10 slides do Claude Design (projeto "Ranking Eddie Vedder Solo") no R2 `especiais/eddie-ranking-solo/01..10.jpg`,
-  `reels-especiais/eddie-ranking-solo/publicar.json` (imagens + legenda). Mesmo workflow do reel especial: quando o
-  publicar.json tem `imagens`, `scripts/publish/reel/especial.mjs` chama `scripts/publish/carrossel/especial.mjs`
-  (confere os links, carrossel no IG, álbum no FB, idempotente). Teste seco no GitHub OK (run 43860887669). O painel
-  do TriggerAll mostra "17:30 (8h)" porque ignora o dia (só visual; o node-cron do backend respeita o dia 17).
-  CONFERIR ter 17:30 no Telegram/IG. Modelo do Design virou módulo reaproveitável: `scripts/publish/carrossel/`
-  (paletas amarelo/laranja/vermelho/verde/azul/rosa + render em JPG, README). Arquivos locais (fora do git):
-  `reels-especiais/eddie-carreira/postar/` e `design/`. Login do Claude CLI expira entre 20 e 23/11.
-- **Letra do Eddie (16/11, EM ANDAMENTO):** o gerador oficial (glitch.ge) não usa fonte: 1 PNG à mão por música
-  (173), por cidade (22) e 5 papéis; o traço de bis e o floreio do título vêm PINTADOS no papel. Tudo baixado em
-  `reels-especiais/letra-eddie/` (FORA do git, repo público). Criamos a NOSSA "fonte": letras recortadas dos PNGs
-  (`alfabeto-v2/`) + renderizador `ferramentas/escrever.py` (tinta uniforme, altura/base dos originais, limpeza de
-  pedaços, abreviação "B. MAN") + `ferramentas/folha.py` (layout do gerador; usa PNG real quando existe). Agente Fable
-  revisou e melhorou em `fable/` (`escrever2.py` usa PALAVRAS reais inteiras de `palavras-v2/`, encosto pelo contorno,
-  `traco_bis()`, `afinar()` caneta fina; `folha2.py` acha apelidos tipo s-town). Prova: `fable/folha-depois.jpg`.
-  Python: venv com numpy/scipy/pillow (recriar: `python3 -m venv venv && venv/bin/pip install numpy scipy pillow`).
-  PRÓXIMO (lista do Fable, por impacto): recortar ligaduras/minúsculas (tH, ING, IGHT, tion, LL, OU) e mais variantes
-  de R B K W (ks em `ferramentas/seg/segmentos.json`: R #24 #99 #119, B #73 #137 #140, K #56 #141 #155, W #47 #55 #88);
-  tabela de abreviações; parênteses (#142) e barra (#138); riscado/seta/til desenhados; coluna "dançando" 10-30 px;
-  ruído na borda. Q e Z não existem. Depois: usar no carrossel/posts dos shows de SP (Ibirapuera 20 e 22/11).
