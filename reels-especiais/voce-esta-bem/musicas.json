@@ -3,6 +3,7 @@
     {"id": "black", "titulo": "Black", "disco": "Ten", "ano": 1991,
      "pergunta": "Bruno, você tá bem?", "mae_traz": "cafe", "close_mae": false,
      "mesa": {"caderno": ["Ten, 1991", "faixa 5", "(de novo)"], "papel": ["1991"]},
+     "pensamentos": ["tô bem, mãe.", "só tô ouvindo|a faixa 5.", "de novo.", "pela nona vez|hoje."],
      "frase": "Tem saudade que já sabe o caminho do quarto.", "arte": "eclipse", "clima": "chuva", "objeto": "porta_retrato",
      "paleta": {"fundo": "#0d0f18", "fundo2": "#2a1a1c", "texto": "#f3ead8", "tinta": "#e8963c", "detalhe": "#7a3a22", "parede": "#253052", "tapete": "#7c3128", "colcha": "#2f4a7d", "flanela": "#8e2a22"}},
     {"id": "given-to-fly", "titulo": "Given to Fly", "disco": "Yield", "ano": 1998,
