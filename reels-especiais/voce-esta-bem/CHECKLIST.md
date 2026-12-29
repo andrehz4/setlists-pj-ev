@@ -1,0 +1,43 @@
+# Checklist de cada "Bruno, você tá bem?"
+
+O comando `/Users/andrehz/Documents/Githubhz/setlists-pj-ev/reels-especiais/voce-esta-bem/2d/quadro.sh "Música"` confere sozinho os itens com [auto] e para se um falhar.
+
+## Antes: ficha da música em `musicas.json`
+- [ ] `titulo`, `disco`, `ano`, `mesa` e `paleta` da música (cor do quarto, pôster, notebook, caderno)
+- [ ] `clima`: chuva, garoa ou limpo
+- [ ] `cena` da mãe diferente da véspera: porta, perto, ombro, fresta
+- [ ] [auto] `luz`: quarto escuro, porta acesa (0.55 a 0.72)
+- [ ] [auto] `vida`: combinação pensada pelo tema e diferente das vizinhas
+  - `janela`: raio, estrelas, cadente, aviao, nada
+  - `parede`: farol, agua, nuvem, sirene, brasa, nada
+  - `abajur`: respira, falha, vela
+  - `ar`: poeira, plumas, fagulhas, nada
+  - `cafe`: fervendo, fino
+  - `mae`: aflita, desconfiada, cansada, carinhosa
+  - `cao`: [segundos por respiração, força]
+- [ ] [auto] `legenda`: entrada da letra, sobe, escreve, chuva, respira ou treme (o tom vem de `paleta.tinta`)
+- [ ] Áudio da música em `som/musicas-locais.json`
+
+## O que nunca muda
+- [ ] [auto] Frase "Bruno, você tá bem?", mesma voz
+- [ ] [auto] Abertura só com instrumental, voz retirada
+- [ ] [auto] Trecho perto do mais ouvido pelo público
+- [ ] [auto] Corte seco entre 3,6 e 5 s, e o canto entra logo depois
+- [ ] [auto] Letra na tela, no tempo do canto; a última frase fica até o fim
+- [ ] [auto] Tradução pequena, entre parênteses, embaixo de cada frase (`media/letras/pt.json`)
+- [ ] [auto] Bruno imóvel depois do corte
+
+## O que sempre tem vida (o jeito muda, a presença não)
+- [ ] [auto] Mãe pisca e muda de expressão
+- [ ] [auto] Cachorro respira
+- [ ] [auto] Vapor sai do café
+- [ ] [auto] Abajur oscila
+- [ ] [auto] Chuva ou garoa, quando o clima pede
+- [ ] [auto] Efeitos de `janela` e `parede` da ficha
+
+## Olho e ouvido (ninguém confere por nós)
+- [ ] A frase da letra responde mesmo à pergunta da mãe? Senão, `trecho.py <id> 2` (ou 3) e gerar de novo
+- [ ] A letra bate com o canto e não tapa a mãe
+- [ ] Nenhum efeito rouba a cena da cara do Bruno
+- [ ] A música entra no ponto certo, ouvida com fone
+- [ ] Ok do Andre antes de publicar

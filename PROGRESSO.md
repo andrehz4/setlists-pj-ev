@@ -6,9 +6,10 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 
 ## 28/12, noite: quadros em 3D no Blender (historinha de Black e "Bruno, você tá bem?")
 
-**PRÓXIMO PASSO (29/12, 01h20): ok do Andre no Black** (`reels-especiais/voce-esta-bem/saida/bruno-black.mp4`), depois replicar uma música por vez (três juntas travaram o Mac em 28/12).
-Espírito entendido: a letra da música é a resposta do Bruno. Regras e comando único em `reels-especiais/voce-esta-bem/2d/README.md`; módulo novo `reels-especiais/trecho-musica` acha a parte mais ouvida e tira a voz da abertura.
-Given to Fly, Better Man e Wishlist em `saida/` são versões antigas. Risco aberto: música e letra protegidas podem silenciar o reel. Faltam os áudios de Daughter e Indifference. Análise do Carbon em `saida/carbon-original/`, se terminou.
+**PRÓXIMO PASSO (29/12): decidir quando postar o Black** (visual elogiado pelo Andre; falta o ok do som e da data) e gerar as outras, uma por vez: `reels-especiais/voce-esta-bem/2d/quadro.sh "Música"`.
+Prontos no padrão novo: Black (34 s) e Given to Fly (24 s), em `reels-especiais/voce-esta-bem/saida/`. Better Man e Wishlist ali são versões antigas.
+Espírito: a letra é a resposta do Bruno. Regras em `2d/README.md`, checklist em `CHECKLIST.md` (o `conferir.py` barra o que faltar), ficha de animações por música no campo `vida`, módulo `reels-especiais/trecho-musica` acha a parte mais ouvida.
+Risco aberto: música e letra protegidas podem silenciar o reel. Faltam os áudios de Daughter e Indifference. Análise do Carbon em `saida/carbon-original/`, se terminou.
 Molde parado no Flow, movimento por código (pedido dele: "animar na mão"). Como roda, ajustes e o que falta: `reels-especiais/voce-esta-bem/2d/README.md`.
 Aprovado: rosto 1 "brisa" do Bruno. Pedidos dele já feitos: mãe branca, bocona da referência, traço mais fino no ambiente, texto sem balão na luz da porta, expressões da mãe, cachorro respirando, mesa com referências da música.
 Depois: ok do Andre na abertura do Black em 3D e o resto das cenas. Eddie no Hunyuan3D: forma pronta sem cor (`historinha/black/saida/hunyuan/eddie_shape.obj`);

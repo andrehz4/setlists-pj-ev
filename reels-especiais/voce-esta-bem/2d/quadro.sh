@@ -14,7 +14,7 @@ MARCA=$(cat ../musicas.json acabar.py estados.py rosto.py mesa.py janela.py cor.
 if [ -n "$REFAZ" ] || [ "$(cat "$C/marca" 2>/dev/null)" != "$MARCA" ]; then
   passo "imagens da cena"; $PY rosto.py base/2-luz-porta-fechada.jpg $C/r-fechada.png brisa; $PY rosto.py base/4-mae-na-porta.jpg $C/r-brisa.png brisa
   R="$C/r-fechada.png $C/r-brisa.png"; $PY mesa.py "$TIT" $R; $PY janela.py $C/vista.png $R; $PY estados.py $C/r-fechada.png $C/r-brisa.png $C
-  for e in fechada p2 p2_2 mae0 mae2; do $PY acabar.py $C/c-$e.png $C/estados/$e.png "$(echo "$TIT" | tr a-z A-Z)" & done; wait; echo "$MARCA" > "$C/marca"
+  for e in fechada p2 p2_2 mae0 mae2 m_pisca m_olha m_duvida m_suspira; do $PY acabar.py $C/c-$e.png $C/estados/$e.png "$(echo "$TIT" | tr a-z A-Z)" & done; wait; echo "$MARCA" > "$C/marca"
 fi
 passo "video"; $PY animar.py $C/estados $C/mudo.mp4 "$PERG" "$DUR" "$TIT" "$CORTE" "$FALA_S"
 passo "som"; $PY som.py "$ID" "$CORTE" "$DUR" $C/mudo.mp4 ../saida/bruno-$ID.mp4

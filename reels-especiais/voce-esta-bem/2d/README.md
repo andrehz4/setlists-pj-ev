@@ -35,7 +35,8 @@ Falta: áudio de Daughter e Indifference no SSD; ok do Andre nos trechos escolhi
 3. "Bruno, você tá bem?", sempre a mesma frase e voz. Boca aberta e parada. A música só abaixa aqui. Muda a `cena`: porta, perto, ombro, fresta (`cenas.py`).
 4. Corte seco para o Bruno; 0,35 s depois (`RESPIRO`) a voz cantada entra na parte mais ouvida da música.
 5. A letra aparece frase por frase no tempo do canto (`letra.py`, texto de `media/letras/en.json`); a última fica até o fim.
-6. Ninguém pisca nem reage: só a letra se move, e o cachorro respira.
+6. Só o Bruno fica imóvel. Em volta dele sempre há vida, e o jeito muda por música (campo `vida`, `ambiente.py`): mãe, cachorro, vapor do café, abajur, janela, parede, ar.
+   A legenda também muda (`legenda.py`: tom e entrada) e leva a tradução pequena entre parênteses. **Checklist de cada vídeo: `/Users/andrehz/Documents/Githubhz/setlists-pj-ev/reels-especiais/voce-esta-bem/CHECKLIST.md`.**
 7. `luz` escurece o quarto e deixa a porta acesa (Black: 0.6).
 
 Trocar o trecho: `trecho.py <id> 2` usa o segundo da lista e fixa. Letra e áudio ficam em `som/`, fora do git. Uma música por vez: três juntas travaram o Mac.
