@@ -6,10 +6,9 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 
 ## 28/12, noite: quadros em 3D no Blender (historinha de Black e "Bruno, você tá bem?")
 
-**PRÓXIMO PASSO (29/12): decidir quando postar o Black** (visual elogiado pelo Andre; falta o ok do som e da data) e gerar as outras, uma por vez: `reels-especiais/voce-esta-bem/2d/quadro.sh "Música"`.
-Prontos no padrão novo: Black (34 s) e Given to Fly (24 s), em `reels-especiais/voce-esta-bem/saida/`. Better Man e Wishlist ali são versões antigas.
-Espírito: a letra é a resposta do Bruno. Regras em `2d/README.md`, checklist em `CHECKLIST.md` (o `conferir.py` barra o que faltar), ficha de animações por música no campo `vida`, módulo `reels-especiais/trecho-musica` acha a parte mais ouvida.
-Risco aberto: música e letra protegidas podem silenciar o reel. Faltam os áudios de Daughter e Indifference. Análise do Carbon em `saida/carbon-original/`, se terminou.
+**PRÓXIMO PASSO (29/12): fechar o FORMATO do Bruno com o Andre** (ele pediu para esperar). Amostra: `reels-especiais/voce-esta-bem/saida/bruno-rearviewmirror.mp4` + `-capa.jpg`.
+Pronto e DESLIGADO (`BRUNO_DIARIO=0` nas variáveis do GitHub; TriggerAll #072 às 00h dispara e não posta): robô `scripts/publish/bruno/`, `publish-bruno.yml`, 31 posts com data e legenda em `reels-especiais/voce-esta-bem/posts/` (30/12 a 29/01; Rearviewmirror 31/12 e Wishlist 01/01 com fogos, Light Years 06/01, Low Light 25/01).
+Com o ok: `2d/lote.sh` (uns 3 min por vídeo, um por vez), olhar `saida/folhas/`, `2d/subir.sh`, commit, `gh variable set BRUNO_DIARIO --body 1`. Se o começo atrasar, refazer as datas dos posts. Só Instagram. Regras: `2d/README.md` e `CHECKLIST.md`.
 Molde parado no Flow, movimento por código (pedido dele: "animar na mão"). Como roda, ajustes e o que falta: `reels-especiais/voce-esta-bem/2d/README.md`.
 Aprovado: rosto 1 "brisa" do Bruno. Pedidos dele já feitos: mãe branca, bocona da referência, traço mais fino no ambiente, texto sem balão na luz da porta, expressões da mãe, cachorro respirando, mesa com referências da música.
 Depois: ok do Andre na abertura do Black em 3D e o resto das cenas. Eddie no Hunyuan3D: forma pronta sem cor (`historinha/black/saida/hunyuan/eddie_shape.obj`);

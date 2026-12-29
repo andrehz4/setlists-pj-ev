@@ -24,7 +24,7 @@ export class ReelFalhou extends Error {
 // Cria o container, espera ficar pronto e publica. Container que não fica pronto → próximo container (mesmo vídeo).
 // Erro no publish NÃO vira outro container: outro container + falso-erro 2207051 = reel duplicado.
 export async function publishReelComFallback({
-  videoUrl, caption, shareToFeed = true, thumbOffsetMs, userTags, igUserId, accessToken,
+  videoUrl, caption, shareToFeed = true, thumbOffsetMs, coverUrl, userTags, igUserId, accessToken,
   esperasMs = ESPERAS_MS, intervalMs = POLL_ENV, deps = {},
 } = {}) {
   if (!videoUrl) throw new Error("publishReelComFallback: videoUrl obrigatorio");
@@ -36,12 +36,12 @@ export async function publishReelComFallback({
   // Marcação recusada pela API (conta privada, username errado, reel sem suporte): refaz na hora sem marcar.
   const criarContainer = async () => {
     try {
-      return await d.createReelContainer({ ...c, videoUrl, caption, shareToFeed, thumbOffsetMs, ...(marcar && { userTags }) });
+      return await d.createReelContainer({ ...c, videoUrl, caption, shareToFeed, thumbOffsetMs, coverUrl, ...(marcar && { userTags }) });
     } catch (e) {
       if (!marcar || !/user_?tags|tag|username/i.test(e.message)) throw e;
       console.warn(`[reel] marcação recusada (${e.message}); refazendo sem marcar`);
       marcar = false;
-      return d.createReelContainer({ ...c, videoUrl, caption, shareToFeed, thumbOffsetMs });
+      return d.createReelContainer({ ...c, videoUrl, caption, shareToFeed, thumbOffsetMs, coverUrl });
     }
   };
   for (const [i, timeoutMs] of esperasMs.entries()) {

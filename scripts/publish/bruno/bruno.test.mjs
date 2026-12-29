@@ -35,7 +35,7 @@ test("fila real: um post por dia, sem buraco, legenda e vídeo em todos", async 
   const f = await lerFila();
   assert.ok(f.length >= 30);
   f.forEach((p, i) => {
-    assert.ok(p.videoUrl && p.legenda.includes("Bruno, você tá bem?") && !/[—–]/.test(p.legenda), p.id);
+    assert.ok(p.videoUrl && p.capaUrl?.endsWith(".jpg") && p.legenda.includes("Bruno, você tá bem?") && !/[—–]/.test(p.legenda), p.id);
     if (i) assert.equal(Date.parse(p.data) - Date.parse(f[i - 1].data), 864e5, `buraco antes de ${p.id}`);
   });
 });

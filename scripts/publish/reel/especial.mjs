@@ -41,7 +41,7 @@ export async function publicarEspecial(pasta, { dry = false, deps = {} } = {}) {
       pub = await (deps.publicarCarrossel || publicarCarrossel)(doc);
       fbPostId = pub.fbPostId;
     } else {
-      pub = await publicar({ videoUrl: doc.videoUrl, caption: doc.legenda, shareToFeed: true, thumbOffsetMs: doc.thumbOffsetMs ?? 0 });
+      pub = await publicar({ videoUrl: doc.videoUrl, caption: doc.legenda, shareToFeed: true, thumbOffsetMs: doc.thumbOffsetMs ?? 0, ...(doc.capaUrl && { coverUrl: doc.capaUrl }) });
       if (doc.facebook !== false) fbPostId = await espelhar(doc.videoUrl, doc.legenda); // "facebook": false = so Instagram
     }
     doc.publicado = { postId: pub.postId, containerId: pub.containerId, fbPostId: fbPostId || null, em: new Date().toISOString() };

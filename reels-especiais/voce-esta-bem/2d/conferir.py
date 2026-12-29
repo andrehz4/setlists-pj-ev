@@ -14,7 +14,7 @@ def mexe(y0, y1, x0, x1, p=50):  # quanto um pedaco da tela muda em meio segundo
     return float(np.percentile([np.abs(q[i][y0:y1, x0:x1] - q[i - 15][y0:y1, x0:x1]).mean() for i in range(k + 20, len(q) - 8, 3)], p)) if k else 0
 sys.path.insert(0, AQUI); from ambiente import OPCOES; from legenda import ENTRADAS
 v = m.get('vida', {}); fila = json.load(open(AQUI + '/../musicas.json'))['musicas']; pos = [z['id'] for z in fila].index(ide); combo = lambda z: tuple(z.get('vida', {}).get(c) for c in OPCOES) + (z.get('legenda'),)
-VIDA = {'mae viva': (mexe(95, 140, 200, 245), .5), 'cachorro respirando': (mexe(290, 335, 238, 268), .15), 'vapor do cafe': (mexe(392, 430, 158, 188), .3), 'abajur': (mexe(160, 200, 0, 30, 90), .3)}
+VIDA = {'mae viva': (mexe(95, 140, 200, 245), .5), 'cachorro respirando': (mexe(290, 335, 238, 268), .15), 'cachorro abre o olho': (mexe(326, 346, 242, 266, 97), 3), 'vapor do cafe': (mexe(392, 430, 158, 188), .3), 'abajur': (mexe(160, 200, 0, 30, 90), .3)}
 if m.get('clima') != 'limpo': VIDA['chuva na janela'] = (mexe(40, 64, 120, 158), .4)
 if v.get('janela', 'nada') != 'nada': VIDA['janela: ' + v['janela']] = (mexe(26, 62, 118, 160, 98), .4)
 if v.get('parede', 'nada') != 'nada': VIDA['parede: ' + v['parede']] = (mexe(160, 200, 0, 30, 90) if v['parede'] == 'brasa' else mexe(4, 20, 62, 108, 95), .25)

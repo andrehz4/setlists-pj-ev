@@ -39,10 +39,11 @@ export const createStoryContainer = ({ igUserId, accessToken, videoUrl }) =>
 
 // Reel: com legenda, share_to_feed (aparece no grid) e thumb_offset (quadro da capa, em ms).
 // userTags (opcional, contas sem @): marca no vídeo; vídeo não tem posição, só o username (até 20).
-export function createReelContainer({ igUserId, accessToken, videoUrl, caption, shareToFeed = true, thumbOffsetMs, userTags }) {
+export function createReelContainer({ igUserId, accessToken, videoUrl, caption, shareToFeed = true, thumbOffsetMs, coverUrl, userTags }) {
   const form = { media_type: "REELS", video_url: videoUrl, share_to_feed: shareToFeed ? "true" : "false", access_token: accessToken };
   if (caption) form.caption = caption;
-  if (Number.isFinite(thumbOffsetMs) && thumbOffsetMs >= 0) form.thumb_offset = String(Math.round(thumbOffsetMs));
+  if (coverUrl) form.cover_url = coverUrl; // capa em imagem separada (JPEG publico); vale no lugar do thumb_offset
+  else if (Number.isFinite(thumbOffsetMs) && thumbOffsetMs >= 0) form.thumb_offset = String(Math.round(thumbOffsetMs));
   if (userTags?.length) form.user_tags = JSON.stringify(userTags.slice(0, 20).map((username) => ({ username })));
   return criar(igUserId, form, "createReelContainer");
 }

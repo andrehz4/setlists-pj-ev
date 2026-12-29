@@ -14,6 +14,7 @@ O comando `/Users/andrehz/Documents/Githubhz/setlists-pj-ev/reels-especiais/voce
   - `ar`: poeira, plumas, fagulhas, nada
   - `cafe`: fervendo, fino
   - `mae`: aflita, desconfiada, cansada, carinhosa
+  - `cachorro`: assustado, curioso, sonhador, dorminhoco (`gestos.py`)
   - `cao`: [segundos por respiração, força]
 - [ ] [auto] `legenda`: entrada da letra, sobe, escreve, chuva, respira ou treme (o tom vem de `paleta.tinta`)
 - [ ] Áudio da música em `som/musicas-locais.json`
@@ -29,7 +30,7 @@ O comando `/Users/andrehz/Documents/Githubhz/setlists-pj-ev/reels-especiais/voce
 
 ## O que sempre tem vida (o jeito muda, a presença não)
 - [ ] [auto] Mãe pisca e muda de expressão
-- [ ] [auto] Cachorro respira
+- [ ] [auto] Cachorro respira e abre o olho de vez em quando, também no plano de perto
 - [ ] [auto] Vapor sai do café
 - [ ] [auto] Abajur oscila
 - [ ] [auto] Chuva ou garoa, quando o clima pede
@@ -40,4 +41,6 @@ O comando `/Users/andrehz/Documents/Githubhz/setlists-pj-ev/reels-especiais/voce
 - [ ] A letra bate com o canto e não tapa a mãe
 - [ ] Nenhum efeito rouba a cena da cara do Bruno
 - [ ] A música entra no ponto certo, ouvida com fone
+- [ ] Capa: imagem separada (`capa.py`), nunca dentro do vídeo; frase legível, nome da música em cor viva
+- [ ] Data comemorativa no dia? Música, janela (fogos) e legenda combinando
 - [ ] Ok do Andre antes de publicar

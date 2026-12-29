@@ -1,15 +1,15 @@
 """Vida em volta do Bruno, diferente em cada musica (campo "vida" da fila). O Bruno nunca se mexe: tudo aqui e pintado so no fundo.
 janela: raio, estrelas, cadente, aviao, fogos (ano novo), nada (chuva e garoa vem do "clima")   parede: farol, agua, nuvem, sirene, brasa, nada
-abajur: respira, falha, vela   ar: poeira, plumas, fagulhas, confete, nada   cafe: fervendo, fino   mae: aflita, desconfiada, cansada, carinhosa   cao: [segundos por respiracao, forca]"""
+abajur: respira, falha, vela   ar: poeira, plumas, fagulhas, confete, nada   cafe: fervendo, fino   mae: aflita, desconfiada, cansada, carinhosa   cachorro: ver gestos.py   cao: [segundos por respiracao, forca]"""
 import cv2, numpy as np
 from janela import vidros
-OPCOES = {'janela': ('raio', 'estrelas', 'cadente', 'aviao', 'fogos', 'nada'), 'parede': ('farol', 'agua', 'nuvem', 'sirene', 'brasa', 'nada'), 'abajur': ('respira', 'falha', 'vela'), 'ar': ('poeira', 'plumas', 'fagulhas', 'confete', 'nada'), 'cafe': ('fervendo', 'fino'), 'mae': ('aflita', 'desconfiada', 'cansada', 'carinhosa')}
-MAES = {'aflita': ['mae0', 'm_olha', 'm_duvida', 'm_suspira', 'mae0', 'm_olha'], 'desconfiada': ['m_duvida', 'm_olha', 'm_duvida', 'mae0', 'm_olha', 'm_duvida'], 'cansada': ['mae0', 'm_suspira', 'm_olha', 'm_suspira', 'mae0', 'm_duvida'], 'carinhosa': ['m_olha', 'mae0', 'm_olha', 'm_suspira', 'm_olha', 'mae0']}
+OPCOES = {'janela': ('raio', 'estrelas', 'cadente', 'aviao', 'fogos', 'nada'), 'parede': ('farol', 'agua', 'nuvem', 'sirene', 'brasa', 'nada'), 'abajur': ('respira', 'falha', 'vela'), 'ar': ('poeira', 'plumas', 'fagulhas', 'confete', 'nada'), 'cafe': ('fervendo', 'fino'), 'mae': ('aflita', 'desconfiada', 'cansada', 'carinhosa'), 'cachorro': ('assustado', 'curioso', 'sonhador', 'dorminhoco')}
+MAES = {'aflita': ['mae0', 'm_olha', 'm_duvida', 'm_suspira', 'mae0', 'm_olha'], 'desconfiada': ['m_duvida', 'm_olha', 'm_revira', 'mae0', 'm_olha', 'm_duvida'], 'cansada': ['mae0', 'm_suspira', 'm_olha', 'm_suspira', 'mae0', 'm_duvida'], 'carinhosa': ['m_olha', 'mae0', 'm_olha', 'm_suspira', 'm_olha', 'mae0']}
 BRUNO, MAE, ABAJUR = (598, 1362), (800, 640), (46, 688)
 cor = lambda h: np.float32([int(h[i:i + 2], 16) for i in (5, 3, 1)])
 class Ambiente:
     def __init__(s, mus):
-        s.v = {'janela': 'nada', 'parede': 'nada', 'abajur': 'respira', 'ar': 'nada', 'cafe': 'fino', 'mae': 'aflita', 'cao': [3.4, 1], **mus.get('vida', {})}; s.sem = sum(map(ord, mus.get('id', 'x'))); r = np.random.default_rng(s.sem); s.r = r.random((40, 5)); p = mus.get('paleta', {}); s.tinta, s.det = cor(p.get('tinta', '#cfe6f2')), cor(p.get('detalhe', '#7a3a22'))
+        s.v = {'janela': 'nada', 'parede': 'nada', 'abajur': 'respira', 'ar': 'nada', 'cafe': 'fino', 'mae': 'aflita', 'cachorro': 'curioso', 'cao': [3.4, 1], **mus.get('vida', {})}; s.sem = sum(map(ord, mus.get('id', 'x'))); r = np.random.default_rng(s.sem); s.r = r.random((40, 5)); p = mus.get('paleta', {}); s.tinta, s.det = cor(p.get('tinta', '#cfe6f2')), cor(p.get('detalhe', '#7a3a22'))
         s.quando = [1.1 + r.random()]  # instantes dos sustos: raio, farol, estrela cadente
         while s.quando[-1] < 60: s.quando.append(s.quando[-1] + 4.5 + 3.5 * r.random())
         s.rosto = [(0, 'mae0')]; t = 1.2 + r.random()

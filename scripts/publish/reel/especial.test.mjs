@@ -61,3 +61,12 @@ test("facebook: false publica só no Instagram", async () => {
     assert.equal(p.ler().publicado.fbPostId, null);
   } finally { p.limpar(); }
 });
+
+test("capaUrl vai para o Instagram como cover_url", async () => {
+  const p = pastaTeste({ videoUrl: "https://x/v.mp4", legenda: "oi", capaUrl: "https://x/c.jpg" });
+  try {
+    let args;
+    await publicarEspecial(p.nome, { deps: { ...deps([]), publishReelComFallback: async (a) => { args = a; return { postId: "P", containerId: "C" }; } } });
+    assert.equal(args.coverUrl, "https://x/c.jpg");
+  } finally { p.limpar(); }
+});
