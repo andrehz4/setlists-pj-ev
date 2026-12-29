@@ -1,8 +1,9 @@
-// Voz da mae (ElevenLabs). Listar: node voz-mae.mjs --listar | Gerar: node voz-mae.mjs <id-musica> <voice_id> "<fala>" [sufixo]
+// Voz da mae (ElevenLabs). Aprovada pelo Andre em 28/12/2026: Dani, carioca (MAE). Usar sempre a mesma.
+// Gerar: node voz-mae.mjs <id-musica> mae "[worried] <fala>" [sufixo] | Listar outras: node voz-mae.mjs --listar
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { MODELO } from '../../../scripts/publish/narracao/elevenlabs.mjs';
 const h = { 'xi-api-key': readFileSync('/Users/andrehz/.elevenlabs-key-reserva3', 'utf8').trim(), 'Content-Type': 'application/json' }, api = 'https://api.elevenlabs.io/v1';
-const [id, voz, fala, suf = ''] = process.argv.slice(2);
+const MAE = 'PznTnBc8X6pvixs9UkQm', [id, quem, fala, suf = ''] = process.argv.slice(2), voz = quem === 'mae' ? MAE : quem;
 if (id === '--listar') {
   const r = await (await fetch(`${api}/shared-voices?language=pt&gender=female&age=middle_aged&page_size=40&sort=usage_character_count_1y`, { headers: h })).json();
   for (const v of r.voices ?? []) if (/brazil/i.test(v.accent ?? '') || /pt-BR/i.test(v.locale ?? '')) console.log(v.voice_id, '|', v.name, '|', v.descriptive, '|', v.use_case, '|', (v.description ?? '').slice(0, 110));

@@ -6,7 +6,7 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 
 ## 28/12, noite: quadros em 3D no Blender (historinha de Black e "Bruno, você tá bem?")
 
-**PRÓXIMO PASSO: Andre escolher a voz da mãe** entre `reels-especiais/voce-esta-bem/saida/bruno-voz1.mp4`, `-voz2`, `-voz3` (14 s, com pensamentos na tela, rosto grande e fita velha). Depois: cor e pôster por música, janela com chuva, HyperFrames.
+**PRÓXIMO PASSO: janela com chuva no quarto** (afastar da referência) e, depois, cor do quarto e pôster por música (testar com Given to Fly). Vídeo de Black pronto, voz 3 aprovada: `reels-especiais/voce-esta-bem/saida/bruno-black.mp4` (14 s). Falta o Andre dizer em que trecho da música começa, para o corte cair na batida. HyperFrames por último.
 Molde parado no Flow, movimento por código (pedido dele: "animar na mão"). Como roda, ajustes e o que falta: `reels-especiais/voce-esta-bem/2d/README.md`.
 Aprovado: rosto 1 "brisa" do Bruno. Pedidos dele já feitos: mãe branca, bocona da referência, traço mais fino no ambiente, texto sem balão na luz da porta, expressões da mãe, cachorro respirando, mesa com referências da música.
 Depois: ok do Andre na abertura do Black em 3D e o resto das cenas. Eddie no Hunyuan3D: forma pronta sem cor (`historinha/black/saida/hunyuan/eddie_shape.obj`);
