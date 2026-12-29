@@ -10,6 +10,7 @@ from janela import Chuva
 from cenas import CENAS, texto
 from ambiente import BRUNO as CANECA, Ambiente
 from gestos import Gestos
+from moldura import emoldura
 pasta, sai, perg, dur = sys.argv[1], sys.argv[2], sys.argv[3].split('|'), float(sys.argv[4]); FPS, W, H = 30, 1080, 1920
 E = {n: cv2.imread(f'{pasta}/{n}.png') for n in ('fechada', 'p2', 'p2_2', 'mae0', 'mae2', 'm_pisca', 'm_olha', 'm_duvida', 'm_suspira', 'm_revira')}; K = E['fechada'].shape[1] / 1000
 Y, X = np.mgrid[0:H, 0:W].astype('float32'); gau = lambda cx, cy, sx, sy, gx, gy: np.exp(-((gx - cx) / sx) ** 2 - ((gy - cy) / sy) ** 2)
@@ -56,8 +57,7 @@ def apaga(im, nome, luz):  # quarto escuro, so a porta aberta brilha; luz 1 = co
     pele = ((f[..., 2] > 150) & (f[..., 2] > f[..., 0] + 25) & (f[..., 1] > 95)).astype('float32'); pele[:round(720 * K)] = 0; m = np.maximum(m, .7 * cv2.GaussianBlur(pele, (0, 0), 2))  # a pele do Bruno nao fica cinza
     return np.clip(f * (luz + (1 - luz) * m[..., None]), 0, 255).astype('uint8')
 E = {n: apaga(i, n, mus.get('luz', 1)) for n, i in E.items()}
-QUA = None
-if os.environ.get('POSTER_VIVO'): from poster_vivo import CAIXA as CP, Poster; QUA = Poster(mus, K, E, mus.get('luz', 1))
+emoldura(E, cv2.imread(f'{pasta}/arte.png'), mus, K)
 NOME = mus.get('cena', 'porta'); CENA = CENAS[NOME]; TX = texto(CENA) if CENA else BAL; FRESTA = NOME == 'fresta'; VIRA = 1.72 + P + D
 if FRESTA: ABRE = [(1.2 + D, 'p2')]  # a porta ja aparece aberta, de um quadro para o outro
 PT = [(f['ini'], f['fim'], frase(f['texto'], tom(mus), f.get('pt', ''))) for f in LETRA]; MASC = frente(*E['mae0'].shape[:2])
@@ -72,7 +72,6 @@ for n in range(round(dur * FPS)):
     if t < CORTE:
         if t >= FALA[0]: est = 'mae2'  # boca aberta e parada
         if FRESTA and t >= ABRE[0][0]: est = 'p2_2' if est == 'mae2' else 'p2'
-        if QUA: QUA.poe(E[est], t)
         g = CHU.poe(E[est], t); o = GES.poe(E[est], t); rec = CENA['rec'] if CENA and t >= VIRA else (0, 0, 1000); z = rec[2] * 1; q = vista(E[est], rec[0] + (rec[2] - z) / 2, rec[1] + (rec[2] - z) * .6, z, t); GES.tira(E[est], o); CHU.tira(E[est], g)
         if rec[2] < 1000: q = np.clip(q * 1.7 - cv2.GaussianBlur(q, (0, 0), 2.2) * .7, 0, 255)  # firma o traco ampliado
         px, py = rec[0] + (rec[2] - z) / 2, rec[1] + (rec[2] - z) * .6; AMB.pinta(q, t, px, py, z, so_bruno(px, py, z), t >= ABRE[0][0] and not FRESTA)
@@ -81,11 +80,11 @@ for n in range(round(dur * FPS)):
     else:
         u = t - CORTE; est = 'mae0'
         ti, me = AMB.mae(u); dt = u - ti; pulo = 0 if me == 'm_pisca' else 3.2 * np.exp(-dt * 6) * np.sin(dt * 19)
-        z = 940; x0, y0 = 500 - z / 2, 890 - z * 8 / 9; fu = fundo(est, me); QUA and QUA.poe(fu, t); g = CHU.poe(fu, t); o = GES.poe(fu, t)
+        z = 940; x0, y0 = 500 - z / 2, 890 - z * 8 / 9; fu = fundo(est, me); g = CHU.poe(fu, t); o = GES.poe(fu, t)
         if not PRONTO:  # Bruno e quarto: desenha uma vez
             im = junta(est, est); zb = 590; x, y = 530 - zb * .5, 880 - zb * .8; fr, m = vista(im, x, y, zb, 0, parado=1), vista(MASC, x, y, zb, 0, parado=1).clip(0, 1)  # Bruno maior que o fundo
             tela = lambda a, b, c, d: (slice(max(0, int((b - y0) * W / z)), int((d - y0) * W / z)), slice(max(0, int((a - x0) * W / z)), min(W, int((c - x0) * W / z)))); v = CHU.q
-            PRONTO.update(luz=(1 - .42 * cv2.GaussianBlur(m, (0, 0), 16)) * (1 - m), bru=fr * m, m=m, vivos=[tela(700, 240, 970, 1262)] + ([tela(*CP)] if QUA else []) + ([tela(v[0][0] / K - 4, v[0][1] / K - 4, v[3][2] / K + 4, v[3][3] / K + 4)] if CHU.on else [])); PRONTO['q'] = vista(fu, x0, y0, z, t) * PRONTO['luz'] + PRONTO['bru']
+            PRONTO.update(luz=(1 - .42 * cv2.GaussianBlur(m, (0, 0), 16)) * (1 - m), bru=fr * m, m=m, vivos=[tela(700, 240, 970, 1262)] + ([tela(v[0][0] / K - 4, v[0][1] / K - 4, v[3][2] / K + 4, v[3][3] / K + 4)] if CHU.on else [])); PRONTO['q'] = vista(fu, x0, y0, z, t) * PRONTO['luz'] + PRONTO['bru']
         q = PRONTO['q'].copy()
         for r in PRONTO['vivos']: q[r] = vista(fu, x0, y0, z, t, pulo, r) * PRONTO['luz'][r] + PRONTO['bru'][r]  # mae, cachorro e chuva
         GES.tira(fu, o); CHU.tira(fu, g); AMB.pinta(q, t, x0, y0, z, PRONTO['m'], True, ((CANECA[0] - 235) * W / 590, (CANECA[1] - 408) * W / 590, W / 590 * .85)); q *= LIN

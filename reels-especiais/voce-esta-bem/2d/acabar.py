@@ -35,6 +35,7 @@ def poster(w, h):  # arte nossa: eclipse sobre o mar, com uma arvore sozinha
 a = np.asarray(im).astype(float)
 x0, y0, x1, y1 = [round(v * k) for v in (41, 107, 416, 641)]
 rec = a[y0:y1, x0:x1].copy(); arte = np.asarray(Image.open(os.environ['POSTER']).convert('RGB').resize((x1 - x0, y1 - y0), Image.LANCZOS)).astype(float) if os.environ.get('POSTER') else poster(x1 - x0, y1 - y0); base = np.median(rec[120:300, 60:300].reshape(-1, 3), 0)
+if os.path.basename(sys.argv[2]) == 'fechada.png': Image.fromarray(arte.clip(0, 255).astype('uint8')).save(os.path.dirname(sys.argv[2]) + '/arte.png')  # para a moldura.py
 R, G, B = rec[..., 0], rec[..., 1], rec[..., 2]
 fita = (np.minimum(np.minimum(R, G), B) > 135) & (np.abs(R - B) < 45) & (np.abs(R - G) < 40)
 yy, xx = np.mgrid[0:rec.shape[0], 0:rec.shape[1]]; canto = (np.minimum(xx, rec.shape[1] - xx) < 48 * e) & (np.minimum(yy, rec.shape[0] - yy) < 52 * e)
