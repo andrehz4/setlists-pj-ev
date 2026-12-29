@@ -20,6 +20,15 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
   Refazer tudo, nesta ordem: `./py malha.py`, `pescoco.py`, `corposdf.py`, `pecas.py`, `exporta.py`, `(cd .. && cabeca-nova/py fios.py)`, `vento2.py .45 8 1.6 sim5.npz`, `monta.py` pela fila, `./filme7.sh` (12 min). Prova rápida em 12 vistas: `./prova.sh 480 0,1,2 prova.jpg`. Versão anterior em `antes-acertos/`.
   **Depois:** ligar cabeça e cabelo em fios ao corpo, completar os 52 movimentos (ARKit), 15 bocas, dedos separados, giro do antebraço, roupa. Por fim o kit em `/Users/andrehz/Documents/Githubhz/estudio-animacao`.
 
+## 29/12, noite: Meshy, movimentos do Eddie e arte da banda de hoje
+
+- **Meshy** (conta do Andre): Eddie com cabelo gerado e com esqueleto (sem dedos nem rosto). Comparação em `eddie-tpose/meshy/nosso-x-meshy.jpg`. Direção que o Andre gostou: corpo e cabelo de lá, **cabeça nossa** com mais textura. Cabelo duro que balança: preferência dele, fecha ao ver em movimento.
+- **Baixar é pago.** Pro R$ 64,74 no 1º mês, depois R$ 107,90 (1.000 créditos). Andre ainda não assinou; pagamento é só com ele. Não publicar na comunidade (deixa o modelo público).
+- **Vídeo para Motion FUNCIONOU:** 5 s do Pinkpop 1992 (1261,3 s do arquivo no SSD) viraram movimento no Eddie, 25 créditos, cerca de 1 min; saldo 271. Corte em `eddie-tpose/movimentos/pulo-pinkpop-1992.mp4`, folha em `eddie-tpose/meshy/pulo-eddie.jpg`.
+  Outros planos bons: Drop in the Park 1992 em 1512 e 1540 s (pendurado na estrutura). O trecho precisa ter só ele no quadro.
+- **Banda de hoje** (Jeff, Stone, Eddie, Mike, Boom) em T-pose no Flow, Nano Banana 3, 0 crédito: `eddie-tpose/meshy/banda-hoje.jpg` (captura; os 2K estão no projeto do Flow de 28/12). Só o Mike usou o Eddie de frente como guia; nos outros entrou o de costas, conferir a miniatura antes de gerar.
+- **Espera do Andre:** ok do `eddie-5s-acertos.mp4`, estilo da banda, assinar ou não, quem fica na bateria. **Depois:** costas de cada um, Meshy, banda de 1992.
+
 ## 28/12, noite: quadros em 3D no Blender (historinha de Black e "Bruno, você tá bem?")
 
 **"Bruno, você tá bem?" NO AR (ligado em 29/12, 04h):** `BRUNO_DIARIO=1`. O TriggerAll #072 dispara à meia-noite, o GitHub posta (`scripts/publish/bruno/`, só Instagram), reservas no cron. 31 posts de 30/12 (Black) a 29/01 (Release), vídeos e capas no R2 conferidos por md5.
