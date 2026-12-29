@@ -26,9 +26,16 @@ corte entre 3,3 e 3,9 s, logo depois da fala, com a música cheia; dali em diant
 
 Falta: áudio de Daughter e Indifference no SSD; ok do Andre nos trechos escolhidos. Risco: música embutida pode ser silenciada pelo Instagram; por isso existe a versão sem música.
 
-## Padrão do Black (29/12/2026, medido no original)
-- Frase fixa e voz única (`som/mae.mp3`). A cada música muda a `cena` da mãe: porta, perto, ombro ou fresta (`cenas.py`).
-- A mãe aparece em 1,2 s, fica muda 0,65 s a mais e pergunta em 2,5 s (`P` em `animar.py` e `som.py`, sempre iguais).
-- `luz` na fila escurece o quarto e deixa só a porta acesa (Black: 0.6; sem o campo, fica como está).
-- Bruno não responde. `PENSAMENTOS=1` religa os textos.
-- Gerar UMA música por vez: três juntas travaram o Mac.
+## PADRÃO DO QUADRO (29/12/2026, medido no original segundo a segundo). Vale sobre o que estiver acima.
+**Espírito: a mãe pergunta se ele está bem, ele não diz nada, e a letra da música responde.**
+`/Users/andrehz/Documents/Githubhz/setlists-pj-ev/reels-especiais/voce-esta-bem/2d/quadro.sh "Black"` faz tudo e para se `conferir.py` achar regra quebrada.
+
+1. Abertura: só instrumental, alto, com a voz retirada (`trecho.py`, módulo `reels-especiais/trecho-musica`).
+2. 1,2 s: a porta já aparece aberta, sem animação. A mãe olha muda até 2,5 s (`P` em `animar.py` e `som.py`, sempre iguais).
+3. "Bruno, você tá bem?", sempre a mesma frase e voz. Boca aberta e parada. A música só abaixa aqui. Muda a `cena`: porta, perto, ombro, fresta (`cenas.py`).
+4. Corte seco para o Bruno; 0,35 s depois (`RESPIRO`) a voz cantada entra na parte mais ouvida da música.
+5. A letra aparece frase por frase no tempo do canto (`letra.py`, texto de `media/letras/en.json`); a última fica até o fim.
+6. Ninguém pisca nem reage: só a letra se move, e o cachorro respira.
+7. `luz` escurece o quarto e deixa a porta acesa (Black: 0.6).
+
+Trocar o trecho: `trecho.py <id> 2` usa o segundo da lista e fixa. Letra e áudio ficam em `som/`, fora do git. Uma música por vez: três juntas travaram o Mac.

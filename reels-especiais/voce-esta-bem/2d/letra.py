@@ -1,0 +1,41 @@
+"""A letra e a resposta do Bruno: frase por frase, no tempo do canto. O texto vem de media/letras/en.json; o tempo, da voz isolada.
+Uso: python letra.py <id> <segundos depois da entrada da voz>  ->  ../som/letra/<id>.json (fora do git: letra tem direito autoral)."""
+import difflib, json, os, re, subprocess, sys
+import numpy as np, mlx_whisper
+AQUI = os.path.dirname(os.path.abspath(__file__)); SOM = AQUI + '/../som'; SR = 16000; ide, dur = sys.argv[1], float(sys.argv[2])
+mus = next(m for m in json.load(open(AQUI + '/../musicas.json'))['musicas'] if m['id'] == ide); loc = json.load(open(SOM + '/musicas-locais.json'))[ide]; mom = loc['momento']
+site = {k.lower(): v for k, v in json.load(open(AQUI + '/../../../media/letras/en.json')).items()}[mus['titulo'].lower()]; site = '\n'.join(site) if isinstance(site, list) else site
+lim = lambda z: re.sub(r"[^a-z0-9]", '', z.lower()); pal = [(p, n) for n, l in enumerate(site.split('\n')) for p in l.split() if lim(p)]
+x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(max(0, mom - loc['inicio'] - .3)), '-t', str(dur + .3), '-i', loc['voz'], '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
+r = mlx_whisper.transcribe(x, path_or_hf_repo='mlx-community/whisper-large-v3-turbo', word_timestamps=True, language='en', condition_on_previous_text=False, temperature=0, initial_prompt=site[:600])
+w = [(z['word'].strip(), float(z['start']) - .3, float(z['end']) - .3) for s in r['segments'] for z in s['words'] if lim(z['word'])]
+par = {}  # palavra ouvida -> palavra do site
+for a, b, n in difflib.SequenceMatcher(None, [lim(p[0]) for p in w], [lim(p[0]) for p in pal], autojunk=False).get_matching_blocks():
+    for k in range(n): par[a + k] = b + k
+if len(par) < 4: sys.exit(f'{ide}: a voz do trecho nao bate com a letra do site; escolha outro trecho (trecho.py {ide} 2)')
+corta = lambda k: k < 0 or k + 1 >= len(pal) or pal[k][1] != pal[k + 1][1] or pal[k][0][-1] in ',.;:?!'  # fim de verso ou virgula
+j0, j1 = min(par.values()), max(par.values())
+while not corta(j0 - 1) and min(par.values()) - j0 < 3: j0 -= 1
+while not corta(j1) and j1 - max(par.values()) < 4: j1 += 1
+sabe = sorted((b, w[a][1], w[a][2]) for a, b in par.items()); T = lambda q, c: float(np.interp(q, [z[0] for z in sabe], [z[c] for z in sabe])); FRACA = set('a an the i im to of in and or but be is my your youll ill on at for with that it cant'.split())
+def parte(a, b):  # frase comprida: corta na maior pausa do canto, sem deixar palavra fraca no fim
+    if len(' '.join(p[0] for p in pal[a:b + 1])) <= 30 or b - a < 3: return [(a, b)]
+    k = max(range(a + 1, b - 1), key=lambda k: T(k + 1, 1) - T(k, 1) - (1.5 if lim(pal[k][0]) in FRACA else 0) - .12 * abs(k - (a + b) / 2)); return parte(a, k) + parte(k + 1, b)
+fr, a = [], j0
+for k in range(j0, j1 + 1):
+    if corta(k) or k == j1: fr += [{'ini': T(x0, 1), 'fim': T(x1, 2), 'p': [p[0] for p in pal[x0:x1 + 1]]} for x0, x1 in parte(a, k)]; a = k + 1
+jun = []  # pedaco de uma palavra curta que passa rapido se junta ao anterior
+for f in fr:
+    if jun and f['ini'] - jun[-1]['ini'] < 1.3 and len(' '.join(jun[-1]['p'] + f['p'])) <= 30: jun[-1]['p'] += f['p']; jun[-1]['fim'] = f['fim']
+    else: jun.append(f)
+fr = jun
+def quebra(p):  # uma ou duas linhas equilibradas
+    t = ' '.join(p).strip(' ,.;:-')
+    if len(t) <= 15 or len(p) < 2: return t
+    k = min(range(1, len(p)), key=lambda k: abs(len(' '.join(p[:k])) - len(' '.join(p[k:])))); return (' '.join(p[:k]) + '|' + ' '.join(p[k:])).strip(' ,.;:-')
+niv = np.array([np.sqrt((x[k:k + 800] ** 2).mean()) for k in range(0, len(x) - 800, 800)]); lig = niv > niv.max() * .08  # o Whisper adianta o comeco: vale onde a voz soa
+def soa(t):
+    k = max(0, int((t + .3) * 20)); s = np.where(lig[k:k + 50])[0]; return t if not len(s) else max(t, (k + s[0]) / 20 - .3)
+for f in fr: f['ini'] = float(min(soa(f['ini']), f['fim']))
+fr = [{'ini': round(max(0, f['ini']), 2), 'fim': round(f['fim'], 2), 'texto': quebra(f['p'])} for f in fr]; os.makedirs(SOM + '/letra', exist_ok=True); json.dump(fr, open(f'{SOM}/letra/{ide}.json', 'w'), ensure_ascii=False, indent=1)
+print(ide, len(fr), 'frases;', f'{100 * len(par) / max(1, len(w)):.0f}% das palavras batem com o site; inicios', [f['ini'] for f in fr])
