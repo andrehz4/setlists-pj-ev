@@ -10,7 +10,9 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 - Cabelo em fios com física em teste: `fios.py` (gera), `vento.py 1.6 8 2 sim.npz` (simula), `filmefios.py` (renderiza); clipe `cabelo-teste.mp4` mandado ao Andre.
   **Espera dele:** se o estilo combina. Falta: ponta menos seca, risca mais solta, brilho, alguns trancos de ponta, ligar ao corpo.
 - Decisão do Andre: a base é NOSSA; modelo pronto só para estudo (MakeHuman/MPFB, formas CC0), e nunca referência inferior.
-- **Próximo:** cabeça nova com malha em voltas nos olhos e na boca, olhos, dentes e língua de verdade; depois os 52 movimentos (lista ARKit), 15 bocas, dedos separados, giro do antebraço, roupa. Por fim o kit em `/Users/andrehz/Documents/Githubhz/estudio-animacao`.
+- **Cabeça nova (29/12, fim da tarde), pasta `cabeca-nova/` dentro de eddie-tpose:** malha única e fechada (32 mil pontos, voltas nos olhos e na boca, conferida com `diag.py`: só as 2 aberturas dos olhos), pálpebra com espessura, globos, 24 dentes, gengiva, língua e textura única `pele.jpg` + `pele-fechado.jpg`. Movimentos prontos em `poses.py`: piscar, mandíbula, sorriso, tristeza, sobrancelhas, bico, funil, olhar.
+  Ordem: `./py superficie.py`, `malha.py`, `pecas.py` e `textura.py`, `t3.py` (prova sem Blender, `t3.jpg`), `exporta.py`, e `../fila.sh 3000 blender -b --factory-startup -P monta.py` (gera `cabeca-nova.blend` e `n00..n07.png`). A fila do Blender é dividida com a sessão do Terra Gentil: nunca furar.
+- **Próximo:** rodar de novo `textura.py`, `t3.py`, `exporta.py` e `monta.py` (último ajuste de queixo e sobrancelha escrito em 29/12 e ainda NÃO rodado), conferir e mostrar ao Andre. Depois: orelhas (a boa está em `cranio.npz`, x>0.095, espelhar), cílios, ligar cabeça e cabelo em fios ao corpo, completar os 52 movimentos (ARKit), 15 bocas, dedos separados, giro do antebraço, roupa. Por fim o kit em `/Users/andrehz/Documents/Githubhz/estudio-animacao`.
 
 ## 28/12, noite: quadros em 3D no Blender (historinha de Black e "Bruno, você tá bem?")
 
