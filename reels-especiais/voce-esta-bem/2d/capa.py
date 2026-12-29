@@ -1,5 +1,5 @@
 """Capa do Reel em planos separados (efeito de profundidade): quarto desfocado, letras gigantes, Bruno de perto cobrindo um pedaco delas e o nome da musica na frente.
-E uma IMAGEM a parte, enviada como capa ao Instagram: nunca aparece dentro do video. Tudo dentro do recorte 3:4 da grade (y 240 a 1680). Ideia do instagram-terragentil/reel-colecao (capa.py e paralaxe.py), refeita para o desenho."""
+E uma IMAGEM a parte, enviada como capa ao Instagram. O video NAO abre com ela: comeca direto na cena (Andre, 29/12: quebra a surpresa). Tudo dentro do recorte 3:4 da grade (y 240 a 1680). Ideia do instagram-terragentil/reel-colecao (capa.py e paralaxe.py), refeita para o desenho."""
 import colorsys, os
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont

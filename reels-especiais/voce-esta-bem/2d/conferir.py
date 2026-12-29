@@ -1,6 +1,7 @@
 """Trava do padrao: reprova o video que fugir das regras medidas no original. Uso: python conferir.py <id> <video.mp4>"""
 import json, os, sys
 import cv2, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 AQUI = os.path.dirname(os.path.abspath(__file__)); ide, vid = sys.argv[1:3]; m = next(z for z in json.load(open(AQUI + '/../musicas.json'))['musicas'] if z['id'] == ide)
 loc = json.load(open(AQUI + '/../som/musicas-locais.json')).get(ide, {}); lt = f'{AQUI}/../som/letra/{ide}.json'; letra = json.load(open(lt)) if os.path.exists(lt) else []
 c = cv2.VideoCapture(vid); fps = c.get(5); q = []

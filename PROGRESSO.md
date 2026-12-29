@@ -6,7 +6,7 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 
 ## 28/12, noite: quadros em 3D no Blender (historinha de Black e "Bruno, você tá bem?")
 
-**PRÓXIMO PASSO (29/12): fechar o FORMATO do Bruno com o Andre** (ele pediu para esperar). Amostra: `reels-especiais/voce-esta-bem/saida/bruno-rearviewmirror.mp4` + `-capa.jpg`.
+**PRÓXIMO PASSO (29/12): fechar o FORMATO do Bruno com o Andre** (ele pediu para esperar). Decidido: SEM animação de abertura (capa só como imagem, nome da música em cor viva). Em teste: pôster com moldura e paralaxe (`2d/poster_vivo.py`, ligado só com `POSTER_VIVO=1`; falta arrumar o abajur e fiapos nos cantos), amostra `reels-especiais/voce-esta-bem/saida/teste-poster-paralaxe.mp4`. O `bruno-rearviewmirror.mp4` em `saida/` ainda tem a abertura antiga: gerar de novo.
 Pronto e DESLIGADO (`BRUNO_DIARIO=0` nas variáveis do GitHub; TriggerAll #072 às 00h dispara e não posta): robô `scripts/publish/bruno/`, `publish-bruno.yml`, 31 posts com data e legenda em `reels-especiais/voce-esta-bem/posts/` (30/12 a 29/01; Rearviewmirror 31/12 e Wishlist 01/01 com fogos, Light Years 06/01, Low Light 25/01).
 Com o ok: `2d/lote.sh` (uns 3 min por vídeo, um por vez), olhar `saida/folhas/`, `2d/subir.sh`, commit, `gh variable set BRUNO_DIARIO --body 1`. Se o começo atrasar, refazer as datas dos posts. Só Instagram. Regras: `2d/README.md` e `CHECKLIST.md`.
 Molde parado no Flow, movimento por código (pedido dele: "animar na mão"). Como roda, ajustes e o que falta: `reels-especiais/voce-esta-bem/2d/README.md`.
