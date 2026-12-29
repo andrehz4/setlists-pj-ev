@@ -25,6 +25,8 @@ O comando `/Users/andrehz/Documents/Githubhz/setlists-pj-ev/reels-especiais/voce
 - [ ] [auto] Trecho perto do mais ouvido pelo público
 - [ ] [auto] Corte seco entre 3,6 e 5 s, e o canto entra logo depois
 - [ ] [auto] Letra na tela, no tempo do canto; a última frase fica até o fim
+- [ ] [auto] Letra em ritmo de canto (mais de 0,45 s entre frases)
+- [ ] Música nova: `2d/letras.sh <id>`, ler frase por frase e gravar a versão revisada em `som/letra-fixa/<id>.json`; cada frase com a tradução só do pedaço cantado
 - [ ] [auto] Tradução pequena, entre parênteses, embaixo de cada frase (`media/letras/pt.json`)
 - [ ] [auto] Bruno imóvel depois do corte
 
