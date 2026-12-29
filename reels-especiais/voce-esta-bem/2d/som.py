@@ -8,8 +8,10 @@ import numpy as np
 sys.path.insert(0, '/Users/andrehz/Documents/Githubhz/estudio-animacao/reels-3d/formatos/esta-bem')
 from som import SR, ambiente, ler, norma, porta
 aqui = os.path.dirname(os.path.abspath(__file__))
+VOZES = {'aflita': 'aflita', 'carinhosa': 'carinhosa', 'desconfiada': 'preocupada', 'cansada': 'preocupada'}  # humor da mae na ficha -> interpretacao (a mesma Dani; as tres aprovadas em 29/12/2026)
+def voz_da_mae(ide): m = next(z for z in json.load(open(aqui + '/../musicas.json'))['musicas'] if z['id'] == ide); return f"{aqui}/../som/mae-v-{VOZES[m.get('vida', {}).get('mae', 'aflita')]}.mp3"
 def fala(ide):  # apara o silencio; frase comprida anda ate 15% mais rapido, sem mudar o tom
-    p = os.environ.get('MAE') or f'{aqui}/../som/mae.mp3'; v = ler(p); a = np.abs(v) > np.abs(v).max() * .04; v = v[np.argmax(a):len(v) - np.argmax(a[::-1])]; tp = min(1.15, max(1, len(v) / SR / 1.8))
+    p = os.environ.get('MAE') or voz_da_mae(ide); v = ler(p); a = np.abs(v) > np.abs(v).max() * .04; v = v[np.argmax(a):len(v) - np.argmax(a[::-1])]; tp = min(1.15, max(1, len(v) / SR / 1.8))
     if tp > 1.01: v = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={tp}', '-f', 'f32le', '-'], input=v.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32).astype(float)
     return np.pad(v, (0, max(0, int(float(os.environ.get('FALA_MIN', 0)) * SR) - len(v))))  # FALA_MIN: comparar vozes no mesmo video
 if sys.argv[1] == '--fala': print(f'{len(fala(sys.argv[2])) / SR:.2f}'); sys.exit()

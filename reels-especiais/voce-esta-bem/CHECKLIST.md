@@ -20,7 +20,7 @@ O comando `/Users/andrehz/Documents/Githubhz/setlists-pj-ev/reels-especiais/voce
 - [ ] Áudio da música em `som/musicas-locais.json`
 
 ## O que nunca muda
-- [ ] [auto] Frase "Bruno, você tá bem?", mesma voz
+- [ ] [auto] Frase "Bruno, você tá bem?", sempre a Dani; a emoção (preocupada, carinhosa, aflita) segue o humor `mae` da ficha
 - [ ] [auto] Abertura só com instrumental, voz retirada
 - [ ] [auto] Trecho perto do mais ouvido pelo público
 - [ ] [auto] Corte seco entre 3,6 e 5 s, e o canto entra logo depois
