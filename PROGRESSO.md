@@ -4,6 +4,14 @@ Regra: este arquivo guarda o **estado agora** e as últimas ~2 semanas (teto de 
 `scripts/docs/docs.test.mjs`). Sessões mais antigas vão pra `docs/progresso/AAAA-MM.md`. Ao fechar sessão:
 atualizar "Estado agora", escrever a sessão no topo e mover o que passar do teto pro arquivo do mês.
 
+## 29/12, tarde: Eddie 3D articulado (foco do Andre: personagem perfeito antes de qualquer história)
+
+- Tudo em `reels-especiais/historinha/black/saida/eddie-tpose/` (fora do git). Modelo novo em T-pose, 28 ossos com nomes Mixamo; filme de 15 s do corpo pronto (`eddie-tpose.mp4`), cabelo ainda antigo.
+- Cabelo em fios com física em teste: `fios.py` (gera), `vento.py 1.6 8 2 sim.npz` (simula), `filmefios.py` (renderiza); clipe `cabelo-teste.mp4` mandado ao Andre.
+  **Espera dele:** se o estilo combina. Falta: ponta menos seca, risca mais solta, brilho, alguns trancos de ponta, ligar ao corpo.
+- Decisão do Andre: a base é NOSSA; modelo pronto só para estudo (MakeHuman/MPFB, formas CC0), e nunca referência inferior.
+- **Próximo:** cabeça nova com malha em voltas nos olhos e na boca, olhos, dentes e língua de verdade; depois os 52 movimentos (lista ARKit), 15 bocas, dedos separados, giro do antebraço, roupa. Por fim o kit em `/Users/andrehz/Documents/Githubhz/estudio-animacao`.
+
 ## 28/12, noite: quadros em 3D no Blender (historinha de Black e "Bruno, você tá bem?")
 
 **"Bruno, você tá bem?" NO AR (ligado em 29/12, 04h):** `BRUNO_DIARIO=1`. O TriggerAll #072 dispara à meia-noite, o GitHub posta (`scripts/publish/bruno/`, só Instagram), reservas no cron. 31 posts de 30/12 (Black) a 29/01 (Release), vídeos e capas no R2 conferidos por md5.
