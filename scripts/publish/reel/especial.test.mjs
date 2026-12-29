@@ -50,3 +50,14 @@ test("publicar.json sem videoUrl derruba a run", async () => {
     await assert.rejects(publicarEspecial(p.nome, { deps: deps([]) }), /videoUrl/);
   } finally { p.limpar(); }
 });
+
+test("facebook: false publica só no Instagram", async () => {
+  const p = pastaTeste({ videoUrl: "https://x/v.mp4", legenda: "oi", facebook: false });
+  try {
+    const log = [];
+    await publicarEspecial(p.nome, { deps: deps(log) });
+    assert.ok(log.some(([k]) => k === "ig"));
+    assert.ok(!log.some(([k]) => k === "fb"), "não pode espelhar no Facebook");
+    assert.equal(p.ler().publicado.fbPostId, null);
+  } finally { p.limpar(); }
+});

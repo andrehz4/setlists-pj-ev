@@ -1,9 +1,9 @@
 """Vida em volta do Bruno, diferente em cada musica (campo "vida" da fila). O Bruno nunca se mexe: tudo aqui e pintado so no fundo.
-janela: raio, estrelas, cadente, aviao, nada (chuva e garoa vem do "clima")   parede: farol, agua, nuvem, sirene, brasa, nada
-abajur: respira, falha, vela   ar: poeira, plumas, fagulhas, nada   cafe: fervendo, fino   mae: aflita, desconfiada, cansada, carinhosa   cao: [segundos por respiracao, forca]"""
+janela: raio, estrelas, cadente, aviao, fogos (ano novo), nada (chuva e garoa vem do "clima")   parede: farol, agua, nuvem, sirene, brasa, nada
+abajur: respira, falha, vela   ar: poeira, plumas, fagulhas, confete, nada   cafe: fervendo, fino   mae: aflita, desconfiada, cansada, carinhosa   cao: [segundos por respiracao, forca]"""
 import cv2, numpy as np
 from janela import vidros
-OPCOES = {'janela': ('raio', 'estrelas', 'cadente', 'aviao', 'nada'), 'parede': ('farol', 'agua', 'nuvem', 'sirene', 'brasa', 'nada'), 'abajur': ('respira', 'falha', 'vela'), 'ar': ('poeira', 'plumas', 'fagulhas', 'nada'), 'cafe': ('fervendo', 'fino'), 'mae': ('aflita', 'desconfiada', 'cansada', 'carinhosa')}
+OPCOES = {'janela': ('raio', 'estrelas', 'cadente', 'aviao', 'fogos', 'nada'), 'parede': ('farol', 'agua', 'nuvem', 'sirene', 'brasa', 'nada'), 'abajur': ('respira', 'falha', 'vela'), 'ar': ('poeira', 'plumas', 'fagulhas', 'confete', 'nada'), 'cafe': ('fervendo', 'fino'), 'mae': ('aflita', 'desconfiada', 'cansada', 'carinhosa')}
 MAES = {'aflita': ['mae0', 'm_olha', 'm_duvida', 'm_suspira', 'mae0', 'm_olha'], 'desconfiada': ['m_duvida', 'm_olha', 'm_duvida', 'mae0', 'm_olha', 'm_duvida'], 'cansada': ['mae0', 'm_suspira', 'm_olha', 'm_suspira', 'mae0', 'm_duvida'], 'carinhosa': ['m_olha', 'mae0', 'm_olha', 'm_suspira', 'm_olha', 'mae0']}
 BRUNO, MAE, ABAJUR = (598, 1362), (800, 640), (46, 688)
 cor = lambda h: np.float32([int(h[i:i + 2], 16) for i in (5, 3, 1)])
@@ -43,11 +43,18 @@ class Ambiente:
         if v['janela'] == 'cadente' and d < .7:
             for i in range(9): brilho((x1 - (d - i * .02) / .7 * (x1 - x0), y0 + 12 + (d - i * .02) / .7 * 70), 3.2 - .28 * i, np.float32([255, 250, 235]), (1 - i / 9) * (d > i * .02))
         if v['janela'] == 'aviao': u = (t * .045 + .2) % 1; brilho((x0 + u * (x1 - x0), y0 + 40 - 18 * u), 3, np.float32([60, 60, 255]), float((t * 1.1) % 1 < .25)); brilho((x0 + u * (x1 - x0) - 5, y0 + 41 - 18 * u), 1.8, np.float32([255, 255, 255]), .8)
+        if v['janela'] == 'fogos':  # um estouro a cada 0,9 s, com a cor batendo na parede
+            for n in range(int(t / .9) - 1, int(t / .9) + 1):
+                u = t - n * .9
+                if n < 0 or not 0 <= u < 1.5: continue
+                g = s.r[n % 40]; c = np.float32([(90, 200, 255), (120, 255, 150), (255, 170, 110), (190, 120, 255)][n % 4]); x, y = x0 + 14 + g[0] * (x1 - x0 - 28), y0 + 25 + g[1] * 105; raio = 62 * (1 - np.exp(-4 * u)); vivo = max(0, 1 - u / 1.5)
+                for m in range(14): w = m * np.pi / 7 + g[2]; [brilho((x + raio * a * np.cos(w), y + raio * a * np.sin(w) + 14 * u * u), 3.4 * a, c * 1.3, vivo * a * (x0 + 4 < x + raio * a * np.cos(w) < x1 - 4)) for a in (.6, .8, 1)]
+                brilho((x, y), 170, c, .3 * max(0, 1 - u / .6))
         f = {'respira': .5 + .35 * np.sin(t * 1.3) + .15 * np.sin(t * 4.7), 'vela': .5 + .3 * np.sin(t * 9.1) * np.sin(t * 3.7) + .2 * np.sin(t * 14), 'falha': -1.2 if d < .06 or .13 < d < .2 or .3 < d < .5 else .45 + .1 * np.sin(t * 2)}[v['abajur']]
         c = np.float32([20, 60, 95]) if v['abajur'] == 'vela' else np.float32([34, 34, 28]) + .1 * s.det; x, y = T(ABAJUR); b = caixa(-200, 440, 300, 940)
         if q[b].size: gy, gx = np.ogrid[b[0], b[1]]; q[b] += (np.exp(-((gx - x) ** 2 + (gy - y) ** 2) / (95 * k) ** 2)[..., None] * c * f).astype('float32') * livre[b]
         if v['ar'] != 'nada':
-            sobe, tam, c = {'poeira': (.012, 1.5, np.float32([205, 235, 245])), 'plumas': (-.03, 3.2, np.float32([235, 240, 240])), 'fagulhas': (.07, 2, np.float32([50, 140, 255]))}[v['ar']]
+            sobe, tam, c = {'poeira': (.012, 1.5, np.float32([205, 235, 245])), 'plumas': (-.03, 3.2, np.float32([235, 240, 240])), 'fagulhas': (.07, 2, np.float32([50, 140, 255])), 'confete': (-.09, 3, np.float32([120, 210, 255]))}[v['ar']]
             for x, y, f, g, h in s.r[9:33]: yy = (y - t * sobe * (.5 + g)) % 1; brilho((20 + 930 * x + 22 * np.sin(t * (.3 + .5 * g) + h * 6), 130 + 800 * yy), tam * (.7 + .8 * f), c, (.25 + .5 * f) * np.sin(np.pi * yy) * (.6 + .4 * np.sin(t * 1.7 + h * 9)))
         fumo = .72 if v['cafe'] == 'fervendo' else .4; s.vapor(q, *T(BRUNO) if k_cafe == 1 else k_cafe[:2], k if k_cafe == 1 else k_cafe[2], t, 0, fumo)
         if mae: s.vapor(q, *T(MAE), .62 * k, t, 4, fumo + .1)

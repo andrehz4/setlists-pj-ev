@@ -42,7 +42,7 @@ export async function publicarEspecial(pasta, { dry = false, deps = {} } = {}) {
       fbPostId = pub.fbPostId;
     } else {
       pub = await publicar({ videoUrl: doc.videoUrl, caption: doc.legenda, shareToFeed: true, thumbOffsetMs: doc.thumbOffsetMs ?? 0 });
-      fbPostId = await espelhar(doc.videoUrl, doc.legenda);
+      if (doc.facebook !== false) fbPostId = await espelhar(doc.videoUrl, doc.legenda); // "facebook": false = so Instagram
     }
     doc.publicado = { postId: pub.postId, containerId: pub.containerId, fbPostId: fbPostId || null, em: new Date().toISOString() };
     await gravarEstado(arq, doc);

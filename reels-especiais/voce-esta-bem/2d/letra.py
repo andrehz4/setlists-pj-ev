@@ -3,6 +3,8 @@ Uso: python letra.py <id> <segundos depois da entrada da voz>  ->  ../som/letra/
 import difflib, json, os, re, subprocess, sys
 import numpy as np, mlx_whisper
 AQUI = os.path.dirname(os.path.abspath(__file__)); SOM = AQUI + '/../som'; SR = 16000; ide, dur = sys.argv[1], float(sys.argv[2])
+fixa = f'{SOM}/letra-fixa/{ide}.json'  # tempos marcados a mao, para voz que o Whisper nao entende (Rearviewmirror)
+if os.path.exists(fixa): os.makedirs(SOM + '/letra', exist_ok=True); json.dump(json.load(open(fixa)), open(f'{SOM}/letra/{ide}.json', 'w'), ensure_ascii=False, indent=1); print(ide, 'letra com tempos marcados a mao'); sys.exit()
 mus = next(m for m in json.load(open(AQUI + '/../musicas.json'))['musicas'] if m['id'] == ide); loc = json.load(open(SOM + '/musicas-locais.json'))[ide]; mom = loc['momento']
 site = {k.lower(): v for k, v in json.load(open(AQUI + '/../../../media/letras/en.json')).items()}[mus['titulo'].lower()]; site = '\n'.join(site) if isinstance(site, list) else site
 tr = {k.lower(): v for k, v in json.load(open(AQUI + '/../../../media/letras/pt.json')).items()}.get(mus['titulo'].lower(), ''); tr = tr if isinstance(tr, list) else tr.split('\n')  # mesma ordem de versos do ingles
