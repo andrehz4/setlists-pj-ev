@@ -11,7 +11,7 @@ Formato aprovado pelo Andre em 29/12: sem abertura animada, pôster com moldura,
 **PRÓXIMO PASSO:** conferir na manhã de 30/12 se o Black saiu (Telegram avisa). Para trocar um vídeo antes do dia: `2d/lote.sh <id>`, olhar a folha, `2d/subir.sh <id>`. Para parar tudo: `gh variable set BRUNO_DIARIO --body 0`. Novas músicas antes de 29/01 (Daughter e Indifference já têm ficha). Regras: `2d/README.md` e `CHECKLIST.md`.
 
 Aprovado: rosto 1 "brisa" do Bruno. Pedidos dele já feitos: mãe branca, bocona da referência, traço mais fino no ambiente, texto sem balão na luz da porta, expressões da mãe, cachorro respirando, mesa com referências da música.
-Depois: ok do Andre na abertura do Black em 3D e o resto das cenas. Eddie no Hunyuan3D: forma pronta sem cor (`historinha/black/saida/hunyuan/eddie_shape.obj`);
+Depois: ok do Andre na abertura do Black em 3D e o resto das cenas. Eddie no Hunyuan3D: COLORIDO em 29/12 (`historinha/black/saida/hunyuan/eddie_colorido.glb`, fora do git; receita em `scripts/` ao lado: pintura 9 min + arte original projetada no rosto; ainda parado, sem esqueleto, falta o ok do Andre);
 a pintura parou por falta de disco. Busca do Marca Registrada (http://127.0.0.1:47831) DESLIGADA a pedido do Andre em 28/12: só religar quando ele pedir.
 
 Motor comum: `/Users/andrehz/Documents/Githubhz/estudio-animacao/reels-3d` (ler o CLAUDE.md de lá). Blender 5.3.1 instalado; EEVEE, cerca de 3 s por quadro em 67%.
