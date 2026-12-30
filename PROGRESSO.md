@@ -4,6 +4,13 @@ Regra: este arquivo guarda o **estado agora** e as últimas ~2 semanas (teto de 
 `scripts/docs/docs.test.mjs`). Sessões mais antigas vão pra `docs/progresso/AAAA-MM.md`. Ao fechar sessão:
 atualizar "Estado agora", escrever a sessão no topo e mover o que passar do teto pro arquivo do mês.
 
+## 30/12, noite: Bugs (Porto Alegre) na agenda e com página de setlist
+
+- O Fabiano (baixo da Bugs e do perfil @pearljamgeek) escreveu pedindo a agenda. Entraram 16/01 em Lajeado e 18/03 em Porto Alegre, os dois às 22h.
+- **Novo:** `media/agenda/manuais.json`, para show que a banda informou e não está em post (`scripts/agenda/manuais.mjs`). A hora do show agora vence a da abertura do bar.
+- Página `/setlist/bugs/`. O fundo é o logo deles animado; as outras têm vídeo da banda. **Falta:** trocar por trechos do YouTube deles, com ok do Andre para baixar.
+- **Falta:** voz do story com o nome da banda (workflow `agenda-voz.yml`, gasta crédito do ElevenLabs), antes de 16/01.
+
 ## 30/12: tudo de 3D saiu deste repositório (que é público)
 
 - Bonecos, historinha e notas de 3D foram para o repositório privado: `/Users/andrehz/Documents/Githubhz/fabrica-quiz/historias-3d/` (estado em `PROGRESSO.md` de lá).
