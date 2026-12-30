@@ -7,9 +7,10 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 ## 30/12, madrugada: Bruno com data no caderno, 31 músicas novas, roupa e instrumentos dos bonecos
 
 - **30 vídeos agendados (31/12 a 29/01) refeitos com a data no caderno da mesa** e conferidos em imagem. Nome novo `-v4` no R2.
-- **31 vídeos novos (30/01 a 01/03/2027)**: fichas em `musicas.json`, letras revisadas em `som/letra-fixa/`. **Os `publicar.json` deles NÃO vão para o git antes do ok do Andre** nas folhas. River Cross, Retrograde e Parting Ways usam trecho escolhido à mão (campo `motivo` em `som/musicas-locais.json`).
+- **31 vídeos novos (30/01 a 01/03/2027)**: fichas em `musicas.json`, letras revisadas em `som/letra-fixa/`. **Os 31 estão gerados e conferidos** (folhas em `/Volumes/SSD Terra Gentil/setlists-pj-ev/reels-especiais/voce-esta-bem/saida/folhas-aprovar/`, mandadas ao Andre). Com o ok: `2d/subir.sh <os 31 ids>`, teste, commit dos `posts/` novos e push. **Os `publicar.json` deles NÃO vão para o git antes do ok do Andre** nas folhas. River Cross, Retrograde e Parting Ways usam trecho escolhido à mão (campo `motivo` em `som/musicas-locais.json`).
 - **Roupa caprichada dos 6 bonecos e 4 instrumentos separados** no Flow (projeto "dez. 28 - 00:03", 0 crédito). Folhas em `/Volumes/SSD Terra Gentil/setlists-pj-ev/reels-especiais/historinha/black/saida/meshy/` (`banda-roupa.jpg`, `instrumentos.jpg`). A guitarra do Eddie foi refeita por foto real; as de Mike, Stone e Jeff ainda são genéricas, esperam foto.
-- **Espera do Andre:** assinar o Meshy ou gerar no 6 Lite; fotos dos instrumentos; o que apagar do Mac; subir ou não 15,8 GB ao Drive.
+- **Decidido pelo Andre (30/12): Meshy sempre no MELHOR modelo (7.5), em tudo; baixa quando ele assinar.** Guitarra do Eddie já gerada lá (30 créditos, folha `guitarra-eddie-3d.jpg`); saldo 51, dividido com o Terra Gentil. Com a assinatura abrem malha Ultra 2K/4K e textura 4K/8K.
+- **Espera do Andre:** assinar o Meshy; fotos dos instrumentos; o que apagar do Mac; subir ou não 15,8 GB ao Drive.
 
 ## 29/12, tarde: Eddie 3D articulado (foco do Andre: personagem perfeito antes de qualquer história)
 
