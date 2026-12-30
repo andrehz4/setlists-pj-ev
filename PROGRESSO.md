@@ -4,53 +4,18 @@ Regra: este arquivo guarda o **estado agora** e as últimas ~2 semanas (teto de 
 `scripts/docs/docs.test.mjs`). Sessões mais antigas vão pra `docs/progresso/AAAA-MM.md`. Ao fechar sessão:
 atualizar "Estado agora", escrever a sessão no topo e mover o que passar do teto pro arquivo do mês.
 
-## 30/12, tarde: módulo dos bonecos 3D
+## 30/12: tudo de 3D saiu deste repositório (que é público)
 
-- **`reels-especiais/bonecos-3d/` pronto** (README com o caminho da arte ao rosto, `elenco.json`, `conferir_glb.py` testado em 5 modelos). Aproveita o Terra Gentil: esqueleto, redução e movimentos grátis pelo site, e o `rosto.py` de lá (fala, pisca, olha).
-- **Mudou a conta:** 35 créditos por boneco (210 os seis), sem malha Ultra, que se perde na redução para o esqueleto.
-- **Fase de descoberta (Andre, 30/12): não gerar nada ainda.** Direção preferida dele para o cenário: imagem do Flow no fundo e boneco 3D na frente, como o Terra Gentil aprovou hoje (0,7 s por quadro lá, contra 7 a 8,6). Estudo adaptado em `reels-especiais/bonecos-3d/CENARIO.md`, com o teste mais barato (palco de 5 s, 0 crédito) quando ele liberar. A sessão do Terra Gentil respondeu: pedido do Flow, câmera e erros já estão no CENARIO.md. Eles vão gerar imagem própria por ângulo: olhar o resultado.
-- **Espera do Andre:** ok para refazer as 6 artes de boca FECHADA (hoje entreaberta; o corte da boca pede lábios encostados). **Próximo:** refazer a arte do Eddie de hoje no Flow (0 crédito), gerar no site e levar até a prancha de expressões antes dos outros 5.
+- Bonecos, historinha e notas de 3D foram para o repositório privado: `/Users/andrehz/Documents/Githubhz/estudio-animacao/reels-3d/pearl-jam/` (estado em `PROGRESSO.md` de lá).
+- **Regra do Andre:** nada de 3D aqui, nem código, nem guia, nem nota de custo. O histórico antigo do git ainda guarda o que já tinha subido: decisão dele.
+- **29/12, MÍDIA PESADA COPIADA PARA O SSD (nada apagado do Mac)**: 106.020 arquivos fora do git, 38,73 GB, idênticos byte a byte, em `/Volumes/SSD Terra Gentil/setlists-pj-ev/` com os mesmos caminhos do repo. Lista em `/Volumes/SSD Terra Gentil/setlists-pj-ev/_migracao/conferidos-2026-12-29.txt`. Ficaram de fora: perfis temporários do Chrome (podem ter login), venv e atalhos.
+  O módulo 3D já lê e grava SÓ no SSD (`onde.py` e `onde.sh`; desligado = para com aviso). Onde este arquivo diz `reels-especiais/historinha/black/saida/`, a pasta em uso é a do SSD. Os outros projetos ainda gravam no Mac: apontar cada um antes de apagar a pasta dele. **Espera do Andre:** o que apagar do Mac (reconferir antes).
 
-## 30/12, madrugada: Bruno com data no caderno, 31 músicas novas, roupa e instrumentos dos bonecos
+## 30/12, madrugada: Bruno com data no caderno e 31 músicas novas
 
 - **30 vídeos agendados (31/12 a 29/01) refeitos com a data no caderno da mesa** e conferidos em imagem. Nome novo `-v4` no R2.
 - **31 vídeos novos (30/01 a 01/03/2027)**: fichas em `musicas.json`, letras revisadas em `som/letra-fixa/`. **Os 31 estão gerados e conferidos** (folhas em `/Volumes/SSD Terra Gentil/setlists-pj-ev/reels-especiais/voce-esta-bem/saida/folhas-aprovar/`, mandadas ao Andre). **Aprovados e AGENDADOS em 30/12** (30/01 a 01/03/2027, no ar no R2). Janela ganhou lua cheia (20/02, Yellow Moon) e eclipse (06/02, Retrograde), em `2d/ceu.py`. O trecho a seguir, sobre não enviar, valia antes do ok. **Os `publicar.json` deles NÃO vão para o git antes do ok do Andre** nas folhas. River Cross, Retrograde e Parting Ways usam trecho escolhido à mão (campo `motivo` em `som/musicas-locais.json`).
-- **Roupa caprichada dos 6 bonecos e 4 instrumentos separados** no Flow (projeto "dez. 28 - 00:03", 0 crédito). Folhas em `/Volumes/SSD Terra Gentil/setlists-pj-ev/reels-especiais/historinha/black/saida/meshy/` (`banda-roupa.jpg`, `instrumentos.jpg`). A guitarra do Eddie foi refeita por foto real; as de Mike, Stone e Jeff ainda são genéricas, esperam foto.
-- **Decidido pelo Andre (30/12): Meshy sempre no MELHOR modelo (7.5), em tudo; baixa quando ele assinar.** Guitarra do Eddie já gerada lá (30 créditos, folha `guitarra-eddie-3d.jpg`); **Meshy ASSINADO (Pro, visto em 30/12):** saldo 1.132, dividido com o Terra Gentil, downloads ilimitados, malha Ultra 2K/4K e textura 4K/8K abertas. Guitarra baixada em `/Volumes/SSD Terra Gentil/setlists-pj-ev/reels-especiais/historinha/black/saida/meshy/modelos/guitarra-eddie.glb` (malha padrão, 456 mil faces). **Próximo:** baixar do Flow as 6 artes com roupa e gerar os 6 bonecos pelo módulo `reels-especiais/bonecos-3d/`.
 - **Espera do Andre:** fotos dos instrumentos; o que apagar do Mac; subir ou não 15,8 GB ao Drive.
-
-## 29/12, tarde: Eddie 3D articulado (foco do Andre: personagem perfeito antes de qualquer história)
-
-- Tudo em `reels-especiais/historinha/black/saida/eddie-tpose/` (fora do git). Modelo novo em T-pose, 28 ossos com nomes Mixamo; filme de 15 s do corpo pronto (`eddie-tpose.mp4`), cabelo ainda antigo.
-- Cabelo em fios com física em teste: `fios.py` (gera), `vento.py 1.6 8 2 sim.npz` (simula), `filmefios.py` (renderiza); clipe `cabelo-teste.mp4` mandado ao Andre.
-  **Espera dele:** se o estilo combina. Falta: ponta menos seca, risca mais solta, brilho, alguns trancos de ponta, ligar ao corpo.
-- Decisão do Andre: a base é NOSSA; modelo pronto só para estudo (MakeHuman/MPFB, formas CC0), e nunca referência inferior.
-- **Cabeça nova (29/12, fim da tarde), pasta `cabeca-nova/` dentro de eddie-tpose:** malha única e fechada (32 mil pontos, voltas nos olhos e na boca, conferida com `diag.py`: só as 2 aberturas dos olhos), pálpebra com espessura, globos, 24 dentes, gengiva, língua e textura única `pele.jpg` + `pele-fechado.jpg`. Movimentos prontos em `poses.py`: piscar, mandíbula, sorriso, tristeza, sobrancelhas, bico, funil, olhar.
-  Ordem: `./py superficie.py`, `malha.py`, `pecas.py` e `textura.py`, `t3.py` (prova sem Blender, `t3.jpg`), `exporta.py`, e `../fila.sh 3000 blender -b --factory-startup -P monta.py` (gera `cabeca-nova.blend` e `n00..n07.png`). A fila do Blender é dividida com a sessão do Terra Gentil: nunca furar.
-- **Próximo:** render do Blender conferido e mandado ao Andre em 29/12 (`n.jpg`; `./rodada.sh` refaz tudo). Andre achou bem parecido e pediu QA (`qa.py` mede, `closes.py` fotografa; `compara.jpg` e `closes.jpg`).
-  **QA de 29/12 resolvido e visto em render:** maxilar no contorno da arte, pálpebra, brilho do olho, dentes, língua, controles no `.blend` (ossos Queixo, OlhoE, OlhoD; chaves de piscar trocam a pintura). `tudo-qa.sh` refaz render, closes e comparação.
-  **Clipes de 5 s mandados ao Andre** (`filme5.py`, `filme5.sh`; `eddie-5s-sem-contorno.mp4` e `eddie-5s-com-contorno.mp4`). **Decisão final do Andre: SEM contorno.** Pediu para o cabelo não entrar no corpo: resolvido com física em `vento2.py` + mapa do corpo em `corposdf.py` (0% de fio dentro nos 120 quadros; antes até 3,3%). Clipe `eddie-5s-cabelo-solto.mp4` mandado em 29/12. Tempo medido: 4,5 s por quadro em 720 px e uns 4 s em 480 px, ou seja, o custo é quase todo fixo por quadro; medir cabelo e quadro de reel 1080x1920. Medido: render 4 s e física 0,5 s por quadro.
-  **Checklist visual de 12 itens** pedido pelo Andre: `cabeca-nova/CHECKLIST.md` (1 ok, 5 em parte, 6 faltando na auditoria de 29/12); teste de luz e acabamento em `visual.py`, resultado `visual.jpg`.
-  **Cinco acertos feitos em 29/12, à noite** (clipe `eddie-5s-acertos.mp4` mandado, **espera o ok do Andre**): pescoço sem emenda (`pescoco.py`, grava `../cor2.npz`, que agora é o corpo usado), dentes de baixo e língua (`pecas.py`), risca, franja e topo (`../fios.py`), orelhas por fórmula e cílios que piscam junto (`orelha.py`).
-  Refazer tudo, nesta ordem: `./py malha.py`, `pescoco.py`, `corposdf.py`, `pecas.py`, `exporta.py`, `(cd .. && cabeca-nova/py fios.py)`, `vento2.py .45 8 1.6 sim5.npz`, `monta.py` pela fila, `./filme7.sh` (12 min). Prova rápida em 12 vistas: `./prova.sh 480 0,1,2 prova.jpg`. Versão anterior em `antes-acertos/`.
-  **Depois:** ligar cabeça e cabelo em fios ao corpo, completar os 52 movimentos (ARKit), 15 bocas, dedos separados, giro do antebraço, roupa. Por fim o kit em `/Users/andrehz/Documents/Githubhz/estudio-animacao`.
-
-## 29/12, noite: Meshy, movimentos do Eddie e arte da banda de hoje
-
-- **Meshy** (conta do Andre): Eddie com cabelo gerado e com esqueleto (sem dedos nem rosto). Comparação em `eddie-tpose/meshy/nosso-x-meshy.jpg`. Direção que o Andre gostou: corpo e cabelo de lá, **cabeça nossa** com mais textura. **Cabelo DURO decidido pelo Andre em 29/12** (com ossinhos para balançar); os fios com física ficam de lado.
-- **Baixar é pago.** Pro R$ 64,74 no 1º mês, depois R$ 107,90 (1.000 créditos). Andre ainda não assinou; pagamento é só com ele. Não publicar na comunidade (deixa o modelo público).
-- **Vídeo para Motion FUNCIONOU:** 5 s do Pinkpop 1992 (1261,3 s do arquivo no SSD) viraram movimento no Eddie, 25 créditos, cerca de 1 min; saldo 271. Corte em `eddie-tpose/movimentos/pulo-pinkpop-1992.mp4`, folha em `eddie-tpose/meshy/pulo-eddie.jpg`.
-  Outros planos bons: Drop in the Park 1992 em 1512 e 1540 s (pendurado na estrutura). O trecho precisa ter só ele no quadro.
-- **Banda de hoje** (Jeff, Stone, Eddie, Mike, Boom) em T-pose no Flow, Nano Banana 3, 0 crédito: `eddie-tpose/meshy/banda-hoje.jpg` (captura; os 2K estão no projeto do Flow de 28/12). Só o Mike usou o Eddie de frente como guia; nos outros entrou o de costas, conferir a miniatura antes de gerar.
-- **Black em 3D, estimativa dada (não medida):** 10 a 15 h, uns 2 dias; histórias seguintes 4 a 8 h. Cerca de 430 créditos. Proposta: fazer o Black antes da banda, falta o ok.
-- **Abertura do Black (8 s) refeita com o Eddie de hoje**, 1080x1920, mandada ao Andre: `reels-especiais/historinha/black/saida/novo/abertura-eddie-novo.mp4`. Medido: 14 min de render para 203 quadros (4 s cada, com carga e montagem).
-  Refazer: `maos.py` (dedos separados, grava `cor3.npz`), `prova_pose.py` (poses sem Blender), `prova_nova.sh`, `R3D_ESCALA=100 ./gerar_nova.sh`. Peças: `eddie_pose.py` (esqueleto, mãos por alvo, cabelo duro) e `eddie_blender.py`. Falta: trocar a Ela e o rapaz (ainda bonecos antigos), cabelo ainda sem balanço.
-- **29/12, MÍDIA PESADA COPIADA PARA O SSD (nada apagado do Mac)**: 106.020 arquivos fora do git, 38,73 GB, idênticos byte a byte, em `/Volumes/SSD Terra Gentil/setlists-pj-ev/` com os mesmos caminhos do repo. Lista em `/Volumes/SSD Terra Gentil/setlists-pj-ev/_migracao/conferidos-2026-12-29.txt`. Ficaram de fora: perfis temporários do Chrome (podem ter login), venv e atalhos.
-  A historinha do Black já lê e grava SÓ no SSD (`onde.py` e `onde.sh`; desligado = para com aviso). Onde este arquivo diz `reels-especiais/historinha/black/saida/`, a pasta em uso é a do SSD. Os outros projetos ainda gravam no Mac: apontar cada um antes de apagar a pasta dele. **Espera do Andre:** o que apagar do Mac (reconferir antes).
-- **Eddie do Meshy GRÁTIS na abertura do Black, Andre gostou da prova**: `reels-especiais/historinha/black/saida/meshy/abertura-eddie-meshy.mp4`. O que baixa sem pagar é o modelo **Meshy 6 Lite** (10 créditos a forma + 10 a textura, GLB, licença CC BY 4.0 = creditar o Meshy ao publicar); o 7.5 pede assinatura. Restam 141 créditos e 4 downloads grátis.
-  Refazer: GLB em `saida/eddie-tpose/meshy/lite/eddie-lite.glb`, `le_glb.py`, `limpa_estampa.py`, `prova_meshy.py` (sem Blender), `BONECO=meshy ./prova_nova.sh`, `BONECO=meshy R3D_ESCALA=100 ./gerar_nova.sh`. Peças: `eddie_meshy.py` (pesos, rosto, olhos pintados que piscam) e `meshy_blender.py`.
-  **Padrão decidido (Andre):** boneco nasce SEM expressão, boca entreaberta, e a gente articula. As 6 artes (Eddie jovem, Eddie de hoje, Jeff, Stone, Mike, Boom) foram refeitas assim no Google Flow (projeto "dez. 28 - 00:03", última versão de cada). Próximo: baixar as 6, gerar no Meshy 6 Lite (20 créditos cada = 120), articular a boca (dentes e língua do nosso Eddie).
-- **Espera do Andre:** ok do `eddie-5s-acertos.mp4`, estilo da banda, assinar ou não, quem fica na bateria. **Depois:** costas de cada um, Meshy, banda de 1992.
 
 ## 28/12, noite: quadros em 3D no Blender (historinha de Black e "Bruno, você tá bem?")
 
@@ -59,17 +24,10 @@ Formato aprovado pelo Andre em 29/12: sem abertura animada, pôster com moldura,
 **PRÓXIMO PASSO:** conferir na manhã de 30/12 se o Black saiu (Telegram avisa). Para trocar um vídeo antes do dia: `2d/lote.sh <id>`, olhar a folha, `2d/subir.sh <id>`. Para parar tudo: `gh variable set BRUNO_DIARIO --body 0`. Novas músicas antes de 29/01 (Daughter e Indifference já têm ficha). Regras: `2d/README.md` e `CHECKLIST.md`.
 
 Aprovado: rosto 1 "brisa" do Bruno. Pedidos dele já feitos: mãe branca, bocona da referência, traço mais fino no ambiente, texto sem balão na luz da porta, expressões da mãe, cachorro respirando, mesa com referências da música.
-Depois: ok do Andre na abertura do Black em 3D e o resto das cenas. Eddie no Hunyuan3D: COLORIDO em 29/12 (`historinha/black/saida/hunyuan/eddie_colorido.glb`, fora do git; receita em `scripts/` ao lado: pintura 9 min + arte original projetada no rosto; ainda parado, sem esqueleto, falta o ok do Andre);
-a pintura parou por falta de disco. Busca do Marca Registrada (http://127.0.0.1:47831) DESLIGADA a pedido do Andre em 28/12: só religar quando ele pedir.
 
-Motor comum: `/Users/andrehz/Documents/Githubhz/estudio-animacao/reels-3d` (ler o CLAUDE.md de lá). Blender 5.3.1 instalado; EEVEE, cerca de 3 s por quadro em 67%.
-- **Historinha (Black)**: receita da referência em `reels-especiais/historinha/ENGENHARIA-REVERSA.md`, roteiro v2 em `reels-especiais/historinha/black/ROTEIRO.md`.
-  Abertura pronta (8,4 s, falas 1): `black/gerar.sh` faz os quadros, `black/monta_abertura.py` junta com título, legenda, voz e música. Vídeo em `black/saida/abertura.mp4`.
-  Próximo: ok do Andre na abertura, gravar as falas 2 a 9 (Ana Alice) e fazer as cenas 2 a 11. Ajuste: legenda cobre o SMUFDPJ da camiseta.
 - **"Bruno, você tá bem?"** (diário, inspirado em @areyouokaymiles): 1º vídeo pronto (Black, 32 s, 14 min de Mac). `reels-especiais/voce-esta-bem/gerar.sh "Black"`; fila de 14
   músicas em `musicas.json`, com pergunta da mãe diferente a cada dia. SMUFDPJ só na camiseta. Sem letra na tela. O Claude escolhe a música e o Andre liga a faixa no Instagram.
   Falta: voz da mãe (`som/mae-<musica>.wav`), 1080x1920, ok do Andre no visual.
-- Hunyuan3D instalado no SSD (`/Volumes/SSD Terra Gentil/ferramentas-3d/image-to-3dlab`), ainda não testado; serve para objetos.
 
 ## 28/12, 00h30: reel "Mamasan" em 3D no Google Flow (teste)
 
