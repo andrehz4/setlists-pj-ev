@@ -40,10 +40,7 @@ Mac costuma estar em outro ramo). Precisa da foto do passo 2.
 
 Servem para o fundo da página e para o reel da agenda.
 
-1. Vídeo do YouTube só pelo Baixa ClipeHZ, **um por vez**, nunca `yt-dlp` direto (na Bugs, três juntos fizeram o YouTube pedir
-   prova de robô). A IA entrega este comando pronto, com `!` na frente, e **o Andre roda**, porque ele usa o login dele:
-   `/Users/andrehz/Documents/Githubhz/instagram-terragentil/baixar-video/baixar.sh "<link>" /Users/andrehz/Documents/Githubhz/setlists-pj-ev/media/reels-clips/covers/_brutos/<conta>`
-   Limite do comando: 5 vídeos a cada 5 minutos e 2 horas de descanso após falha. Outra saída: a banda manda o original.
+1. Trazer os brutos: módulo privado, `bandas/videos-instagram/README.md` no `fabrica-quiz` (`main`). Nada disso entra aqui.
 2. Escolher no olho e cortar com `media/reels-clips/covers/cortar.mjs <lista.json>` (modelo em
    `media/reels-clips/covers/_specs/`). No mínimo 6 trechos. Só a banda, rosto no terço de cima, **nunca público em close**.
 3. `node scripts/publish/agenda-reel/covers-r2.mjs subir`

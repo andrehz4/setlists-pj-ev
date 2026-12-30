@@ -10,7 +10,6 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 - **Novo:** `media/agenda/manuais.json`, para show que a banda informou e não está em post (`scripts/agenda/manuais.mjs`). A hora do show agora vence a da abertura do bar.
 - Página `/setlist/bugs/`. O fundo é o logo deles animado; as outras têm vídeo da banda. **Falta:** trocar por trechos do YouTube deles, com ok do Andre para baixar.
 - **Checklist de banda nova:** `scripts/agenda/banda-nova/` + `npm run banda:conferir`. Hoje faltam peças na Bugs (vídeos, voz, tutorial) e no Tchopu (página de setlist, logo, vídeos, tutorial, mensagem).
-- O YouTube barrou o download dos vídeos da Bugs (pede login). O Andre baixa, ou a banda manda.
 - **Falta:** voz do story com o nome da banda (workflow `agenda-voz.yml`, gasta crédito do ElevenLabs), antes de 16/01.
 
 ## 30/12: tudo de 3D saiu deste repositório (que é público)
