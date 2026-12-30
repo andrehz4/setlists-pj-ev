@@ -14,6 +14,9 @@ Agenda de shows das bandas cover de Pearl Jam (POC desde 2026-10-04). Plano e pe
 | `poc-ig.mjs` | Avaliar banda nova (workflow manual `agenda-poc.yml`). |
 | `arte/` | Agenda na ARTE do post. O coletor guarda a imagem reduzida em `media/news/agenda-arte/` e lista em `pendentes.json` (posts com "agenda" na legenda, imagem e até 21 dias). O curador (routine Claude, passo 1.5 de `scripts/news/routine-prompt.md`) lê e grava em `lidas.json`. No coletor seguinte a legenda manda e a arte só completa (data nova, hora, casa); a imagem lida sai do repo. |
 
+Show que a banda informou por fora (site, e-mail, direct) e não está em post: uma linha em `media/agenda/manuais.json`
+(`manuais.mjs`). Post da banda na mesma data manda; o manual só completa.
+
 Banda nova: rodar `agenda-poc.yml` com a conta, conferir se a agenda dela é legível, acrescentar em
 `media/agenda/bandas.json` e rodar `agenda-voz.yml` (grava as aberturas do story com o nome da banda; NÃO é automático).
 

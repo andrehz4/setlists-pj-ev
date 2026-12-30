@@ -58,7 +58,9 @@ function horaDoTexto(t, fimData, nome) {
   const hb = daBanda && daBanda.match(/(?:^|\s)(\d{1,2})(?::(\d{2}))?\s*h\b/i);
   if (hb && +hb[1] <= 23) return fmt(hb[1], hb[2]);
   // (?:^|\s) e não \b: o \b do JS não enxerga o "à" acentuado como letra
-  const h = linhas.join("\n").match(/(?:^|\s)(?:[àa]s|a partir das|in[íi]cio:?|show:?)\s*(\d{1,2})\s*(?:h|:)\s*(\d{2})?/i);
+  const acha = (ls) => ls.join("\n").match(/(?:^|\s)(?:[àa]s|a partir das|in[íi]cio:?|show:?)\s*(\d{1,2})\s*(?:h|:)\s*(\d{2})?/i);
+  // "Horário de abertura do bar às 19 horas" (Bugs, 12/2026) é a porta: só vale se não houver a hora do show
+  const h = acha(linhas.filter((l) => !/abertura d[aeo]|abre\b/i.test(l) || /show/i.test(l))) || acha(linhas);
   return h && +h[1] <= 23 ? fmt(h[1], h[2]) : null;
 }
 

@@ -16,6 +16,7 @@ import { paginaAgenda } from "./pagina.mjs";
 import { postsDasCasas } from "./casas/index.mjs";
 import { aplicarSitemap } from "./sitemap.mjs";
 import { aplicarCorrecoes, lerCorrecoes } from "./correcoes.mjs";
+import { idsManuais, juntarManuais, lerManuais } from "./manuais.mjs";
 import { separarSuspeitos, linhaSuspeito } from "./suspeitos/index.mjs";
 import { separarSemProva } from "./prova/index.mjs";
 import { marcarVedder } from "./vedder/classificar.mjs";
@@ -41,6 +42,7 @@ async function main() {
   const infos = { ...antes.bandas };
   const aprovados = new Set((await lerEstado(naRaiz("media/agenda/aprovados.json"), { ids: [] })).ids);
   const correcoes = await lerCorrecoes(); // legenda ambígua corrigida à mão (correcoes.mjs)
+  const manuais = await lerManuais(); // show que a banda informou e não está em post (manuais.mjs)
   const dasCasas = await postsDasCasas(bandas); // posts de colaboração que só a casa tem no feed
   for (const b of bandas) {
     try {
@@ -51,12 +53,12 @@ async function main() {
       const deCasa = dasCasas.get(b.conta) || [];
       const porLink = new Map([...conta.posts, ...deCasa].map((p) => [p.link, p]));
       // tributo ao Eddie Vedder ganha formato "vedder" e o nome do artista (vedder/); a correção manual manda no formato
-      const marcada = marcarVedder(montarAgenda(b, [...conta.posts, ...deCasa], hoje), porLink, { todos: b.soVedder });
+      const marcada = marcarVedder(juntarManuais(montarAgenda(b, [...conta.posts, ...deCasa], hoje), manuais, b, hoje), porLink, { todos: b.soVedder });
       const creditada = creditarArtista(aplicarCorrecoes(marcada, correcoes), b);
       // perfil de ARTISTA (bandas.json `artista: true`, ex. Lenny Prado): só os shows Vedder; o resto é vida pessoal,
       // turnê fora ou show da banda dele (que já vem do perfil da banda)
       const montada = b.artista ? creditada.filter((s) => s.formato === "vedder") : creditada;
-      const { ok: comProva, semProva } = separarSemProva(montada, porLink, aprovados);
+      const { ok: comProva, semProva } = separarSemProva(montada, porLink, new Set([...aprovados, ...idsManuais(montada, manuais)]));
       const { ok: agenda, suspeitos: susp } = separarSuspeitos(comProva, new Set(deCasa.map((p) => p.link)));
       suspeitos.push(...susp, ...semProva.map((x) => ({ ...x, motivo: "data não escrita na fonte" })));
       if (!DRY) await atualizarFoto(b.conta, conta.foto);
