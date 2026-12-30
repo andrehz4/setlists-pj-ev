@@ -17,8 +17,7 @@ Agenda de shows das bandas cover de Pearl Jam (POC desde 2026-10-04). Plano e pe
 Show que a banda informou por fora (site, e-mail, direct) e não está em post: uma linha em `media/agenda/manuais.json`
 (`manuais.mjs`). Post da banda na mesma data manda; o manual só completa.
 
-Banda nova: rodar `agenda-poc.yml` com a conta, conferir se a agenda dela é legível, acrescentar em
-`media/agenda/bandas.json` e rodar `agenda-voz.yml` (grava as aberturas do story com o nome da banda; NÃO é automático).
+**Banda nova: seguir `banda-nova/README.md`** (checklist completo, com conferidor: `npm run banda:conferir`).
 
 ## Casas de show (`casas/`, desde 13/11/2026)
 

@@ -42,6 +42,8 @@ Validar mudança no pipeline = `npm test` + `node mock-ig/run.mjs feed` com iten
   nunca arquivada); `coleta/`, `comunidade/` e `curadoria/` são as partes do fetch-news, community-fetch e merge-curated.
 - 3D da banda (bonecos, historinhas): mora no repo PRIVADO `fabrica-quiz`, em `historias-3d/` (README lá). **Nunca trazer
   nada de 3D pra cá**: este repositório é público.
+- **Banda cover nova** (agenda, página de setlist, vídeos, voz, tutorial, mensagem): seguir `scripts/agenda/banda-nova/README.md`.
+  `npm run banda:conferir` mostra o que falta em cada banda.
 - Site: `index.html` + `css/app.css` + `dados/*.js` (shows, discos, músicas, mídia). Fórum: `forum*.html` + `functions/`.
 - Quiz de Quarta (reel de perguntas): mora no repo PRIVADO `andrehz4/fabrica-quiz` (fábrica de reels quiz
   multimarca; este site é a marca SMUFDPJ; no Mac em `/Users/andrehz/Documents/Githubhz/fabrica-quiz`). Nunca colocar
