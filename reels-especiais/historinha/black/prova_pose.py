@@ -20,6 +20,6 @@ def foto(plano, q, ang=0, px=520, z0=-.35, z1=1.12, s=1.):
             x = p[:, 0] * np.cos(a) + p[:, 1] * np.sin(a); y = -p[:, 0] * np.sin(a) + p[:, 1] * np.cos(a); u = (px / 2 + x * esc).astype(int); v = ((z1 - p[:, 2]) * esc).astype(int); ok = (u >= 0) & (u < px) & (v >= 0) & (v < px); i = v[ok] * px + u[ok]; o = np.argsort(-y[ok]); i = i[o]; yy = y[ok][o]; kk = k_[ok][o]; me = yy < zb[i]; buf[i[me]] = kk[me]; np.minimum.at(zb, i, yy)
     return (np.clip(buf, 0, 1) * 255).reshape(px, px, 3).astype(np.uint8)[..., ::-1]
 if __name__ == '__main__':
-    os.makedirs('saida/novo', exist_ok=True)
+    os.makedirs(SAIDA + '/novo', exist_ok=True)
     L = [('A', 0, 0), ('A', 60, 0), ('A', 60, 50), ('A', 60, 90)], [('B', 10, 0), ('B', 40, 40), ('C', 40, 0), ('F', 0, 180)]
-    cv2.imwrite('saida/novo/pose.jpg', np.vstack([np.hstack([foto(*x) for x in l]) for l in L]))
+    cv2.imwrite(SAIDA + '/novo/pose.jpg', np.vstack([np.hstack([foto(*x) for x in l]) for l in L]))

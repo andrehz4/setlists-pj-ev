@@ -6,7 +6,8 @@ import bpy
 from base import *
 from corpo import personagem
 
-AQUI = os.path.dirname(os.path.abspath(__file__)); SAIDA = os.path.join(AQUI, 'saida')
+AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
+from onde import SAIDA
 
 
 def foto_mat(img):

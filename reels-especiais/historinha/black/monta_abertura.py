@@ -1,6 +1,7 @@
 """Junta os quadros da abertura com título, legenda, voz e música. Uso: python monta_abertura.py saida/abertura.mp4"""
 import os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
+from onde import SAIDA
 
 AQUI = os.path.dirname(os.path.abspath(__file__)); W, H, FPS = 1080, 1920, 24
 PLANOS = [('A', 77), ('C', 68), ('B', 55)]
@@ -55,7 +56,7 @@ def main(saida):
     i = 0
     for p, n in PLANOS:
         for q in range(n):
-            im = Image.open(os.path.join(AQUI, os.environ.get('QUADROS', 'saida'), f'q{p}', f'{q:04d}.png')).convert('RGBA').resize((W, H), Image.LANCZOS)
+            im = Image.open(os.path.join(AQUI, os.environ.get('QUADROS') or SAIDA, f'q{p}', f'{q:04d}.png')).convert('RGBA').resize((W, H), Image.LANCZOS)
             titulo(im, i / FPS); legenda(im, i / FPS); ff.stdin.write(im.convert('RGB').tobytes()); i += 1
     ff.stdin.close(); sys.exit(ff.wait())
 

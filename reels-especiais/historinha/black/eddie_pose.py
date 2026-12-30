@@ -1,7 +1,8 @@
 """Eddie de 29/12 articulado, só com numpy: pesos, poses, mãos por alvo e cabelo duro. Eixos: x = esquerda dele na tela à direita, -y = frente."""
 import os
 import numpy as np
-D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'saida', 'eddie-tpose', '')
+from onde import SAIDA
+D = os.path.join(SAIDA, 'eddie-tpose', '')
 
 
 def ss(a, b, x):

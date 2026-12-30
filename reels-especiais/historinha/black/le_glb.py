@@ -2,7 +2,8 @@
 import json, os, struct
 import cv2
 import numpy as np
-L = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'saida', 'eddie-tpose', 'meshy', 'lite', '')
+from onde import SAIDA
+L = os.path.join(SAIDA, 'eddie-tpose', 'meshy', 'lite', '')
 
 
 def le(arq):

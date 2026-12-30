@@ -2,6 +2,7 @@
 import os, sys
 import cv2, numpy as np
 from eddie_meshy import *
+from onde import SAIDA
 E = Lite(); IM = cv2.imread(L + 'tex0.jpg')[..., ::-1] / 255.
 
 
@@ -21,4 +22,4 @@ def foto(plano, q, ang, modo='', px=560, passes=22):
 if __name__ == '__main__':
     fs = []
     for a in sys.argv[1:]: p, q, g, *m = a.split(','); fs.append(foto(p, int(q), float(g), *m))
-    os.makedirs('saida/meshy', exist_ok=True); n = 4; fs += [np.zeros_like(fs[0])] * (-len(fs) % n); cv2.imwrite('saida/meshy/pose.jpg', np.vstack([np.hstack(fs[i:i + n]) for i in range(0, len(fs), n)]))
+    os.makedirs(SAIDA + '/meshy', exist_ok=True); n = 4; fs += [np.zeros_like(fs[0])] * (-len(fs) % n); cv2.imwrite(SAIDA + '/meshy/pose.jpg', np.vstack([np.hstack(fs[i:i + n]) for i in range(0, len(fs), n)]))

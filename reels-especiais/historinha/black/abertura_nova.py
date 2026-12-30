@@ -3,7 +3,7 @@ import os, sys
 AQUI_ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI_)
 MESHY = os.environ.get('BONECO') == 'meshy'; PASTA = 'meshy' if MESHY else 'novo'   # BONECO=meshy usa o Eddie do Meshy
 import pecas
-pecas.SAIDA = os.path.join(AQUI_, 'saida', PASTA); os.makedirs(pecas.SAIDA, exist_ok=True)
+pecas.SAIDA = os.path.join(pecas.SAIDA, PASTA); os.makedirs(pecas.SAIDA, exist_ok=True)
 exec(open(os.path.join(AQUI_, 'abertura.py')).read().split("\nif plano == 'fotos'")[0])
 SAIDA = pecas.SAIDA
 if MESHY: from meshy_blender import Novo
