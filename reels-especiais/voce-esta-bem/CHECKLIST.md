@@ -10,7 +10,7 @@ O comando `/Users/andrehz/Documents/Githubhz/setlists-pj-ev/reels-especiais/voce
 - [ ] `cena` da mãe diferente da véspera: porta, perto, ombro, fresta
 - [ ] [auto] `luz`: quarto escuro, porta acesa (0.55 a 0.72)
 - [ ] [auto] `vida`: combinação pensada pelo tema e diferente das vizinhas
-  - `janela`: raio, estrelas, cadente, aviao, nada
+  - `janela`: raio, estrelas, cadente, aviao, fogos, lua (cheia), eclipse, nada. **Se o caderno fala do ceu (lua cheia, eclipse), a janela tem que mostrar**
   - `parede`: farol, agua, nuvem, sirene, brasa, nada
   - `abajur`: respira, falha, vela
   - `ar`: poeira, plumas, fagulhas, nada

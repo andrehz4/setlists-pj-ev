@@ -1,9 +1,10 @@
 """Vida em volta do Bruno, diferente em cada musica (campo "vida" da fila). O Bruno nunca se mexe: tudo aqui e pintado so no fundo.
-janela: raio, estrelas, cadente, aviao, fogos (ano novo), nada (chuva e garoa vem do "clima")   parede: farol, agua, nuvem, sirene, brasa, nada
+janela: raio, estrelas, cadente, aviao, fogos (ano novo), lua (cheia), eclipse (os dois no ceu.py), nada (chuva e garoa vem do "clima")   parede: farol, agua, nuvem, sirene, brasa, nada
 abajur: respira, falha, vela   ar: poeira, plumas, fagulhas, confete, nada   cafe: fervendo, fino   mae: aflita, desconfiada, cansada, carinhosa   cachorro: ver gestos.py   cao: [segundos por respiracao, forca]"""
 import cv2, numpy as np
 from janela import vidros
-OPCOES = {'janela': ('raio', 'estrelas', 'cadente', 'aviao', 'fogos', 'nada'), 'parede': ('farol', 'agua', 'nuvem', 'sirene', 'brasa', 'nada'), 'abajur': ('respira', 'falha', 'vela'), 'ar': ('poeira', 'plumas', 'fagulhas', 'confete', 'nada'), 'cafe': ('fervendo', 'fino'), 'mae': ('aflita', 'desconfiada', 'cansada', 'carinhosa'), 'cachorro': ('assustado', 'curioso', 'sonhador', 'dorminhoco')}
+from ceu import pinta_ceu
+OPCOES = {'janela': ('raio', 'estrelas', 'cadente', 'aviao', 'fogos', 'lua', 'eclipse', 'nada'), 'parede': ('farol', 'agua', 'nuvem', 'sirene', 'brasa', 'nada'), 'abajur': ('respira', 'falha', 'vela'), 'ar': ('poeira', 'plumas', 'fagulhas', 'confete', 'nada'), 'cafe': ('fervendo', 'fino'), 'mae': ('aflita', 'desconfiada', 'cansada', 'carinhosa'), 'cachorro': ('assustado', 'curioso', 'sonhador', 'dorminhoco')}
 MAES = {'aflita': ['mae0', 'm_olha', 'm_duvida', 'm_suspira', 'mae0', 'm_olha'], 'desconfiada': ['m_duvida', 'm_olha', 'm_revira', 'mae0', 'm_olha', 'm_duvida'], 'cansada': ['mae0', 'm_suspira', 'm_olha', 'm_suspira', 'mae0', 'm_duvida'], 'carinhosa': ['m_olha', 'mae0', 'm_olha', 'm_suspira', 'm_olha', 'mae0']}
 BRUNO, MAE, ABAJUR = (598, 1362), (800, 640), (46, 688)
 cor = lambda h: np.float32([int(h[i:i + 2], 16) for i in (5, 3, 1)])
@@ -36,8 +37,9 @@ class Ambiente:
             j = caixa(a, b, c, e)
             if not q[j].size: continue
             if v['janela'] == 'raio': q[j] += np.float32([150, 135, 125]) * float(d < .07 or .16 < d < .26 or .26 <= d < .7 and .5 * (1 - (d - .26) / .44)) * livre[j]
-            for n, (x, y, f, g, h) in enumerate(s.r[:9] if v['janela'] in ('estrelas', 'cadente', 'aviao') else []):
+            for n, (x, y, f, g, h) in enumerate(s.r[:9] if v['janela'] in ('estrelas', 'cadente', 'aviao', 'lua', 'eclipse') else []):
                 brilho((a + x * (c - a), b + y * (e - b) * .7), 1.6 + 1.4 * f, np.float32([235, 235, 225]), max(0, .35 + .65 * np.sin(t * (1.2 + 2.2 * g) + h * 6)))
+        if v['janela'] in ('lua', 'eclipse'): pinta_ceu(q, t, px, py, k, livre, v['janela'])
         x0, y0, x1, y1 = vidros()[0][0], vidros()[0][1], vidros()[3][2], vidros()[3][3]
         if v['janela'] == 'raio' and d < .3: q += np.float32([26, 22, 18]) * float(d < .07 or d > .16) * livre
         if v['janela'] == 'cadente' and d < .7:
