@@ -4,6 +4,8 @@ O comando `/Users/andrehz/Documents/Githubhz/setlists-pj-ev/reels-especiais/voce
 
 ## Antes: ficha da música em `musicas.json`
 - [ ] `titulo`, `disco`, `ano`, `mesa` e `paleta` da música (cor do quarto, pôster, notebook, caderno)
+- [ ] `mesa`: a primeira linha do caderno é a data da postagem, `dd/mm`, igual à do `publicar.json`; mudou a data, refaz o vídeo
+- [ ] `chave` (só se precisar): nome da música em `media/letras/en.json`, quando é diferente do `titulo` do pôster
 - [ ] `clima`: chuva, garoa ou limpo
 - [ ] `cena` da mãe diferente da véspera: porta, perto, ombro, fresta
 - [ ] [auto] `luz`: quarto escuro, porta acesa (0.55 a 0.72)
@@ -46,3 +48,8 @@ O comando `/Users/andrehz/Documents/Githubhz/setlists-pj-ev/reels-especiais/voce
 - [ ] Capa: imagem separada (`capa.py`), nunca dentro do vídeo; frase legível, nome da música em cor viva
 - [ ] Data comemorativa no dia? Música, janela (fogos) e legenda combinando
 - [ ] Ok do Andre antes de publicar
+
+## Trocar um vídeo que já está agendado
+- [ ] Nome novo no `publicar.json` (`-v4`, `-v5`), nunca por cima do antigo: o endereço antigo fica em cache
+- [ ] `2d/subir.sh <ids>` sempre com os ids escritos: sem ids ele sobe tudo que passou no lote
+- [ ] Só dar push do `publicar.json` depois que o `subir.sh` conferir o tamanho no ar

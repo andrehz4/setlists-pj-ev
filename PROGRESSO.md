@@ -4,6 +4,13 @@ Regra: este arquivo guarda o **estado agora** e as últimas ~2 semanas (teto de 
 `scripts/docs/docs.test.mjs`). Sessões mais antigas vão pra `docs/progresso/AAAA-MM.md`. Ao fechar sessão:
 atualizar "Estado agora", escrever a sessão no topo e mover o que passar do teto pro arquivo do mês.
 
+## 30/12, madrugada: Bruno com data no caderno, 31 músicas novas, roupa e instrumentos dos bonecos
+
+- **30 vídeos agendados (31/12 a 29/01) refeitos com a data no caderno da mesa** e conferidos em imagem. Nome novo `-v4` no R2.
+- **31 vídeos novos (30/01 a 01/03/2027)**: fichas em `musicas.json`, letras revisadas em `som/letra-fixa/`. **Os `publicar.json` deles NÃO vão para o git antes do ok do Andre** nas folhas. River Cross, Retrograde e Parting Ways usam trecho escolhido à mão (campo `motivo` em `som/musicas-locais.json`).
+- **Roupa caprichada dos 6 bonecos e 4 instrumentos separados** no Flow (projeto "dez. 28 - 00:03", 0 crédito). Folhas em `/Volumes/SSD Terra Gentil/setlists-pj-ev/reels-especiais/historinha/black/saida/meshy/` (`banda-roupa.jpg`, `instrumentos.jpg`). A guitarra do Eddie foi refeita por foto real; as de Mike, Stone e Jeff ainda são genéricas, esperam foto.
+- **Espera do Andre:** assinar o Meshy ou gerar no 6 Lite; fotos dos instrumentos; o que apagar do Mac; subir ou não 15,8 GB ao Drive.
+
 ## 29/12, tarde: Eddie 3D articulado (foco do Andre: personagem perfeito antes de qualquer história)
 
 - Tudo em `reels-especiais/historinha/black/saida/eddie-tpose/` (fora do git). Modelo novo em T-pose, 28 ossos com nomes Mixamo; filme de 15 s do corpo pronto (`eddie-tpose.mp4`), cabelo ainda antigo.

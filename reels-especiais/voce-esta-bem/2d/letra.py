@@ -6,8 +6,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); SOM = AQUI + '/../som'; SR = 
 fixa = f'{SOM}/letra-fixa/{ide}.json'  # letra e traducao revisadas a mao (todas desde 29/12/2026)
 if os.path.exists(fixa): os.makedirs(SOM + '/letra', exist_ok=True); json.dump(json.load(open(fixa)), open(f'{SOM}/letra/{ide}.json', 'w'), ensure_ascii=False, indent=1); print(ide, 'letra com tempos marcados a mao'); sys.exit()
 mus = next(m for m in json.load(open(AQUI + '/../musicas.json'))['musicas'] if m['id'] == ide); loc = json.load(open(SOM + '/musicas-locais.json'))[ide]; mom = loc['momento']
-site = {k.lower(): v for k, v in json.load(open(AQUI + '/../../../media/letras/en.json')).items()}[mus['titulo'].lower()]; site = '\n'.join(site) if isinstance(site, list) else site
-tr = {k.lower(): v for k, v in json.load(open(AQUI + '/../../../media/letras/pt.json')).items()}.get(mus['titulo'].lower(), ''); tr = tr if isinstance(tr, list) else tr.split('\n')  # mesma ordem de versos do ingles
+site = {k.lower(): v for k, v in json.load(open(AQUI + '/../../../media/letras/en.json')).items()}[mus.get('chave', mus['titulo']).lower()]; site = '\n'.join(site) if isinstance(site, list) else site
+tr = {k.lower(): v for k, v in json.load(open(AQUI + '/../../../media/letras/pt.json')).items()}.get(mus.get('chave', mus['titulo']).lower(), ''); tr = tr if isinstance(tr, list) else tr.split('\n')  # mesma ordem de versos do ingles
 lim = lambda z: re.sub(r"[^a-z0-9]", '', z.lower()); pal = [(p, n) for n, l in enumerate(site.split('\n')) for p in l.split() if lim(p)]
 x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(max(0, mom - loc['inicio'] - .3)), '-t', str(dur + .3), '-i', loc['voz'], '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
 def ouve(dica):  # palavras ouvidas e o par de cada uma no site
