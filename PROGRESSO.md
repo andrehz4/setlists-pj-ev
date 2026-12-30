@@ -4,13 +4,19 @@ Regra: este arquivo guarda o **estado agora** e as últimas ~2 semanas (teto de 
 `scripts/docs/docs.test.mjs`). Sessões mais antigas vão pra `docs/progresso/AAAA-MM.md`. Ao fechar sessão:
 atualizar "Estado agora", escrever a sessão no topo e mover o que passar do teto pro arquivo do mês.
 
+## 30/12, tarde: módulo dos bonecos 3D
+
+- **`reels-especiais/bonecos-3d/` pronto** (README com o caminho da arte ao rosto, `elenco.json`, `conferir_glb.py` testado em 5 modelos). Aproveita o Terra Gentil: esqueleto, redução e movimentos grátis pelo site, e o `rosto.py` de lá (fala, pisca, olha).
+- **Mudou a conta:** 35 créditos por boneco (210 os seis), sem malha Ultra, que se perde na redução para o esqueleto.
+- **Espera do Andre:** ok para refazer as 6 artes de boca FECHADA (hoje entreaberta; o corte da boca pede lábios encostados). **Próximo:** refazer a arte do Eddie de hoje no Flow (0 crédito), gerar no site e levar até a prancha de expressões antes dos outros 5.
+
 ## 30/12, madrugada: Bruno com data no caderno, 31 músicas novas, roupa e instrumentos dos bonecos
 
 - **30 vídeos agendados (31/12 a 29/01) refeitos com a data no caderno da mesa** e conferidos em imagem. Nome novo `-v4` no R2.
 - **31 vídeos novos (30/01 a 01/03/2027)**: fichas em `musicas.json`, letras revisadas em `som/letra-fixa/`. **Os 31 estão gerados e conferidos** (folhas em `/Volumes/SSD Terra Gentil/setlists-pj-ev/reels-especiais/voce-esta-bem/saida/folhas-aprovar/`, mandadas ao Andre). **Aprovados e AGENDADOS em 30/12** (30/01 a 01/03/2027, no ar no R2). Janela ganhou lua cheia (20/02, Yellow Moon) e eclipse (06/02, Retrograde), em `2d/ceu.py`. O trecho a seguir, sobre não enviar, valia antes do ok. **Os `publicar.json` deles NÃO vão para o git antes do ok do Andre** nas folhas. River Cross, Retrograde e Parting Ways usam trecho escolhido à mão (campo `motivo` em `som/musicas-locais.json`).
 - **Roupa caprichada dos 6 bonecos e 4 instrumentos separados** no Flow (projeto "dez. 28 - 00:03", 0 crédito). Folhas em `/Volumes/SSD Terra Gentil/setlists-pj-ev/reels-especiais/historinha/black/saida/meshy/` (`banda-roupa.jpg`, `instrumentos.jpg`). A guitarra do Eddie foi refeita por foto real; as de Mike, Stone e Jeff ainda são genéricas, esperam foto.
-- **Decidido pelo Andre (30/12): Meshy sempre no MELHOR modelo (7.5), em tudo; baixa quando ele assinar.** Guitarra do Eddie já gerada lá (30 créditos, folha `guitarra-eddie-3d.jpg`); **Meshy ASSINADO (Pro, visto em 30/12):** saldo 1.132, dividido com o Terra Gentil, downloads ilimitados, malha Ultra 2K/4K e textura 4K/8K abertas. Guitarra baixada em `/Volumes/SSD Terra Gentil/setlists-pj-ev/reels-especiais/historinha/black/saida/meshy/modelos/guitarra-eddie.glb` (malha padrão, 456 mil faces). **Próximo:** baixar do Flow as 6 artes com roupa e gerar os 6 bonecos (até 40 créditos cada).
-- **Espera do Andre:** ok para gastar até 240 créditos nos 6 bonecos; fotos dos instrumentos; o que apagar do Mac; subir ou não 15,8 GB ao Drive.
+- **Decidido pelo Andre (30/12): Meshy sempre no MELHOR modelo (7.5), em tudo; baixa quando ele assinar.** Guitarra do Eddie já gerada lá (30 créditos, folha `guitarra-eddie-3d.jpg`); **Meshy ASSINADO (Pro, visto em 30/12):** saldo 1.132, dividido com o Terra Gentil, downloads ilimitados, malha Ultra 2K/4K e textura 4K/8K abertas. Guitarra baixada em `/Volumes/SSD Terra Gentil/setlists-pj-ev/reels-especiais/historinha/black/saida/meshy/modelos/guitarra-eddie.glb` (malha padrão, 456 mil faces). **Próximo:** baixar do Flow as 6 artes com roupa e gerar os 6 bonecos pelo módulo `reels-especiais/bonecos-3d/`.
+- **Espera do Andre:** fotos dos instrumentos; o que apagar do Mac; subir ou não 15,8 GB ao Drive.
 
 ## 29/12, tarde: Eddie 3D articulado (foco do Andre: personagem perfeito antes de qualquer história)
 
