@@ -6,7 +6,7 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 
 ## 30/12: tudo de 3D saiu deste repositório (que é público)
 
-- Bonecos, historinha e notas de 3D foram para o repositório privado: `/Users/andrehz/Documents/Githubhz/estudio-animacao/reels-3d/pearl-jam/` (estado em `PROGRESSO.md` de lá).
+- Bonecos, historinha e notas de 3D foram para o repositório privado: `/Users/andrehz/Documents/Githubhz/fabrica-quiz/historias-3d/` (estado em `PROGRESSO.md` de lá).
 - **Regra do Andre:** nada de 3D aqui, nem código, nem guia, nem nota de custo. O histórico antigo do git ainda guarda o que já tinha subido: decisão dele.
 - **29/12, MÍDIA PESADA COPIADA PARA O SSD (nada apagado do Mac)**: 106.020 arquivos fora do git, 38,73 GB, idênticos byte a byte, em `/Volumes/SSD Terra Gentil/setlists-pj-ev/` com os mesmos caminhos do repo. Lista em `/Volumes/SSD Terra Gentil/setlists-pj-ev/_migracao/conferidos-2026-12-29.txt`. Ficaram de fora: perfis temporários do Chrome (podem ter login), venv e atalhos.
   O módulo 3D já lê e grava SÓ no SSD (`onde.py` e `onde.sh`; desligado = para com aviso). Onde este arquivo diz `reels-especiais/historinha/black/saida/`, a pasta em uso é a do SSD. Os outros projetos ainda gravam no Mac: apontar cada um antes de apagar a pasta dele. **Espera do Andre:** o que apagar do Mac (reconferir antes).
