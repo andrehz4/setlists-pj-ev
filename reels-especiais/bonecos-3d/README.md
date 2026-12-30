@@ -14,6 +14,8 @@ documentação do Meshy e do nosso Eddie. **Boneco novo começa por aqui.**
 
 O `rosto.py` de lá está em uso por outra sessão: só ler. Para usar aqui, copiar a versão já commitada, nunca editar lá.
 
+**Cenário:** imagem do Flow no fundo e boneco 3D na frente, estudo em `CENARIO.md` (ainda não testado aqui).
+
 ## O caminho
 
 | # | Passo | Onde | Crédito |
