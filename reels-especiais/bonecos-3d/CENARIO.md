@@ -29,6 +29,34 @@ Código, só leitura, em `/Users/andrehz/Documents/Githubhz/instagram-terragenti
 sombra, câmera), `compor.py` (colagem e fundo vivo), `olhar.py` (cabeça mirando quem escuta).
 Prova: `/Users/andrehz/Documents/Githubhz/instagram-terragentil/saida/elenco-meshy/prova-tres/prova-cenario-foto.mp4`.
 
+## Receita, respondida pela sessão que fez (30/12)
+
+**Flow:** Nano Banana 3, 2K, 9:16, raciocínio Alto, 0 crédito. Saiu no primeiro pedido, com 2 opções (uma perdeu a porta da casa).
+O pedido da cena-alvo se perdeu; o de esvaziar, com a cena-alvo como referência, segue esta forma:
+
+> Edit this image: keep exactly the same camera, framing, light, sky, [cada coisa que fica]. Remove [cada personagem e objeto que
+> sai]. Fill in what was behind the characters naturally: [o que há atrás]. No people, no characters, no text other than [a placa].
+
+**Câmera:** conta com medidas lidas no olho, sem calibrar.
+- Escolher na cena-alvo um personagem de altura conhecida e marcar pés e topo da cabeça. Supor a câmera a 1,75 m, na horizontal.
+- Horizonte: altura da câmera / altura da pessoa = (y dos pés - y do horizonte) / altura da pessoa em pixels.
+- Distância = foco em pixels x altura da pessoa / altura em pixels. Lente 42 com sensor vertical 36 foi escolha, não medida.
+- A câmera fica reta e o horizonte se ajusta pelo `shift_y`, para as linhas verticais não tombarem.
+- Casou para quem está nos pés medidos. **Em outra profundidade ninguém conferiu:** com a banda espalhada no palco, conferir cada um.
+
+**Erros que já custaram tempo lá:**
+- Sombra invisível: o valor de luz cheia (`L0`) tem de somar todas as luzes.
+- Sombra longa passou por cima da cerca da imagem: sol mais alto e plano de sombra cortado antes do objeto.
+- Pé na borda do canteiro: recuar o boneco.
+- Juntar **fora** do Blender, com PNG transparente: a conversão de cor dele altera a imagem.
+- Resplendor desligado com transparência (precaução, não testado). Limitar o recorte para não sair da imagem.
+
+**Close:** desfoque de 3,2 px nas pessoas e 1,6 px no Gentileza, conferido só em quadros parados e reduzidos. Eles vão gerar
+imagens próprias por ângulo: olhar o resultado antes de decidir o nosso.
+
+**Peça na frente do boneco (ainda não feito lá):** pedir ao Flow a mesma cena com e sem a peça, tirar a máscara da diferença
+e colar depois do boneco, com o mesmo recorte. Se alguém encosta na peça, ela é 3D.
+
 ## O limite
 
 - A câmera aproxima, afasta e desliza, mas **não dá a volta** no personagem. Outro ângulo pede outra imagem.
