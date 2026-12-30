@@ -55,7 +55,7 @@ def main(saida):
     i = 0
     for p, n in PLANOS:
         for q in range(n):
-            im = Image.open(os.path.join(AQUI, 'saida', f'q{p}', f'{q:04d}.png')).convert('RGBA').resize((W, H), Image.LANCZOS)
+            im = Image.open(os.path.join(AQUI, os.environ.get('QUADROS', 'saida'), f'q{p}', f'{q:04d}.png')).convert('RGBA').resize((W, H), Image.LANCZOS)
             titulo(im, i / FPS); legenda(im, i / FPS); ff.stdin.write(im.convert('RGB').tobytes()); i += 1
     ff.stdin.close(); sys.exit(ff.wait())
 

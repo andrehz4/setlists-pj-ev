@@ -28,6 +28,8 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
   Outros planos bons: Drop in the Park 1992 em 1512 e 1540 s (pendurado na estrutura). O trecho precisa ter só ele no quadro.
 - **Banda de hoje** (Jeff, Stone, Eddie, Mike, Boom) em T-pose no Flow, Nano Banana 3, 0 crédito: `eddie-tpose/meshy/banda-hoje.jpg` (captura; os 2K estão no projeto do Flow de 28/12). Só o Mike usou o Eddie de frente como guia; nos outros entrou o de costas, conferir a miniatura antes de gerar.
 - **Black em 3D, estimativa dada (não medida):** 10 a 15 h, uns 2 dias; histórias seguintes 4 a 8 h. Cerca de 430 créditos. Proposta: fazer o Black antes da banda, falta o ok.
+- **Abertura do Black (8 s) refeita com o Eddie de hoje**, 1080x1920, mandada ao Andre: `reels-especiais/historinha/black/saida/novo/abertura-eddie-novo.mp4`. Medido: 14 min de render para 203 quadros (4 s cada, com carga e montagem).
+  Refazer: `maos.py` (dedos separados, grava `cor3.npz`), `prova_pose.py` (poses sem Blender), `prova_nova.sh`, `R3D_ESCALA=100 ./gerar_nova.sh`. Peças: `eddie_pose.py` (esqueleto, mãos por alvo, cabelo duro) e `eddie_blender.py`. Falta: trocar a Ela e o rapaz (ainda bonecos antigos), cabelo ainda sem balanço.
 - **Espera do Andre:** ok do `eddie-5s-acertos.mp4`, estilo da banda, assinar ou não, quem fica na bateria. **Depois:** costas de cada um, Meshy, banda de 1992.
 
 ## 28/12, noite: quadros em 3D no Blender (historinha de Black e "Bruno, você tá bem?")
