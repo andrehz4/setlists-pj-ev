@@ -1,11 +1,13 @@
 """Abertura de Black com o Eddie de 29/12. Uso: blender.sh abertura_nova.py fotos | A|B|C quadro,quadro|inicio-fim [pasta]"""
 import os, sys
 AQUI_ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI_)
+MESHY = os.environ.get('BONECO') == 'meshy'; PASTA = 'meshy' if MESHY else 'novo'   # BONECO=meshy usa o Eddie do Meshy
 import pecas
-pecas.SAIDA = os.path.join(AQUI_, 'saida', 'novo'); os.makedirs(pecas.SAIDA, exist_ok=True)
+pecas.SAIDA = os.path.join(AQUI_, 'saida', PASTA); os.makedirs(pecas.SAIDA, exist_ok=True)
 exec(open(os.path.join(AQUI_, 'abertura.py')).read().split("\nif plano == 'fotos'")[0])
 SAIDA = pecas.SAIDA
-from eddie_blender import Novo
+if MESHY: from meshy_blender import Novo
+else: from eddie_blender import Novo
 antigo, novos = personagem, []
 
 

@@ -49,10 +49,12 @@ class Eddie:
         for S, k in (('Left', 1), ('Right', -1)):
             l = X[:, 0] * k > 0; c = clav * l; w[S + 'Shoulder'] += c * w['Spine2']; w['Spine2'] -= c * w['Spine2']
             e = ss(.414, .504, ax); p = ss(.705, .765, ax); m1 = ss(.845, .875, ax); m2 = ss(.905, .935, ax); A = arm * l; m = A * e * p
-            th = ss(.468, .452, z) * ss(.80, .83, ax) * ss(.945, .925, ax) * ss(.045, .015, X[:, 1])
+            th = self._dedao(X, ax, z)
             w[S + 'Arm'] += A * (1 - e); w[S + 'ForeArm'] += A * e * (1 - p); w[S + 'Polegar'] += m * th; m = m * (1 - th)
             w[S + 'Hand'] += m * (1 - m1); w[S + 'Dedo1'] += m * m1 * (1 - m2); w[S + 'Dedo2'] += m * m1 * m2
         s = sum(w.values()); return {k: v / s for k, v in w.items()}
+
+    def _dedao(self, X, ax, z): return ss(.468, .452, z) * ss(.80, .83, ax) * ss(.945, .925, ax) * ss(.045, .015, X[:, 1])
 
     def _cabelo(self, quantas, lados=12, aneis=30):
         """mechas grossas e fechadas, com sulcos, em cima das guias do cabelo em fios."""
