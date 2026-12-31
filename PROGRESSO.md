@@ -18,7 +18,7 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 
 ## 31/12: reel "pause quando o plugue encaixar" programado para HOJE, 11h
 
-- Ok do Andre (vídeo, legenda e horário). Só Instagram. Ficha em `reels-especiais/trend-plugue/publicar.json`, vídeo no R2 conferido por md5. Quem dispara é o TriggerAll (`publish-reel-especial.yml`, cron `0 14 31 12 *`). Não posta duas vezes.
+- Ok do Andre (vídeo, legenda e horário). Só Instagram. Ficha em `reels-especiais/trend-plugue/publicar.json`, vídeo no R2 conferido por md5. Quem dispara é o TriggerAll (gatilho #073, `publish-reel-especial.yml`, cron `0 14 31 12 *`). Não posta duas vezes.
 - **Próximo passo:** conferir às 11h se saiu (Telegram avisa). Depois, desligar o gatilho no TriggerAll.
 
 ## 30/12: tudo de 3D saiu deste repositório (que é público)
