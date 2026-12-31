@@ -20,12 +20,12 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 
 - **Shows de 2005:** o perfil do fórum só listava os 28 shows do acervo. Agora lista a carreira inteira (1.430, PJ e Eddie solo) com busca e filtro por ano (`forum-js/shows-que-fui.js`).
 - **11/11/2011:** estava "Beira-Rio"; o certo é Zequinha, em Porto Alegre. Corrigido nos dados, nos textos e nas páginas.
-- **Moderador só do Pearl Jam:** papel novo no servidor (repo terra-gentil-app, `backend/app/core/moderacao.py`, variável `MODERADORES` no Railway, formato `pj:<id>`). Edita e apaga só no nosso fórum. Falta pôr o id do Fabiano e aprovar o deploy, se o Railway pedir.
+- **Moderador só do Pearl Jam:** papel novo no servidor (repo terra-gentil-app, `backend/app/core/moderacao.py`, variável `MODERADORES` no Railway, formato `pj:<id>`). Edita e apaga só no nosso fórum. O Pearl Jam Geek já está lá (31/12), no serviço `perpetual-energy` do projeto `zippy-consideration`. Não vê relatórios nem bloqueia usuários.
 
-## 31/12: reel "pause quando o plugue encaixar" programado para HOJE, 11h
+## 31/12: reel "pause quando o plugue encaixar" NO AR desde 31/12, 11h
 
 - Ok do Andre (vídeo, legenda e horário). Só Instagram. Ficha em `reels-especiais/trend-plugue/publicar.json`, vídeo no R2 conferido por md5. Quem dispara é o TriggerAll (gatilho #073, `publish-reel-especial.yml`, cron `0 14 31 12 *`). Não posta duas vezes.
-- **Próximo passo:** conferir às 11h se saiu (Telegram avisa). Depois, desligar o gatilho no TriggerAll.
+- **Próximo passo:** desligar o gatilho #073 no TriggerAll (saiu às 11h00, IG 18173321494468684).
 
 ## 30/12: tudo de 3D saiu deste repositório (que é público)
 

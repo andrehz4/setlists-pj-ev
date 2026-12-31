@@ -107,6 +107,7 @@ dois apps (banco compartilhado) ou separa.
   O pages.dev fica porque os robôs (contrib-curadoria, keep-db-awake, forum-seed) ainda mandam esse Origin.
 - `FORUM_CORS_ORIGIN=https://somaisumfadepearljam.com.br,https://setlists-pj-ev.pages.dev`
 - `FORUM_BOT_KEY` (pro seeder semanal `forum-seed.yml`; sem ela o endpoint fica off)
+- `MODERADORES` (moderador de um site só, `pj:<id>` separado por vírgula; edita e apaga tópico e resposta, sem rotas /admin)
 - `ADMIN_USER_IDS` (Google sub dos admins)
 
 ## Observações
