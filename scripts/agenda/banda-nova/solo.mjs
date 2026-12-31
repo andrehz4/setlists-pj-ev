@@ -2,6 +2,7 @@
 // mesmo cadastrado na banda e com perfil próprio (Lenny Prado, Daniel Lima). Só lê o disco, como o itens.mjs.
 import { ABERTURAS_VEDDER } from "../vedder/voz-vedder.mjs";
 import { slugArtista } from "../vedder/artista.mjs";
+import { separarCantores } from "../vedder/perfis.mjs";
 import { VOZES, arquivoDaFala, nomeFalado } from "../redes/voz.mjs";
 
 const DIAS_LEITURA = 3;
@@ -27,6 +28,7 @@ export function conferirSolo(c, ctx) {
   return [
     { id: "voz", nome: "Voz do story", ok: !faltam, info: faltam ? `faltam ${faltam} de ${falas.length} falas` : `${falas.length} falas` },
     { id: "foto", nome: "Foto real", ok: ctx.tem(`media/agenda/fotos/${slugArtista(c.nome)}.jpg`), info: "" },
+    { id: "card", nome: "Card no site", ok: separarCantores(ctx.bandas || []).cantores.some((x) => x.nome === c.nome), info: "falta resumo" },
     { id: "marcacao", nome: "Marcação no story", ok: Boolean(c.conta || c.contaBanda), info: `@${c.conta || c.contaBanda}${c.conta ? "" : " (da banda)"}` },
     { id: "leitura", nome: "Perfil lido", aviso: true, ok: dias !== null && dias <= DIAS_LEITURA,
       info: dias === null ? `sem leitura própria, vem pelos posts da banda ${c.banda || "?"}` : dias > DIAS_LEITURA ? `parado há ${dias} dias, vem pelos posts da banda ${c.banda || "?"}` : "em dia" },

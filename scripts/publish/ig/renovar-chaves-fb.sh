@@ -20,4 +20,6 @@ P=$(curl -s "https://graph.facebook.com/v21.0/$PAGINA?fields=access_token&access
 [ ${#P} -gt 100 ] || { echo "não veio o token da Página (confira pages_show_list)"; exit 1; }
 
 printf %s "$U" | gh secret set IG_LEITURA_TOKEN && echo "IG_LEITURA_TOKEN salvo: ${#U} caracteres"
+# A mesma chave de leitura serve ao fabrica-quiz (privado); falha lá não impede a da Página
+printf %s "$U" | gh secret set IG_LEITURA_TOKEN -R andrehz4/fabrica-quiz && echo "IG_LEITURA_TOKEN salvo no fabrica-quiz" || echo "AVISO: não salvou no fabrica-quiz"
 printf %s "$P" | gh secret set FB_PAGE_TOKEN && echo "FB_PAGE_TOKEN salvo: ${#P} caracteres"

@@ -21,6 +21,6 @@ export async function lerContexto() {
     const f = naRaiz(`media/reels-clips/covers/${conta}/clips.json`);
     return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")).clips.length : 0;
   };
-  return { bandas, ctx: { shows: agenda.shows, infos: agenda.bandas || {}, agora: Date.now(), slugs: slugsDasPaginas(),
+  return { bandas, ctx: { bandas, shows: agenda.shows, infos: agenda.bandas || {}, agora: Date.now(), slugs: slugsDasPaginas(),
     tem: (p) => fs.existsSync(naRaiz(p)), temAbs: (p) => fs.existsSync(p), trechos } };
 }

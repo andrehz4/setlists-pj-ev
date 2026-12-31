@@ -13,6 +13,7 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 - Resposta à banda enviada por e-mail em 30/12, com o passo a passo da página. **Prometido nela:** colocar o usuário Pearl Jam Geek como moderador do fórum. Hoje o fórum só tem administrador geral, falta criar o papel.
 - **Vistoria de todas as bandas e cantores solo (30/12, fim da noite):** voz do story da Bugs gravada (46 falas). Tchopu ganhou página `/setlist/tchopu/`, logo e rascunho de mensagem. O `banda:conferir` agora lista os cantores solo (Sérgio, Lenny, Daniel, Eddu): os quatro com voz e foto.
 - Agenda corrigida: The Homer 19/02 não existia, Eddu 30/01 é no Teatro Eva Wilma, Tchopu 23/01 é na Barra (casa a confirmar). Teste `agenda-precinho-e-amanha`.
+- 31/12: `/agenda/` ganhou a seção "Os cantores solo", com card próprio para os quatro (`scripts/agenda/vedder/perfis.mjs`). `renovar-chaves-fb.sh` também salva a chave de leitura no fabrica-quiz; a atual vence em 18/02/2027.
 - **Falta:** tutorial da Bugs e da Tchopu; vídeos da Tchopu (secret `IG_LEITURA_TOKEN` no fabrica-quiz). O @ do Lenny parou de ser lido pela API em 13/12.
 
 ## 30/12: tudo de 3D saiu deste repositório (que é público)

@@ -21,6 +21,7 @@ import { separarSuspeitos, linhaSuspeito } from "./suspeitos/index.mjs";
 import { separarSemProva } from "./prova/index.mjs";
 import { marcarVedder } from "./vedder/classificar.mjs";
 import { creditarArtista, juntarVedder } from "./vedder/artista.mjs";
+import { separarCantores } from "./vedder/perfis.mjs";
 import { fotoDoArtista } from "./vedder/foto.mjs";
 
 const args = process.argv.slice(2);
@@ -95,7 +96,7 @@ async function main() {
   await gravarEstado(ESTADO, { atualizado: new Date().toISOString(), bandas: infos, oficial, shows });
   await gravarEstado(PENDENTES, pendentes);
   await fs.mkdir(naRaiz("agenda"), { recursive: true });
-  await fs.writeFile(naRaiz("agenda/index.html"), paginaAgenda({ shows, bandas, oficial, hoje, fotos: fotosExistentes(bandas) }));
+  await fs.writeFile(naRaiz("agenda/index.html"), paginaAgenda({ shows, bandas, oficial, hoje, fotos: fotosExistentes([...bandas, ...separarCantores(bandas).cantores]) }));
   await fs.writeFile(naRaiz("sitemap.xml"), aplicarSitemap(await fs.readFile(naRaiz("sitemap.xml"), "utf8"), hoje));
   await commitAndPush(["media/agenda/", "agenda/", "sitemap.xml", `${PASTA}/`], `agenda: ${shows.length} show(s), ${novos.length} novo(s) ${hoje}`, { dry: NO_GIT });
   if (oficiaisNovos.length) {

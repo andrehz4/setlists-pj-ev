@@ -39,5 +39,5 @@ test("cantores solo: um por nome, todos com voz, foto e marcação; cadastro nov
   assert.equal(new Set(todos.map((c) => c.nome)).size, todos.length);
   for (const c of todos) assert.deepEqual(ids(pendencias(conferirSolo(c, ctx))), [], c.nome);
   const [novo] = cantoresSolo([{ conta: "nova", nome: "Nova", vedder: { nome: "Fulano", conta: null } }]);
-  assert.deepEqual(ids(pendencias(conferirSolo(novo, VAZIO))), ["voz", "foto"]);
+  assert.deepEqual(ids(pendencias(conferirSolo(novo, VAZIO))), ["voz", "foto", "card"]);
 });

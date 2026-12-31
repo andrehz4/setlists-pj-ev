@@ -5,6 +5,7 @@ import fs from "node:fs";
 import { pagina, esc, SITE_BASE } from "../seo/layout.mjs";
 import { diaBRT } from "../lib/brt.mjs";
 import { secaoOficial, secaoBasico, eventoOficialLd } from "./pagina-oficial.mjs";
+import { separarCantores, showsDoCard } from "./vedder/perfis.mjs";
 import { calendario, proximo, ig, plural } from "./pagina-mes.mjs";
 
 const CSS = fs.readFileSync(new URL("./agenda.css", import.meta.url), "utf8");
@@ -41,21 +42,21 @@ function coresDasBandas(bandas, shows) {
 }
 
 const bandaHTML = (b, n, cor, foto) => `<li class="ag-banda ag-bg-${cor[b.conta]}${foto ? " ag-banda--foto" : ""}">
-${foto ? `<div class="ag-banda-foto"><img src="${esc(foto)}" alt="Foto da banda ${esc(b.nome)}" width="640" height="480" loading="lazy" decoding="async"></div>\n` : ""}${b.desde ? `<p class="ag-banda-desde">desde <span>${esc(b.desde)}</span></p>` : ""}
-<h3 class="ag-banda-nome"><a href="${ig(b.conta)}" rel="nofollow">${esc(b.nome)}</a></h3>
+${foto ? `<div class="ag-banda-foto"><img src="${esc(foto)}" alt="Foto ${b.artista ? "de" : "da banda"} ${esc(b.nome)}" width="640" height="480" loading="lazy" decoding="async"></div>\n` : ""}${b.desde ? `<p class="ag-banda-desde">desde <span>${esc(b.desde)}</span></p>` : ""}
+<h3 class="ag-banda-nome"><a href="${ig(b.insta || b.conta)}" rel="nofollow">${esc(b.nome)}</a></h3>
 <p class="ag-banda-cidade">${esc(b.cidade)}/${esc(b.uf)}</p>
 <p class="ag-banda-resumo">${esc(b.resumo)}</p>
-<p class="ag-banda-rodape"><span>${n ? plural(n, "show na agenda", "shows na agenda") : "sem datas no momento"}</span><span class="ag-banda-links"><a href="${ig(b.conta)}" rel="nofollow">@${esc(b.conta)}</a>${b.site ? `<a href="${esc(b.site)}" rel="nofollow noopener">site</a>` : ""}</span></p>
+<p class="ag-banda-rodape"><span>${n ? plural(n, "show na agenda", "shows na agenda") : "sem datas no momento"}</span><span class="ag-banda-links"><a href="${ig(b.insta || b.conta)}" rel="nofollow">@${esc(b.insta || b.conta)}</a>${b.site ? `<a href="${esc(b.site)}" rel="nofollow noopener">site</a>` : ""}</span></p>
 </li>`;
 
 export function paginaAgenda({ shows, bandas, oficial = [], hoje = diaBRT(), fotos = {} }) {
   const publicos = shows.filter((s) => !s.fechado && s.data >= hoje)
     .sort((a, b) => a.data.localeCompare(b.data) || a.nome.localeCompare(b.nome));
   const ofi = oficial.filter((o) => o.data >= hoje).sort((a, b) => a.data.localeCompare(b.data));
-  const cor = coresDasBandas(bandas, publicos);
+  const quem = separarCantores(bandas);
+  const cor = coresDasBandas([...bandas, ...quem.cantores], publicos);
+  const cards = (lista) => `<ul class="ag-bandas">\n${lista.map((b) => bandaHTML(b, showsDoCard(b, publicos), cor, fotos[b.conta])).join("\n")}\n</ul>`;
   const cal = calendario(publicos, { hoje, cor });
-  const porBanda = {};
-  for (const s of publicos) porBanda[s.banda] = (porBanda[s.banda] || 0) + 1;
   const corpo = `<main class="ag">
 <div class="ag-hero">
 <div class="ag-hero-tit">
@@ -63,7 +64,7 @@ export function paginaAgenda({ shows, bandas, oficial = [], hoje = diaBRT(), fot
 </div>
 <div class="ag-hero-txt">
 <p class="ag-intro">Onde ver Pearl Jam ao vivo: a turnê oficial da banda e do Eddie Vedder, e a agenda das bandas cover e tributo pelo Brasil, lida dos perfis oficiais delas no Instagram. Confirme sempre no post da banda antes de sair de casa.</p>
-<nav class="ag-atalhos" aria-label="Nesta página"><a href="#oficial">Turnê oficial</a><a href="#agenda">Bandas cover <span>${publicos.length}</span></a><a href="#bandas">As bandas</a></nav>
+<nav class="ag-atalhos" aria-label="Nesta página"><a href="#oficial">Turnê oficial</a><a href="#agenda">Bandas cover <span>${publicos.length}</span></a><a href="#bandas">As bandas</a>${quem.cantores.length ? '<a href="#cantores">Cantores solo</a>' : ""}</nav>
 </div>
 </div>
 ${proximo(publicos, hoje)}
@@ -79,11 +80,15 @@ ${cal.html}
 <section class="ag-sec" id="bandas" aria-labelledby="ag-t-bandas">
 <p class="ag-kicker">quem toca</p>
 <h2 class="ag-h2" id="ag-t-bandas">As bandas cover</h2>
-<ul class="ag-bandas">
-${bandas.map((b) => bandaHTML(b, porBanda[b.conta] || 0, cor, fotos[b.conta])).join("\n")}
-</ul>
+${cards(quem.bandas)}
 </section>
-
+${quem.cantores.length ? `
+<section class="ag-sec" id="cantores" aria-labelledby="ag-t-cantores">
+<p class="ag-kicker">tributo ao Eddie Vedder</p>
+<h2 class="ag-h2" id="ag-t-cantores">Os cantores solo</h2>
+${cards(quem.cantores)}
+</section>
+` : ""}
 ${secaoBasico()}
 
 <aside class="ag-cta">
