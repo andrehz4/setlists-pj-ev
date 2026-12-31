@@ -24,6 +24,8 @@ validar o formato. Quando o Andre aprovar e colocar crédito na API, liga o auto
 
 ## Modo manual (atual, grátis)
 
+**Desligado desde 31/12/2026** a pedido do dono. Religar: `zsh scripts/publish/x/mac/instalar.sh`.
+
 Às 11h o Mac monta o kit (notícias das últimas 24h, máx. 4, às 12/14/16/18h + cápsula do dia às 20h05), toca o aviso e
 abre o Claude com `/x-hoje`. Ele agenda cada post no agendador nativo do X; o Andre só clica em Schedule. Dia sem
 sessão é descartado. Só a 1a notícia do dia leva o link da matéria (o X entrega menos post com link); as outras e a cápsula dizem "link na bio". Teste desde 2026-09-30: rever com as estatísticas do X.
