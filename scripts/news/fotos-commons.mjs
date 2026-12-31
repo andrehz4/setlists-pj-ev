@@ -29,7 +29,7 @@ const ALVOS = [
   { subject: "boom-gaspar", prefixo: "bg", termos: ["Boom Gaspar"] },
   { subject: "banda", prefixo: "pj", termos: ["Pearl Jam concert", "Pearl Jam live", "Pearl Jam band"] },
 ];
-const UA = { "User-Agent": "smufdpj-acervo/1.0 (fan project; contato eng.andrehz@gmail.com)" };
+const UA = { "User-Agent": "smufdpj-acervo/1.0 (fan project; https://somaisumfadepearljam.com.br)" };
 
 async function buscar() {
   const vistos = new Map();

@@ -16,18 +16,22 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 - 31/12: `/agenda/` ganhou a seção "Os cantores solo", com card próprio para os quatro (`scripts/agenda/vedder/perfis.mjs`). `renovar-chaves-fb.sh` também salva a chave de leitura no fabrica-quiz e recusa chave curta. **Chave nova salva em 31/12, não expira** (leitura testada; a da Página ainda não passou por um post).
 - **Falta:** tutorial da Bugs e da Tchopu; vídeos da Tchopu (a chave já está lá; o GitHub parou de rodar os projetos privados por limite ou pagamento, desde cerca de 27/12). O @ do Lenny parou de ser lido pela API em 13/12.
 
+## 31/12: kit do X das 11h NÃO está rodando
+
+- `com.smufdpj.x-kit` falha todo dia com "can't open input file": o macOS barra tarefa agendada dentro de `Documents`. Conserto: dar Acesso Total ao Disco ao `/bin/zsh` ou levar o disparador para fora de Documents (como em `scripts/forum-copia/`). Falta decidir com o dono.
+
 ## 31/12 tarde: retorno do Fabiano (banda Bugs) sobre o site e o fórum
 
 - **Shows de 2005:** o perfil do fórum só listava os 28 shows do acervo. Agora lista a carreira inteira (1.430, PJ e Eddie solo) com busca e filtro por ano (`forum-js/shows-que-fui.js`).
 - **11/11/2011:** estava "Beira-Rio"; o certo é Zequinha, em Porto Alegre. Corrigido nos dados, nos textos e nas páginas.
 - **Moderador só do Pearl Jam:** papel novo no servidor (repo terra-gentil-app, `backend/app/core/moderacao.py`, variável `MODERADORES` no Railway, formato `pj:<id>`). Edita e apaga só no nosso fórum. O Pearl Jam Geek já está lá (31/12), no serviço `perpetual-energy` do projeto `zippy-consideration`. Não vê relatórios nem bloqueia usuários.
 - **Conta da página no fórum:** agora "Só Mais Um Fã" com o selo (`media/marca/avatar-forum.jpg`). O login pelo Google regravava nome e foto por cima; corrigido e publicado em 31/12 no terra-gentil-app (`auth_service.py`, com teste).
-- Resposta ao Fabiano enviada em 31/12 à tarde. Ideia em aberto: cópia diária do banco do fórum (o plano grátis não tem backup).
+- Resposta ao Fabiano enviada em 31/12 à tarde. Cópia diária do fórum instalada no Mac (12h30): `scripts/forum-copia/README.md`.
 
 ## 31/12: reel "pause quando o plugue encaixar" NO AR desde 31/12, 11h
 
 - Ok do Andre (vídeo, legenda e horário). Só Instagram. Ficha em `reels-especiais/trend-plugue/publicar.json`, vídeo no R2 conferido por md5. Quem dispara é o TriggerAll (gatilho #073, `publish-reel-especial.yml`, cron `0 14 31 12 *`). Não posta duas vezes.
-- **Próximo passo:** desligar o gatilho #073 no TriggerAll (saiu às 11h00, IG 18173321494468684).
+- **Próximo passo:** nenhum: saiu às 11h00 (IG 18173321494468684) e o gatilho #073 ficou sem horário.
 
 ## 30/12: tudo de 3D saiu deste repositório (que é público)
 
