@@ -888,5 +888,65 @@
         "observacao": ""
       }
     ]
+  },
+  "https://www.instagram.com/p/DhljYxdphAa/": {
+    "lidoEm": "2026-12-31T03:08:59Z",
+    "nota": "Agenda janeiro 2027 (ano na arte). Casas pelo @ da legenda. Rock Club = barrockclub.",
+    "shows": [
+      {
+        "dia": 8,
+        "mes": 1,
+        "hora": "",
+        "casa": "capivarasrockbar",
+        "cidade": "Ponta Grossa",
+        "uf": "PR",
+        "observacao": ""
+      },
+      {
+        "dia": 9,
+        "mes": 1,
+        "hora": "",
+        "casa": "torkandroll",
+        "cidade": "Curitiba",
+        "uf": "PR",
+        "observacao": ""
+      },
+      {
+        "dia": 22,
+        "mes": 1,
+        "hora": "",
+        "casa": "theblackhorsegastropub",
+        "cidade": "Barueri",
+        "uf": "SP",
+        "observacao": ""
+      },
+      {
+        "dia": 23,
+        "mes": 1,
+        "hora": "",
+        "casa": "barrockclub",
+        "cidade": "São Bernardo do Campo",
+        "uf": "SP",
+        "observacao": ""
+      },
+      {
+        "dia": 29,
+        "mes": 1,
+        "hora": "",
+        "casa": "santorockbar",
+        "cidade": "Santo André",
+        "uf": "SP",
+        "observacao": ""
+      },
+      {
+        "dia": 30,
+        "mes": 1,
+        "hora": "",
+        "casa": "buxixorockbar",
+        "cidade": "Mogi das Cruzes",
+        "uf": "SP",
+        "observacao": ""
+      }
+    ]
   }
 }
