@@ -16,6 +16,11 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 - 31/12: `/agenda/` ganhou a seção "Os cantores solo", com card próprio para os quatro (`scripts/agenda/vedder/perfis.mjs`). `renovar-chaves-fb.sh` também salva a chave de leitura no fabrica-quiz e recusa chave curta. **Chave nova salva em 31/12, não expira** (leitura testada; a da Página ainda não passou por um post).
 - **Falta:** tutorial da Bugs e da Tchopu; vídeos da Tchopu (a chave já está lá; o GitHub parou de rodar os projetos privados por limite ou pagamento, desde cerca de 27/12). O @ do Lenny parou de ser lido pela API em 13/12.
 
+## 31/12: reel "pause quando o plugue encaixar" programado para HOJE, 11h
+
+- Ok do Andre (vídeo, legenda e horário). Só Instagram. Ficha em `reels-especiais/trend-plugue/publicar.json`, vídeo no R2 conferido por md5. Quem dispara é o TriggerAll (`publish-reel-especial.yml`, cron `0 14 31 12 *`). Não posta duas vezes.
+- **Próximo passo:** conferir às 11h se saiu (Telegram avisa). Depois, desligar o gatilho no TriggerAll.
+
 ## 30/12: tudo de 3D saiu deste repositório (que é público)
 
 - Bonecos, historinha e notas de 3D foram para o repositório privado: `/Users/andrehz/Documents/Githubhz/fabrica-quiz/historias-3d/` (estado em `PROGRESSO.md` de lá).
