@@ -10,6 +10,7 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 - **Novo:** `media/agenda/manuais.json`, para show que a banda informou e não está em post (`scripts/agenda/manuais.mjs`). A hora do show agora vence a da abertura do bar.
 - Página `/setlist/bugs/` com a banda tocando no fundo (Black e Sirens ao vivo). 11 trechos no acervo e no R2, prontos também para o reel da agenda.
 - **Checklist de banda nova:** `scripts/agenda/banda-nova/` + `npm run banda:conferir`. Hoje faltam peças na Bugs (voz, tutorial) e no Tchopu (página de setlist, logo, vídeos, tutorial, mensagem).
+- Resposta à banda enviada por e-mail em 30/12, com o passo a passo da página. **Prometido nela:** colocar o usuário Pearl Jam Geek como moderador do fórum. Hoje o fórum só tem administrador geral, falta criar o papel.
 - **Falta:** voz do story com o nome da banda (workflow `agenda-voz.yml`, gasta crédito do ElevenLabs), antes de 16/01.
 
 ## 30/12: tudo de 3D saiu deste repositório (que é público)
