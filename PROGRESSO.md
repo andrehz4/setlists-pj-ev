@@ -16,6 +16,12 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 - 31/12: `/agenda/` ganhou a seção "Os cantores solo", com card próprio para os quatro (`scripts/agenda/vedder/perfis.mjs`). `renovar-chaves-fb.sh` também salva a chave de leitura no fabrica-quiz e recusa chave curta. **Chave nova salva em 31/12, não expira** (leitura testada; a da Página ainda não passou por um post).
 - **Falta:** tutorial da Bugs e da Tchopu; vídeos da Tchopu (a chave já está lá; o GitHub parou de rodar os projetos privados por limite ou pagamento, desde cerca de 27/12). O @ do Lenny parou de ser lido pela API em 13/12.
 
+## 31/12 tarde: retorno do Fabiano (banda Bugs) sobre o site e o fórum
+
+- **Shows de 2005:** o perfil do fórum só listava os 28 shows do acervo. Agora lista a carreira inteira (1.430, PJ e Eddie solo) com busca e filtro por ano (`forum-js/shows-que-fui.js`).
+- **11/11/2011:** estava "Beira-Rio"; o certo é Zequinha, em Porto Alegre. Corrigido nos dados, nos textos e nas páginas.
+- **Moderador só do Pearl Jam:** papel novo no servidor (repo terra-gentil-app, `backend/app/core/moderacao.py`, variável `MODERADORES` no Railway, formato `pj:<id>`). Edita e apaga só no nosso fórum. Falta pôr o id do Fabiano e aprovar o deploy, se o Railway pedir.
+
 ## 31/12: reel "pause quando o plugue encaixar" programado para HOJE, 11h
 
 - Ok do Andre (vídeo, legenda e horário). Só Instagram. Ficha em `reels-especiais/trend-plugue/publicar.json`, vídeo no R2 conferido por md5. Quem dispara é o TriggerAll (gatilho #073, `publish-reel-especial.yml`, cron `0 14 31 12 *`). Não posta duas vezes.

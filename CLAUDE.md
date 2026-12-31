@@ -51,6 +51,9 @@ Validar mudança no pipeline = `npm test` + `node mock-ig/run.mjs feed` com iten
 - Gerador de setlist (`setlist-ibirapuera/`, futuras páginas de banda cover): aqui só a versão COMPACTADA
   (`gerador.<hash>.js`). O fonte, os testes e o publicador moram no repo PRIVADO `fabrica-quiz/geradores/setlist`
   (README lá). Nunca trazer fonte legível do gerador pra cá; mexer lá e rodar `npm run setlist:publicar` no fabrica-quiz.
+- "Shows que você esteve" (perfil do fórum): tela em `forum-js/shows-que-fui.js`, dados em `media/shows-carreira.json`
+  (carreira inteira, gerado por `node scripts/forum-shows/gerar.mjs` a partir de `media/setlistfm/`). O `media/shows.json`
+  segue só com o acervo do site.
 - `backend/`: cópia do fórum que ficou para trás; produção roda `terra-gentil-app/backend` (ver `backend/DEPLOY-RAILWAY.md`).
 
 ## Arquivos de estado (media/news/), todos versionados no git

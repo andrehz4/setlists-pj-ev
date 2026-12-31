@@ -858,7 +858,7 @@ function renderPost(p, isRoot, opUserId) {
         <div class="post-tools">
           ${quoteBtn}
           <button class="report-btn" data-id="${san(p.id)}">⚑ Reportar</button>
-          ${(_user && (_user.is_admin || _user.user_id === p.user_id))
+          ${(_user && (_user.is_admin || (_user.modera || []).includes("pj") || _user.user_id === p.user_id))
             ? `<button class="edit-btn" data-id="${san(p.id)}" data-kind="${isRoot ? "topic" : "post"}">✎ Editar</button>`
               + `<button class="delete-btn" data-id="${san(p.id)}" data-kind="${isRoot ? "topic" : "post"}" style="color:var(--pj)">🗑 Apagar</button>`
             : ""}

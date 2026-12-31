@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://perpetual-energy-production-1a69.up.railway.app">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
 <script src="/purify.min.js"></script>
+<script src="/forum-js/shows-que-fui.js"></script>
 <style>
 :root {
   --bg: #0a0908; --bg-card: #141210; --bg-card-hover: #1b1915;
@@ -316,7 +317,7 @@ let _currentProfileData = null;
 let _showsCatalogCache = null;
 async function loadShowsCatalog() {
   if (_showsCatalogCache) return _showsCatalogCache;
-  try { const r = await fetch("/media/shows.json"); if (r.ok) _showsCatalogCache = await r.json(); } catch (_) {}
+  try { const r = await fetch("/media/shows-carreira.json"); if (r.ok) _showsCatalogCache = await r.json(); } catch (_) {}
   return _showsCatalogCache || { shows: [] };
 }
 
@@ -652,13 +653,7 @@ async function openEditProfile() {
       </div>
       <div>
         <label style="display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:6px">Shows que você esteve · <b id="ep_shows_count" style="color:var(--pj)">${attended.size}</b></label>
-        <div id="ep_shows" style="max-height:200px;overflow-y:auto;border:1px solid var(--divider);background:var(--bg-card-sunk);padding:6px">
-          ${allShows.map(s => `
-            <label style="display:flex;align-items:center;gap:8px;padding:5px 6px;cursor:pointer;border-bottom:1px dotted var(--divider);font-family:var(--font-mono);font-size:11px">
-              <input type="checkbox" value="${s.id}" ${attended.has(s.id) ? "checked" : ""}>
-              <span style="flex:1">${(s.artist+' · '+_fmtDateBR(s.date)+' · '+s.venue+', '+s.city).replace(/[<>]/g,'')}</span>
-            </label>`).join("")}
-        </div>
+        <div id="ep_shows"></div>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px">
         <span id="ep_err" style="font-family:var(--font-mono);font-size:11px;color:var(--pj)"></span>
@@ -672,10 +667,7 @@ async function openEditProfile() {
 
   const shows = modal.querySelector("#ep_shows");
   const countEl = modal.querySelector("#ep_shows_count");
-  shows.addEventListener("change", () => {
-    const n = shows.querySelectorAll("input:checked").length;
-    countEl.textContent = n;
-  });
+  const lista = ShowsQueFui.montar(shows, allShows, attended, n => { countEl.textContent = n; });
 
   modal.querySelector("#ep_cancel").addEventListener("click", () => modal.remove());
   modal.addEventListener("click", e => { if (e.target === modal) modal.remove(); });
@@ -689,7 +681,7 @@ async function openEditProfile() {
       birth_year:   modal.querySelector("#ep_year").value ? parseInt(modal.querySelector("#ep_year").value, 10) : null,
       email:        modal.querySelector("#ep_email").value.trim(),
       bio:          modal.querySelector("#ep_bio").value.trim(),
-      shows_attended: Array.from(shows.querySelectorAll("input:checked")).map(i => i.value),
+      shows_attended: lista.ids(),
     };
     if (payload.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
       err.textContent = "Email inválido"; return;
