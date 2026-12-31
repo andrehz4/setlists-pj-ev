@@ -21,7 +21,7 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 - **Shows de 2005:** o perfil do fórum só listava os 28 shows do acervo. Agora lista a carreira inteira (1.430, PJ e Eddie solo) com busca e filtro por ano (`forum-js/shows-que-fui.js`).
 - **11/11/2011:** estava "Beira-Rio"; o certo é Zequinha, em Porto Alegre. Corrigido nos dados, nos textos e nas páginas.
 - **Moderador só do Pearl Jam:** papel novo no servidor (repo terra-gentil-app, `backend/app/core/moderacao.py`, variável `MODERADORES` no Railway, formato `pj:<id>`). Edita e apaga só no nosso fórum. O Pearl Jam Geek já está lá (31/12), no serviço `perpetual-energy` do projeto `zippy-consideration`. Não vê relatórios nem bloqueia usuários.
-- **Conta da página no fórum:** agora "Só Mais Um Fã" com o selo (`media/marca/avatar-forum.jpg`). ATENÇÃO: o login pelo Google regrava nome e foto; a correção está pronta e testada no terra-gentil-app (`auth_service.py`), falta publicar. Até lá, não entrar no fórum com essa conta.
+- **Conta da página no fórum:** agora "Só Mais Um Fã" com o selo (`media/marca/avatar-forum.jpg`). O login pelo Google regravava nome e foto por cima; corrigido e publicado em 31/12 no terra-gentil-app (`auth_service.py`, com teste).
 - Resposta ao Fabiano enviada em 31/12 à tarde. Ideia em aberto: cópia diária do banco do fórum (o plano grátis não tem backup).
 
 ## 31/12: reel "pause quando o plugue encaixar" NO AR desde 31/12, 11h
