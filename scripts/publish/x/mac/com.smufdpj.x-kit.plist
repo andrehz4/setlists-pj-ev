@@ -5,8 +5,10 @@
   <key>Label</key><string>com.smufdpj.x-kit</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/bin/zsh</string>
-    <string>/Users/andrehz/Documents/Githubhz/setlists-pj-ev/scripts/publish/x/mac/x-kit.sh</string>
+    <string>/usr/bin/open</string>
+    <string>-a</string>
+    <string>Terminal</string>
+    <string>/Users/andrehz/Library/Application Support/smufdpj/x-kit/x-kit.command</string>
   </array>
   <key>StartCalendarInterval</key>
   <dict><key>Hour</key><integer>11</integer><key>Minute</key><integer>0</integer></dict>

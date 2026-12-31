@@ -20,7 +20,7 @@ validar o formato. Quando o Andre aprovar e colocar crédito na API, liga o auto
 | `kit-do-dia.mjs` | MODO MANUAL: monta `.x-kit/<dia>/` (texto com link da matéria, imagens, horário) |
 | `conferir.mjs` | confere os textos finais do kit (<= 280, link, sem travessão, sem corte) |
 | `ROTINA-X-HOJE.md` | passo a passo do comando `/x-hoje` (Claude agenda no X pelo navegador, Andre clica Schedule) |
-| `mac/` | tarefa do Mac às 11h (launchd `com.smufdpj.x-kit`): roda o kit, avisa e abre o Claude. `instalar.sh` / `desinstalar.sh` |
+| `mac/` | tarefa do Mac às 11h (launchd `com.smufdpj.x-kit`): abre o Terminal, que roda o kit, avisa e abre o Claude. O disparador (`x-kit.command`) é instalado em `/Users/andrehz/Library/Application Support/smufdpj/x-kit/` porque o macOS barra tarefa agendada dentro de Documents (parou o kit de 01/10 a 31/12). `instalar.sh` / `desinstalar.sh`; teste sem gerar kit: criar o arquivo `teste` ao lado do disparador e `launchctl kickstart gui/$(id -u)/com.smufdpj.x-kit` |
 
 ## Modo manual (atual, grátis)
 

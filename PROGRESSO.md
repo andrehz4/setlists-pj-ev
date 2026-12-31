@@ -16,9 +16,9 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 - 31/12: `/agenda/` ganhou a seção "Os cantores solo", com card próprio para os quatro (`scripts/agenda/vedder/perfis.mjs`). `renovar-chaves-fb.sh` também salva a chave de leitura no fabrica-quiz e recusa chave curta. **Chave nova salva em 31/12, não expira** (leitura testada; a da Página ainda não passou por um post).
 - **Falta:** tutorial da Bugs e da Tchopu; vídeos da Tchopu (a chave já está lá; o GitHub parou de rodar os projetos privados por limite ou pagamento, desde cerca de 27/12). O @ do Lenny parou de ser lido pela API em 13/12.
 
-## 31/12: kit do X das 11h NÃO está rodando
+## 31/12: kit do X das 11h consertado
 
-- `com.smufdpj.x-kit` falha todo dia com "can't open input file": o macOS barra tarefa agendada dentro de `Documents`. Conserto: dar Acesso Total ao Disco ao `/bin/zsh` ou levar o disparador para fora de Documents (como em `scripts/forum-copia/`). Falta decidir com o dono.
+- Estava parado desde 01/10: o macOS barra tarefa agendada dentro de `Documents`. Agora o agendador abre o Terminal, que roda o kit (`scripts/publish/x/mac/`, README do X). Acesso testado pelo agendador em 31/12; falta ver o primeiro kit completo em 01/01 às 11h.
 
 ## 31/12 tarde: retorno do Fabiano (banda Bugs) sobre o site e o fórum
 
