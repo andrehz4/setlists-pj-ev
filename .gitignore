@@ -96,3 +96,11 @@ reels-especiais/retro-2026/hf/renders/
 reels-especiais/retro-2026/hf/snaps/
 reels-especiais/retro-2026/hf/.hyperframes/
 reels-especiais/retro-2026/hf/node_modules/
+
+# segredos: nunca no repositório (é público)
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
