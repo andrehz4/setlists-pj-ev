@@ -39,7 +39,7 @@ Sem foto do artista, o story usa a da banda. Foto de pessoa real: só foto de ve
 
 | Artista | Banda | Perfil próprio | Como entra |
 |---|---|---|---|
-| Lenny Prado | Black Circle (RJ) | @lennypradoofficial, lido pela API | Fonte própria (`artista: true`): só os shows Vedder dele entram; família, turnê no Reino Unido e show da Black Circle ficam fora. Show da Black Circle com tributo ao Eddie também sai no nome dele. |
+| Lenny Prado | Black Circle (RJ) | @lennypradoofficial. Desde 13/12/2026 a API responde "Invalid user id" (como o Sérgio): os shows vêm pela Black Circle | Fonte própria (`artista: true`): só os shows Vedder dele entram; família, turnê no Reino Unido e show da Black Circle ficam fora. Show da Black Circle com tributo ao Eddie também sai no nome dele. |
 | Sérgio Vedder | Blaymorphed (Santo André) | @sergiovedder: "Invalid user id" (conta pessoal, a API não lê) | Pelos posts da Blaymorphed e das casas (apelido "Sérgio Vedder"). Se ele virar conta profissional (Criador, grátis), é só pôr `artista: true` nele como o Lenny. |
 | Eddu Vedder | Lost Dogs (SP) | nenhum @ achado nos 50 últimos posts da Lost Dogs ("nosso vocal Eddu") | Pelos posts da Lost Dogs; marca @pearljamsp. |
 

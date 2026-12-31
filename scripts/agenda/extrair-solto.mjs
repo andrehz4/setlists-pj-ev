@@ -64,6 +64,11 @@ function horaDoTexto(t, fimData, nome) {
   return h && +h[1] <= 23 ? fmt(h[1], h[2]) : null;
 }
 
+// "Amanhã, sábado (19/02)" num post de 18/12: o mês saiu errado (The Homer, 12/2026) e criava show em fevereiro.
+// Com "amanhã" no começo do aviso, a data tem que cair até 2 dias depois do post (folga pro fuso).
+const amanhaErrado = (t, data, dataPost) => /^\W*amanha\b/i.test(semAcento(t))
+  && Date.parse(data) - Date.parse(dataPost.slice(0, 10)) > 2 * 864e5;
+
 // legenda + data do post + banda ({conta, nome, uf}) -> show ou null
 export function showDoAvisoSolto(legenda, dataPost, banda) {
   const texto = String(legenda);
@@ -74,6 +79,7 @@ export function showDoAvisoSolto(legenda, dataPost, banda) {
   const ano = d.ano || (d.mes < post.getUTCMonth() + 1 - 1 ? post.getUTCFullYear() + 1 : post.getUTCFullYear());
   const data = iso(ano, d.mes, d.dia);
   if (data < dataPost.slice(0, 10)) return null; // falando de show que já passou
+  if (amanhaErrado(texto, data, dataPost)) return null;
   const ufTexto = texto.match(/[A-Za-zÀ-ú]\s*[/-]\s*([A-Z]{2})\b/);
   return {
     data, casa: casaNaLegenda(texto, [banda.conta]), casaNome: null, cidade: cidadeDoTexto(texto),

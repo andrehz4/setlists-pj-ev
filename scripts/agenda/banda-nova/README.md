@@ -76,6 +76,9 @@ Rascunho em `reels-especiais/tutorial-bandas/mensagem-<slug>.txt` e no clipboard
 ## 8. Show solo do vocalista (só se existir)
 
 Vocalista com tributo ao Eddie Vedder: campo `vedder` em `bandas.json`. Regras em `scripts/agenda/vedder/README.md`.
+Peças do cantor: 16 falas do story (8 aberturas, duas vozes, `agenda-voz.yml` 🔒), foto real em `media/agenda/fotos/` e o @
+dele. O conferidor lista os cantores solo no fim, em separado (`solo.mjs`). Perfil que a API não lê ("Invalid user id": virou
+conta pessoal ou mudou de @) sai como aviso: os shows seguem vindo pelos posts da banda e das casas.
 
 ## Mexeu no checklist?
 

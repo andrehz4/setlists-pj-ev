@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { ITENS, conferirBanda, pendencias } from "./itens.mjs";
 import { lerContexto } from "./contexto.mjs";
+import { cantoresSolo, conferirSolo } from "./solo.mjs";
 
 const VAZIO = { shows: [], infos: {}, agora: Date.parse("2026-12-30T12:00:00Z"), slugs: {}, tem: () => false, temAbs: () => false, trechos: () => 0 };
 const NOVA = { conta: "nova", nome: "Nova", cidade: "Curitiba", uf: "PR", resumo: "x" };
@@ -30,4 +31,13 @@ test("show sem hora é aviso, não trava a banda; perfil de artista não pede p�
 test("todo item aponta para um passo que existe no README", () => {
   const md = fs.readFileSync(new URL("./README.md", import.meta.url), "utf8");
   for (const i of ITENS) assert.match(md, new RegExp(`^## ${i.passo}\\. `, "m"), i.id);
+});
+
+test("cantores solo: um por nome, todos com voz, foto e marcação; cadastro novo acusa voz e foto", async () => {
+  const { bandas, ctx } = await lerContexto();
+  const todos = cantoresSolo(bandas);
+  assert.equal(new Set(todos.map((c) => c.nome)).size, todos.length);
+  for (const c of todos) assert.deepEqual(ids(pendencias(conferirSolo(c, ctx))), [], c.nome);
+  const [novo] = cantoresSolo([{ conta: "nova", nome: "Nova", vedder: { nome: "Fulano", conta: null } }]);
+  assert.deepEqual(ids(pendencias(conferirSolo(novo, VAZIO))), ["voz", "foto"]);
 });
