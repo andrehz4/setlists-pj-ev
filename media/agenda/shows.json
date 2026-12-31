@@ -1,53 +1,53 @@
 {
-  "atualizado": "2026-12-30T23:04:38.340Z",
+  "atualizado": "2026-12-31T02:54:32.033Z",
   "bandas": {
     "blaymorphed": {
-      "lidoEm": "2026-12-30T23:04:19.035Z",
-      "seguidores": 33731,
+      "lidoEm": "2026-12-31T02:54:17.075Z",
+      "seguidores": 33728,
       "ultimoPost": "2026-12-30T20:51:51+0000"
     },
     "blackcirclepj": {
-      "lidoEm": "2026-12-30T23:04:20.389Z",
+      "lidoEm": "2026-12-31T02:54:18.235Z",
       "seguidores": 103863,
       "ultimoPost": "2026-12-24T17:31:11+0000"
     },
     "singlesplayspearljam": {
-      "lidoEm": "2026-12-30T23:04:22.200Z",
+      "lidoEm": "2026-12-31T02:54:19.913Z",
       "seguidores": 9286,
       "ultimoPost": "2025-07-07T16:21:11+0000"
     },
     "pjnoventa": {
-      "lidoEm": "2026-12-30T23:04:24.061Z",
-      "seguidores": 75180,
+      "lidoEm": "2026-12-31T02:54:21.691Z",
+      "seguidores": 75177,
       "ultimoPost": "2026-12-25T20:12:55+0000"
     },
     "pearljamsp": {
-      "lidoEm": "2026-12-30T23:04:25.438Z",
-      "seguidores": 21910,
+      "lidoEm": "2026-12-31T02:54:22.853Z",
+      "seguidores": 21908,
       "ultimoPost": "2026-12-27T17:05:14+0000"
     },
     "pearljamcoverribeirao": {
-      "lidoEm": "2026-12-30T23:04:28.349Z",
-      "seguidores": 34287,
+      "lidoEm": "2026-12-31T02:54:24.114Z",
+      "seguidores": 34288,
       "ultimoPost": "2026-12-29T15:32:56+0000"
     },
     "thehomerpj": {
-      "lidoEm": "2026-12-30T23:04:30.358Z",
-      "seguidores": 6392,
+      "lidoEm": "2026-12-31T02:54:25.610Z",
+      "seguidores": 6398,
       "ultimoPost": "2026-12-18T22:07:27+0000"
     },
     "pearljam.bandajeremy": {
-      "lidoEm": "2026-12-30T23:04:31.701Z",
+      "lidoEm": "2026-12-31T02:54:26.594Z",
       "seguidores": 6181,
       "ultimoPost": "2026-12-06T13:32:14+0000"
     },
     "loveboat_tribute": {
-      "lidoEm": "2026-12-30T23:04:32.869Z",
+      "lidoEm": "2026-12-31T02:54:27.603Z",
       "seguidores": 3826,
       "ultimoPost": "2026-09-13T18:23:12+0000"
     },
     "banda_alivepj": {
-      "lidoEm": "2026-12-30T23:04:33.674Z",
+      "lidoEm": "2026-12-31T02:54:28.290Z",
       "seguidores": 275,
       "ultimoPost": "2026-11-24T00:55:42+0000"
     },
@@ -57,17 +57,17 @@
       "ultimoPost": "2026-12-09T21:07:30+0000"
     },
     "daniellimalab": {
-      "lidoEm": "2026-12-30T23:04:38.001Z",
-      "seguidores": 20844,
+      "lidoEm": "2026-12-31T02:54:31.961Z",
+      "seguidores": 20843,
       "ultimoPost": "2026-12-11T22:43:59+0000"
     },
     "tchopu": {
-      "lidoEm": "2026-12-30T23:04:36.417Z",
+      "lidoEm": "2026-12-31T02:54:30.481Z",
       "seguidores": 12656,
       "ultimoPost": "2026-12-29T18:38:38+0000"
     },
     "bugspearljam": {
-      "lidoEm": "2026-12-30T23:04:35.205Z",
+      "lidoEm": "2026-12-31T02:54:29.512Z",
       "seguidores": 1165,
       "ultimoPost": "2026-12-28T16:06:29+0000"
     }
@@ -289,13 +289,13 @@
       "fonte": "https://www.instagram.com/p/DhMJviPm6SK/"
     },
     {
-      "id": "tchopu-2027-01-23-precinho",
+      "id": "tchopu-2027-01-23-local",
       "banda": "tchopu",
       "nome": "Tchopu",
       "data": "2027-01-23",
-      "casa": "precinho",
+      "casa": null,
       "casaNome": null,
-      "cidade": null,
+      "cidade": "Barra da Tijuca",
       "uf": "RJ",
       "fechado": false,
       "observacao": null,
@@ -391,9 +391,9 @@
       "banda": "pearljamsp",
       "nome": "Eddu Vedder",
       "data": "2027-01-30",
-      "casa": "sp_pops_symphonic",
-      "casaNome": null,
-      "cidade": null,
+      "casa": "teatroevawilma",
+      "casaNome": "Teatro Eva Wilma",
+      "cidade": "São Paulo",
       "uf": "SP",
       "fechado": false,
       "observacao": null,
@@ -431,20 +431,6 @@
       "observacao": null,
       "hora": null,
       "fonte": "https://www.instagram.com/p/DhMJviPm6SK/"
-    },
-    {
-      "id": "thehomerpj-2027-02-19-local",
-      "banda": "thehomerpj",
-      "nome": "The Homer",
-      "data": "2027-02-19",
-      "casa": null,
-      "casaNome": null,
-      "cidade": null,
-      "uf": "MG",
-      "fechado": false,
-      "observacao": null,
-      "hora": null,
-      "fonte": "https://www.instagram.com/reel/DhGyQF6hSWl/"
     },
     {
       "id": "blackcirclepj-2027-02-26-sao-paulo",
