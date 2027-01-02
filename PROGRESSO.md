@@ -19,6 +19,8 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 ## 01/01/2027: revisão de gastos (Railway e GitHub privado)
 
 - Desligados a pedido do dono: CorreiosHZ no Railway (volume com os dados ficou; religar em "Deploy the repo"), os 3 robôs do milhas-preferias (digest, monitor, teste de canal) e a "Homologacao na nuvem" do youtube-marcaregistrada (57% dos minutos). Religar robô: `gh workflow enable <arquivo ou id> -R <repo>`.
+- GitHub andrehz4: plano Pro, sem cobrança em dinheiro; limite extra em US$ 0, então ao acabar a cota os robôs PRIVADOS param até virar o mês (aconteceu de 27 a 31/12). Repositório público não gasta cota.
+- Servidor do Terra Gentil (mesmo código do fórum): foto do diagnóstico abre já reduzida e a memória volta no fim (commit 545217e). Conferir o gráfico de memória do Railway em alguns dias.
 - O TriggerAll fica ligado: é ele que dispara os robôs daqui. Ver a próxima fatura do Railway em 17/01 (a última foi US$ 6,23, com US$ 5 incluídos).
 
 ## 31/12: kit do X DESLIGADO a pedido do dono
