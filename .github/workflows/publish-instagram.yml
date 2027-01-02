@@ -87,6 +87,8 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           PUBLISH_FB: ${{ inputs.skip_fb && '0' || '1' }}
+          # etiqueta "continua na legenda" no card e slide final com 2+ notícias (capsula/chamada-legenda/); apagar = card antigo
+          FEED_CHAMADA: legenda
           GIT_AUTHOR_NAME: pj-news-bot
           GIT_AUTHOR_EMAIL: bot@setlists-pj.local
           MAX_BATCHES: ${{ inputs.max-batches || '2' }}
