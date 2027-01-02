@@ -11,6 +11,6 @@ Diz "a história continua", não "matéria completa": texto longo é cortado no 
 
 ## Feed de notícias (`feed.mjs`)
 
-`FEED_CHAMADA=legenda` (em `.github/workflows/publish-instagram.yml`) troca o "LEIA MAIS … / site" do card por uma faixa
-amarela "CONTINUA NA LEGENDA" e, quando o post tem 2 notícias ou mais, põe um slide final. Desligada, o card é o de antes.
+`FEED_CHAMADA=legenda` (em `.github/workflows/publish-instagram.yml`) troca o "LEIA MAIS … / site" do card por uma
+etiqueta amarela pequena "continua na legenda" (discreta: a manchete manda) e, quando o post tem 2 notícias ou mais, põe um slide final. Desligada, o card é o de antes.
 O kit do X reaproveita o card: se voltar a ser usado com a chamada ligada, gerar o card sem a faixa (no X não há legenda).

@@ -1,21 +1,22 @@
 // Chamada pra legenda no feed de notícias. Ligada por FEED_CHAMADA=legenda; sem isso, tudo como antes.
-import { F_ANTON, F_INTER_SB, F_INTER_XB } from "../../fontconfig-boot.mjs";
+import { F_INTER_SB, F_INTER_XB } from "../../fontconfig-boot.mjs";
 import { AMARELO } from "./rodape.mjs";
 
 export const feedLigado = () => process.env.FEED_CHAMADA === "legenda";
-const ALTURA = 96;
+const ALTURA = 44;
+const LARGURA = 312;
 
-// Rodapé do card: faixa amarela no lugar de "LEIA MAIS … / site". Devolve o svg e a altura do topo dela.
-export function faixaDoCard({ x, largura, base }) {
+// Rodapé do card: etiqueta amarela pequena no lugar de "LEIA MAIS … / site". Discreta de propósito:
+// a manchete manda no card (pedido do Andre, 02/01/2027). Devolve o svg e a altura do topo dela.
+export function faixaDoCard({ x, base }) {
   const topo = base - ALTURA;
   const meio = topo + ALTURA / 2;
-  const sx = x + largura - 58;
+  const sx = x + LARGURA - 30;
   return {
     topo,
-    svg: `<rect x="${x}" y="${topo}" width="${largura}" height="${ALTURA}" fill="${AMARELO}"/>
-  <text x="${x + 28}" y="${meio + 20}" font-family="${F_ANTON}" font-size="54" fill="#0b0b0b">CONTINUA NA LEGENDA</text>
-  <text x="${sx - 52}" y="${meio + 11}" text-anchor="end" font-family="${F_INTER_XB}" font-weight="800" font-size="31" fill="#0b0b0b">toque em “mais”</text>
-  <path d="M${sx} ${meio - 24} V${meio + 22} M${sx - 20} ${meio + 3} L${sx} ${meio + 23} L${sx + 20} ${meio + 3}" fill="none" stroke="#0b0b0b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`,
+    svg: `<rect x="${x}" y="${topo}" width="${LARGURA}" height="${ALTURA}" fill="${AMARELO}"/>
+  <text x="${x + 18}" y="${meio + 8}" font-family="${F_INTER_XB}" font-weight="800" font-size="23" fill="#0b0b0b">continua na legenda</text>
+  <path d="M${sx} ${meio - 10} V${meio + 9} M${sx - 8} ${meio + 2} L${sx} ${meio + 10} L${sx + 8} ${meio + 2}" fill="none" stroke="#0b0b0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
   };
 }
 

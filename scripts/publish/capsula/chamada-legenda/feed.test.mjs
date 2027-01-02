@@ -42,8 +42,8 @@ test("sem a flag ou com um item só, não há slide final", async () => {
 });
 
 test("faixa do card aponta pra legenda e a faxina preserva o slide final", () => {
-  const f = faixaDoCard({ x: 56, largura: 968, base: 1286 });
-  assert.match(f.svg, /CONTINUA NA LEGENDA/);
-  assert.equal(f.topo, 1190);
+  const f = faixaDoCard({ x: 56, base: 1286 });
+  assert.match(f.svg, /continua na legenda/);
+  assert.equal(f.topo, 1242);
   assert.equal(shouldPruneSlide("_final-regular.jpg", new Map(), Date.now()), false);
 });

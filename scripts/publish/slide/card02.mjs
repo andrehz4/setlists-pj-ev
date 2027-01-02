@@ -21,7 +21,7 @@ async function footerBlockSvg({ tag, headline, tagBg, tagFg = "#fff", headFill =
   const urlBaseline = SLIDE_H - bottomPad;
   const ctaBaseline = urlBaseline - urlFS - ctaUrlGap;
   const fit = await fitManchete(headline, boxW, 78, 50);
-  const faixa = feedLigado() ? faixaDoCard({ x: PAD, largura: boxW, base: SLIDE_H - bottomPad }) : null;
+  const faixa = feedLigado() ? faixaDoCard({ x: PAD, base: SLIDE_H - bottomPad }) : null;
   const lastBaseline = (faixa ? faixa.topo : ctaBaseline - ctaFS) - headMargin;
   const firstBaseline = lastBaseline - (fit.lines.length - 1) * fit.lh;
   const headTopY = firstBaseline - fit.fs * 0.78;
