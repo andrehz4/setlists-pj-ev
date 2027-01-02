@@ -7,7 +7,7 @@ import { estimateUnsaturationDelayMs } from "../ig-quota.mjs";
 
 const detalhe = (e) => (typeof e.toDetailString === "function" ? e.toDetailString() : e.message);
 
-export async function publicarLote({ type, itemsToPost, coverImageUrl, slideSuffix, queue, nowIso, ctx }) {
+export async function publicarLote({ type, itemsToPost, coverImageUrl, finalImageUrl, slideSuffix, queue, nowIso, ctx }) {
   // Antes do publish, registra a tentativa (caption + instante) na fila: se o publish falhar E o
   // post sair mesmo assim (falso-erro 2207051), a guarda cross-run do próximo run acha o post por
   // essa caption e não republica. buildCarouselCaption delega pra single quando há 1 item.
@@ -26,13 +26,13 @@ export async function publicarLote({ type, itemsToPost, coverImageUrl, slideSuff
     console.warn(`[publish] pre-commit da tentativa falhou (segue pro publish): ${e.message}`);
   }
   try {
-    const r = await publishItems(itemsToPost, { coverImageUrl, slideSuffix });
+    const r = await publishItems(itemsToPost, { coverImageUrl, finalImageUrl, slideSuffix });
     if (r.recovered) {
       console.warn(`[publish] RECUPERADO tipo=${type}: media_publish deu erro mas o post saiu (postId=${r.postId}). Marcando como postado pra NAO re-postar.`);
     }
     console.log(`[publish] OK tipo=${type} postId=${r.postId} count=${r.count}`);
     markPosted(queue, itemsToPost.map((it) => it.id), r.postId, new Date().toISOString());
-    const fbPostId = await espelharNoFacebook({ type, itemsToPost, coverImageUrl, slideSuffix });
+    const fbPostId = await espelharNoFacebook({ type, itemsToPost, coverImageUrl, finalImageUrl, slideSuffix });
     return {
       type,
       attempted: itemsToPost.length,
@@ -69,10 +69,10 @@ export async function publicarLote({ type, itemsToPost, coverImageUrl, slideSuff
 // Facebook Pages (mesmo conteúdo, álbum de fotos). BEST-EFFORT: o IG já publicou e marcou postado;
 // falha no FB só loga, não derruba a run nem devolve o item pra fila (senão o IG duplicaria).
 // Só liga com PUBLISH_FB=1 + secrets presentes.
-async function espelharNoFacebook({ type, itemsToPost, coverImageUrl, slideSuffix }) {
+async function espelharNoFacebook({ type, itemsToPost, coverImageUrl, finalImageUrl, slideSuffix }) {
   if (process.env.PUBLISH_FB === "1" && process.env.FB_PAGE_ID && process.env.FB_PAGE_TOKEN) {
     try {
-      const fb = await publishFeedAlbum(itemsToPost, { coverImageUrl, slideSuffix });
+      const fb = await publishFeedAlbum(itemsToPost, { coverImageUrl, finalImageUrl, slideSuffix });
       console.log(`[publish] FB OK tipo=${type} fbPostId=${fb.postId} count=${fb.count}`);
       return fb.postId;
     } catch (e) {

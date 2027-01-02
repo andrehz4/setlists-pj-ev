@@ -8,6 +8,7 @@ import { TOPIC_CAP } from "./config.mjs";
 import { hydrateItem, findInArchive } from "./itens.mjs";
 import { recuperarTentativasAnteriores } from "./guarda-repost.mjs";
 import { publicarLote } from "./publicar-lote.mjs";
+import { slideFinalDoFeed } from "../capsula/chamada-legenda/feed.mjs";
 
 // ctx = { dry, commitAndPush, reconcile }
 export async function processBatch(type, queue, indexById, nowIso, tarjaColor, cycleColor, denylist, ctx) {
@@ -48,6 +49,8 @@ export async function processBatch(type, queue, indexById, nowIso, tarjaColor, c
   }
   // capa ANTES do push, pra ir no mesmo commit dos slides (raw URL precisa existir antes do publish)
   const coverImageUrl = await gerarCapa(type, itemsToPost, cycleColor);
+  const finalId = await slideFinalDoFeed(type, itemsToPost, cycleColor);
+  const finalImageUrl = finalId && slideUrlFor(finalId);
 
   // 3. commit + push dos slides (inclui a capa) e espera o raw do GitHub servir
   await ctx.commitAndPush(
@@ -62,7 +65,7 @@ export async function processBatch(type, queue, indexById, nowIso, tarjaColor, c
 
   // 4. publica
   const slideSuffix = LAYOUT === "card02" ? ".card02" : "";
-  return publicarLote({ type, itemsToPost, coverImageUrl, slideSuffix, queue, nowIso, ctx });
+  return publicarLote({ type, itemsToPost, coverImageUrl, finalImageUrl, slideSuffix, queue, nowIso, ctx });
 }
 
 function escolherMaduros(type, queue, indexById, nowIso, denylist) {

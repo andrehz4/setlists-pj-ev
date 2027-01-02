@@ -35,7 +35,7 @@ export async function linhasDaLegenda(titulo, medir = larguraTexto) {
 
 const seta = (x, y) => `<path d="M${x - 46} ${y} L${x} ${y + 42} L${x + 46} ${y}" fill="none" stroke="${AMARELO}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>`;
 
-export async function svgChamada({ titulo }, cor) {
+export async function svgChamada({ titulo, frase = ["A HISTÓRIA", "CONTINUA"] }, cor) {
   const { accent } = capsuleColors(cor);
   const cx = SLIDE_W / 2;
   const [l1, l2] = await linhasDaLegenda(titulo);
@@ -47,8 +47,8 @@ export async function svgChamada({ titulo }, cor) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${SLIDE_W}" height="${SLIDE_H}" viewBox="0 0 ${SLIDE_W} ${SLIDE_H}">
   <rect width="${SLIDE_W}" height="${SLIDE_H}" fill="${accent}"/>
   <text x="${cx}" y="80" text-anchor="middle" font-family="${F_PLAYFAIR}" font-style="italic" font-weight="900" font-size="30" fill="#ffffff" letter-spacing="-0.5">Só Mais um Fã de PEARL JAM</text>
-  <text x="${cx}" y="290" text-anchor="middle" font-family="${F_ANTON}" font-size="150" fill="#ffffff">A HISTÓRIA</text>
-  <text x="${cx}" y="446" text-anchor="middle" font-family="${F_ANTON}" font-size="150" fill="#ffffff">CONTINUA</text>
+  <text x="${cx}" y="290" text-anchor="middle" font-family="${F_ANTON}" font-size="150" fill="#ffffff">${escapeXml(frase[0])}</text>
+  <text x="${cx}" y="446" text-anchor="middle" font-family="${F_ANTON}" font-size="150" fill="#ffffff">${escapeXml(frase[1])}</text>
   <rect x="150" y="476" width="780" height="172" fill="${AMARELO}"/>
   <text x="${cx}" y="618" text-anchor="middle" font-family="${F_ANTON}" font-size="150" fill="#0b0b0b">NA LEGENDA</text>
 
@@ -70,9 +70,13 @@ export async function buildSlideFinal(cap, destId, cor) {
   if (!chamadaLigada()) {
     return buildCtaSlide({ hook: "o maior acervo de Pearl Jam do Brasil" }, destId, cor);
   }
+  return gravarChamada({ titulo: cap.title_pt }, destId, cor);
+}
+
+export async function gravarChamada(dados, destId, cor) {
   await ensureSlidesDir();
   const dest = path.join(SLIDES_DIR, `${destId}.jpg`);
-  const svg = await svgChamada({ titulo: cap.title_pt }, cor);
+  const svg = await svgChamada(dados, cor);
   const base = await fundo(hexToRgb(capsuleColors(cor).accent));
   await sharp(base).composite([{ input: Buffer.from(svg) }]).jpeg({ quality: 88, mozjpeg: true }).toFile(dest);
   return { path: dest, id: destId, reused: false };

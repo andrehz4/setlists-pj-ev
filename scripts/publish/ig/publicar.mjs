@@ -20,7 +20,7 @@ async function carrossel(c, imageUrls, caption, sinceMs, colaboradores) {
 
 // Itens do feed (cada um com .id, slides já no repo). 1 item = imagem única; 2+ = carrossel.
 // coverImageUrl (só carrossel): vira o 1º slide e SUBSTITUI o do item líder (a capa já é ele).
-export async function publishItems(items, { igUserId, accessToken, coverImageUrl, slideSuffix = "" } = {}) {
+export async function publishItems(items, { igUserId, accessToken, coverImageUrl, finalImageUrl, slideSuffix = "" } = {}) {
   if (!items || items.length === 0) throw new Error("publishItems: items vazio");
   const c = credenciais({ igUserId, accessToken }, "publishItems");
   const sinceMs = Date.now(); // a recuperação só aceita post criado depois disto
@@ -34,6 +34,7 @@ export async function publishItems(items, { igUserId, accessToken, coverImageUrl
   if (items.length > 20) throw new Error(`publishItems: carrossel suporta max 20 slides, recebido ${items.length} items`);
   const urls = (coverImageUrl ? items.slice(1) : items).map((it) => slideUrlFor(it.id, slideSuffix));
   if (coverImageUrl) urls.unshift(coverImageUrl);
+  if (finalImageUrl) urls.push(finalImageUrl); // chamada pra legenda
   const caption = buildCarouselCaption(items);
   const r = await carrossel(c, urls, caption, sinceMs);
   return { ...r, count: items.length, captionLen: caption.length };

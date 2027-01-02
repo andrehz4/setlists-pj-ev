@@ -128,7 +128,7 @@ export async function createFeedPost({ pageId, pageToken, message, mediaFbids })
 
 // Helper completo: publica os items como ALBUM no feed da Pagina. Usa as mesmas
 // URLs de slide e a mesma legenda do carrossel do IG. Retorna { postId, count }.
-export async function publishFeedAlbum(items, { pageId, pageToken, coverImageUrl, slideSuffix = "" } = {}) {
+export async function publishFeedAlbum(items, { pageId, pageToken, coverImageUrl, finalImageUrl, slideSuffix = "" } = {}) {
   if (!items || items.length === 0) throw new Error("publishFeedAlbum: items vazio");
   if (!pageId) pageId = process.env.FB_PAGE_ID;
   if (!pageToken) pageToken = process.env.FB_PAGE_TOKEN;
@@ -138,9 +138,9 @@ export async function publishFeedAlbum(items, { pageId, pageToken, coverImageUrl
 
   // Ordem das fotos no album, igual ao carrossel do IG: capa (se houver) no
   // lugar do item lider, depois um slide por item restante.
-  const imageUrls = [];
-  if (coverImageUrl) imageUrls.push(coverImageUrl);
+  const imageUrls = coverImageUrl ? [coverImageUrl] : [];
   for (const it of coverImageUrl ? items.slice(1) : items) imageUrls.push(slideUrlFor(it.id, slideSuffix));
+  if (finalImageUrl) imageUrls.push(finalImageUrl);
 
   // 1. sobe cada foto como nao publicada
   const mediaFbids = [];

@@ -11,7 +11,7 @@
 //  - instagram-slides/<id>[.card02].jpg cujo item NAO esta mais na fila
 //    (pruneOldPosted remove postados ha >30d) ou esta postado ha mais de
 //    KEEP_DAYS. Item pendente/recente fica (slide pode ser reusado).
-//  - _cover-*.jpg nunca (reescritos a cada run).
+//  - _cover-*.jpg e _final-*.jpg nunca (reescritos a cada run).
 //
 // Limitacao honesta: isso segura o tamanho do CHECKOUT, nao do .git (a
 // historia preserva os blobs). A solucao de raiz e subir slides/stories pro
@@ -61,7 +61,7 @@ export function shouldPruneReel(filename, nowMs, keepDays = KEEP_DAYS_REELS) {
 // Sem item na fila = postado ha >30d (pruneOldPosted ja removeu) = apaga.
 // Com item: apaga so se postado ha mais de keepDays. Pendente preserva.
 export function shouldPruneSlide(filename, queueById, nowMs, keepDays = KEEP_DAYS_DEFAULT) {
-  if (filename.startsWith("_cover")) return false;
+  if (/^_(cover|final)/.test(filename)) return false;
   const m = filename.match(/^(.+?)(\.card02)?\.jpg$/);
   if (!m) return false;
   const id = m[1];

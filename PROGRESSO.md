@@ -21,6 +21,8 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 - O leitor não percebia que o texto estava na legenda. Slide final novo imita a legenda com o dedo no "mais", e os slides de citação ganharam aviso no rodapé (`scripts/publish/capsula/chamada-legenda/`).
 - Liga por `CAPSULA_CHAMADA=legenda` no `publish-capsula.yml`; estreia na cápsula de 02/01, 20h. Próximo passo: comparar salvamentos e comentários em uma ou duas semanas.
 
+- **Feed de notícias (02/01):** mesma chamada pronta e testada, DESLIGADA, esperando o ok do dono. Liga com `FEED_CHAMADA: legenda` no passo "Run publish" do `publish-instagram.yml`. O card dizia "LEIA MAIS … / site", o que mandava pro lugar errado.
+
 ## 01/01/2027: revisão de gastos (Railway e GitHub privado)
 
 - Desligados a pedido do dono: CorreiosHZ no Railway (volume com os dados ficou; religar em "Deploy the repo"), os 3 robôs do milhas-preferias (digest, monitor, teste de canal) e a "Homologacao na nuvem" do youtube-marcaregistrada (57% dos minutos). Religar robô: `gh workflow enable <arquivo ou id> -R <repo>`.

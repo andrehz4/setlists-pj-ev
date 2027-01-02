@@ -1,11 +1,12 @@
 // Card 02 (notícia/solo): foto cheia + gradiente + cunha de cor + wordmark + rodapé com tarja e manchete.
 import fs from "node:fs/promises";
 import path from "node:path";
-import { F_ANTON, F_INTER_SB, F_INTER_XB, F_PLAYFAIR } from "../fontconfig-boot.mjs";
+import { F_ANTON, F_INTER_XB, F_PLAYFAIR } from "../fontconfig-boot.mjs";
 import { sharp, SLIDE_W, SLIDE_H, SLIDES_DIR, CAT_LABELS, escapeXml, headlineOf, fundo } from "./base.mjs";
 import { fitManchete } from "./texto.mjs";
 import { prepareSource } from "./imagem.mjs";
 import { renderPhoto } from "./foto.mjs";
+import { feedLigado, faixaDoCard, rodapeAntigo } from "../capsula/chamada-legenda/feed.mjs";
 
 // Rodapé ancorado no fundo, de baixo pra cima: site, CTA, manchete, tarja.
 async function footerBlockSvg({ tag, headline, tagBg, tagFg = "#fff", headFill = "#fff" }) {
@@ -20,7 +21,8 @@ async function footerBlockSvg({ tag, headline, tagBg, tagFg = "#fff", headFill =
   const urlBaseline = SLIDE_H - bottomPad;
   const ctaBaseline = urlBaseline - urlFS - ctaUrlGap;
   const fit = await fitManchete(headline, boxW, 78, 50);
-  const lastBaseline = ctaBaseline - ctaFS - headMargin;
+  const faixa = feedLigado() ? faixaDoCard({ x: PAD, largura: boxW, base: SLIDE_H - bottomPad }) : null;
+  const lastBaseline = (faixa ? faixa.topo : ctaBaseline - ctaFS) - headMargin;
   const firstBaseline = lastBaseline - (fit.lines.length - 1) * fit.lh;
   const headTopY = firstBaseline - fit.fs * 0.78;
   const headSpans = fit.lines
@@ -47,13 +49,7 @@ async function footerBlockSvg({ tag, headline, tagBg, tagFg = "#fff", headFill =
   <text font-family="${F_ANTON}" font-size="${fit.fs}" fill="${headFill}"
     letter-spacing="0.39">${headSpans}</text>
 
-  <text x="${PAD}" y="${ctaBaseline}"
-    font-family="${F_INTER_XB}" font-weight="800" font-size="${ctaFS}"
-    fill="#ffffff" letter-spacing="4">LEIA MAIS &#8230;</text>
-
-  <text x="${PAD}" y="${urlBaseline}"
-    font-family="${F_INTER_SB}" font-size="${urlFS}"
-    fill="#ffffff" opacity="0.82" letter-spacing="0.5">somaisumfadepearljam.com.br</text>`;
+  ${faixa ? faixa.svg : rodapeAntigo({ x: PAD, yCta: ctaBaseline, ySite: urlBaseline, ctaFS, urlFS })}`;
 }
 
 // Wordmark "Só Mais um Fã de PEARL JAM" centrado no topo (Playfair 28/900 italic, ls -0.56).
