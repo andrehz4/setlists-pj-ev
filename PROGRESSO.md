@@ -16,6 +16,11 @@ atualizar "Estado agora", escrever a sessão no topo e mover o que passar do tet
 - 31/12: `/agenda/` ganhou a seção "Os cantores solo", com card próprio para os quatro (`scripts/agenda/vedder/perfis.mjs`). `renovar-chaves-fb.sh` também salva a chave de leitura no fabrica-quiz e recusa chave curta. **Chave nova salva em 31/12, não expira** (leitura testada; a da Página ainda não passou por um post).
 - **Falta:** tutorial da Bugs e da Tchopu; vídeos da Tchopu (a chave já está lá; o GitHub parou de rodar os projetos privados por limite ou pagamento, desde cerca de 27/12). O @ do Lenny parou de ser lido pela API em 13/12.
 
+## 01/01/2027: revisão de gastos (Railway e GitHub privado)
+
+- Desligados a pedido do dono: CorreiosHZ no Railway (volume com os dados ficou; religar em "Deploy the repo"), os 3 robôs do milhas-preferias (digest, monitor, teste de canal) e a "Homologacao na nuvem" do youtube-marcaregistrada (57% dos minutos). Religar robô: `gh workflow enable <arquivo ou id> -R <repo>`.
+- O TriggerAll fica ligado: é ele que dispara os robôs daqui. Ver a próxima fatura do Railway em 17/01 (a última foi US$ 6,23, com US$ 5 incluídos).
+
 ## 31/12: kit do X DESLIGADO a pedido do dono
 
 - Consertado (o agendador abre o Terminal, que roda o kit) e desligado por enquanto. Religar só se ele pedir: `zsh scripts/publish/x/mac/instalar.sh`. Falta ver um primeiro kit completo.
