@@ -5,6 +5,7 @@
 // seta cortando a linha direita. Coordenadas em px do slide 1080x1350.
 
 import { esc, medir, encaixar, iniciais, F_PF_ITALICO, F_ASPAS, F_INTER } from "./texto.mjs";
+import { rodapeCitacao } from "../capsula/chamada-legenda/rodape.mjs";
 
 const W = 1080, H = 1350;
 const C = { cx: 540, cy: 1130, r: 110 };
@@ -50,7 +51,7 @@ export async function svgEditorial({ quote, autor, linhaContexto, pal, fotoUri }
   ${linhaContexto ? `<text x="540" y="965" text-anchor="middle" font-family="${F_PF_ITALICO}" font-style="italic" font-size="${fsCtx}" fill="${claro}">${esc(linhaContexto)}</text>` : ""}
   <circle cx="${C.cx}" cy="${C.cy}" r="${C.r + 16}" fill="${bg}"/>
   ${circulo}
-  <text x="540" y="1307" text-anchor="middle" font-family="${F_INTER}" font-size="24" letter-spacing="1" fill="${apagado}">somaisumfadepearljam.com.br</text>
+  ${rodapeCitacao({ x: 540, y: 1307, ancora: "middle", familia: F_INTER, apagado })}
   <rect x="991" y="364" width="48" height="${Math.round(arrasteH + 16)}" fill="${bg}"/>
   <text transform="translate(1008 373) rotate(90)" font-family="${F_INTER}" font-weight="700" font-size="22" letter-spacing="6.6" fill="${claro}">ARRASTE</text>
   <rect x="973" y="550" width="84" height="84" fill="${bg}"/>

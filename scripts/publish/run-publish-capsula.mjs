@@ -10,7 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { buildCoverSlide, buildQuoteSlide, buildCtaSlide } from "./slide-image.mjs";
+import { buildCoverSlide, buildQuoteSlide } from "./slide-image.mjs";
 import { publishCarouselFromUrls } from "./instagram.mjs";
 import { publishAlbumFromUrls } from "./facebook.mjs";
 import { CYCLE_COLORS } from "./color-cycle.mjs";
@@ -20,6 +20,7 @@ import { ehFoto, buildFotoSlide } from "./citacao/foto.mjs";
 import { commitAndPush as commitAndPushGit } from "../lib/git.mjs";
 import { naRaiz, SITE_DOMINIO } from "../config.mjs";
 import { entregar } from "./capsula/entrega.mjs";
+import { buildSlideFinal } from "./capsula/chamada-legenda/index.mjs";
 import { horasDeEspera } from "./ritmo.mjs";
 import { enviarTelegram } from "../lib/telegram.mjs";
 import { imagemDoSite } from "../news/youtube/imagem-site.mjs";
@@ -119,9 +120,8 @@ async function gerarSlides(cap, cor, urlBase) {
     else if (!CITACAO) await buildQuoteSlide({ id: qId, quote: cs[i].texto, author: cs[i].autor || "Eddie Vedder" }, qId, cor);
     urls.push(`${urlBase}/${qId}.jpg`);
   }
-  const ctaId = `${cap.id}-99`;
-  await buildCtaSlide({ hook: "o maior acervo de Pearl Jam do Brasil" }, ctaId, cor);
-  urls.push(`${urlBase}/${ctaId}.jpg`);
+  const final = await buildSlideFinal(cap, `${cap.id}-99`, cor);
+  urls.push(`${urlBase}/${final.id}.jpg`);
   // imagem do site: a foto da capa (sem moldura nem título); sem foto local, a própria capa
   await imagemDoSite(cap, path.join(SLIDES_DIR, `${capaId}.jpg`), path.join(IMG_DIR, `${cap.id}.jpg`));
   return urls;

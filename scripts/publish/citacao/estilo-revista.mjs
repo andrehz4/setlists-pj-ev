@@ -6,6 +6,7 @@
 
 import sharp from "sharp";
 import { esc, medir, encaixar, quebrarEquilibrado, F_PF_MEDIO, F_ANTON, F_INTER, F_INTER_XB } from "./texto.mjs";
+import { rodapeCitacao } from "../capsula/chamada-legenda/rodape.mjs";
 
 const W = 1080, H = 1350, M = 64;
 
@@ -93,7 +94,7 @@ export async function svgRevista({ quote, autor, linhaContexto, pal, fotoUri }) 
   ${corpo}
   <text x="${M + 20}" y="93" font-family="${F_INTER_XB}" font-weight="800" font-size="28" fill="#ffffff">@smufdpj</text>
   <rect x="${M}" y="1230" width="${W - M * 2}" height="2" fill="${accent}"/>
-  <text x="${M}" y="1282" font-family="${F_INTER}" font-size="24" letter-spacing="1" fill="${apagado}">somaisumfadepearljam.com.br</text>
+  ${rodapeCitacao({ x: M, y: 1282, familia: F_INTER, apagado })}
   <text x="${W - M}" y="1282" text-anchor="end" font-family="${F_INTER}" font-weight="700" font-size="24" fill="${fotoUri ? claro : accent}">@smufdpj</text>
 </svg>`;
 }
